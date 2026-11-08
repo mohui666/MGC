@@ -65,6 +65,17 @@ public final class GameServerPacketHandlerLoggingTest {
     }
 
     @Test
+    void unavailable72OpcodesAreNotRegisteredByManualAliases() throws Exception {
+        var handler = handler();
+        var handlers = new Int2ObjectOpenHashMap<PacketHandler>();
+        setHandlers(handler, handlers);
+        var register = GameServerPacketHandler.class.getDeclaredMethod("registerOpcodeAliases");
+        register.setAccessible(true);
+        register.invoke(handler);
+        assertTrue(handlers.keySet().intStream().allMatch(opcode -> opcode > 0));
+    }
+
+    @Test
     void debugDisabledSkipsHexFormattingAndAddressReads() throws Exception {
         logger.setLevel(Level.INFO);
         var handler = instrumentedHandler();

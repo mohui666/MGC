@@ -80,7 +80,7 @@ public final class GameServerPacketHandler {
                 emu.grasscutter.server.packet.recv.HandlerReliquaryDustConfirmReqB.class);
 
         // BuyResinReq was missing from the 7.0 dump; live click confirmed opcode 29821.
-        if (!this.handlers.containsKey(PacketOpcodes.BuyResinReq)) {
+        if (PacketOpcodes.BuyResinReq > 0 && !this.handlers.containsKey(PacketOpcodes.BuyResinReq)) {
             this.handlers.put(PacketOpcodes.BuyResinReq,
                     new emu.grasscutter.server.packet.recv.HandlerBuyResinReq());
             Grasscutter.getLogger().info("Registered BuyResinReq handler at opcode {}",
@@ -106,8 +106,10 @@ public final class GameServerPacketHandler {
                 emu.grasscutter.server.packet.recv.HandlerTakeOfferingLevelRewardReq.class);
         registerIfAbsent(PacketOpcodes.PlayerOfferingReq,
                 emu.grasscutter.server.packet.recv.HandlerPlayerOfferingReq.class);
-        Grasscutter.getLogger().info("Registered PlayerOfferingReq handler at opcode {}",
-                PacketOpcodes.PlayerOfferingReq);
+        if (PacketOpcodes.PlayerOfferingReq > 0) {
+            Grasscutter.getLogger().info("Registered PlayerOfferingReq handler at opcode {}",
+                    PacketOpcodes.PlayerOfferingReq);
+        }
     }
 
     private void registerIfAbsent(int opcode, Class<? extends PacketHandler> handlerClass) {
