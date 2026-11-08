@@ -47,23 +47,7 @@ class ActivityArchiveTest {
         assertEquals("keep progress", restored.get("note").getAsString());
     }
 
-    @Test void stygianSavedAsNoneIsCorrectedWithoutLosingTheOperatorSchedule() throws Exception {
-        var opened = ActivityArchive.update(5269, "open", 30, true, true, "native entry", null, null);
-        assertEquals(5701, opened.config().getActivityType());
-        long end = opened.config().getEndTime().getTime();
-        var pack = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
-        for (var row : pack.getAsJsonArray("activities")) {
-            var saved = row.getAsJsonObject();
-            if (saved.get("activityId").getAsInt() == 5269)
-                saved.getAsJsonObject("config").addProperty("activityType", 0);
-        }
-        Files.writeString(file, pack.toString());
-        ActivityArchive.load(bundled, file);
-        var restored = ActivityArchive.detail(5269).getAsJsonObject("saved").getAsJsonObject("config");
-        assertEquals(5701, restored.get("activityType").getAsInt());
-        assertFalse(restored.get("disabled").getAsBoolean());
-        assertEquals(end, java.time.OffsetDateTime.parse(restored.get("endTime").getAsString()).toInstant().toEpochMilli());
-    }
+
 
     @Test void limitedEventsCannotBeReopenedEvenWithEntryOnlySelected() throws Exception {
         var before = Files.readString(file);
@@ -89,7 +73,8 @@ class ActivityArchiveTest {
     @Test void exportedArchiveIncludesDefinitionsButNoPlayerProgress() {
         var pack = ActivityArchive.exportPack();
         var ids = ActivityArchive.catalog().stream().map(row -> (int) row.get("id")).toList();
-        assertTrue(ids.containsAll(List.of(5269, 5244, 6010)));
+        assertTrue(ids.containsAll(List.of(5244, 6010)));
+        assertFalse(ids.contains(5269));
         assertFalse(ids.contains(5072));
         assertFalse(ids.contains(5344));
         assertEquals(ids.size(), pack.getAsJsonArray("definitions").size());

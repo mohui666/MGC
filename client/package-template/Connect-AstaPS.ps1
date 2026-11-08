@@ -57,7 +57,7 @@ try {
         Add-Type -AssemblyName System.Windows.Forms
         $dialog = New-Object Windows.Forms.OpenFileDialog
         try {
-            $dialog.Title = 'Select the CN 7.1.0 game: YuanShen.exe'
+            $dialog.Title = 'Select the CN 7.2.0 game: YuanShen.exe'
             $dialog.Filter = 'YuanShen.exe|YuanShen.exe'
             if ($dialog.ShowDialog() -ne [Windows.Forms.DialogResult]::OK) { throw 'No game selected.' }
             $GameDirectory = Split-Path -Parent $dialog.FileName
@@ -70,8 +70,8 @@ try {
             throw ('Game file missing: ' + $file)
         }
     }
-    if (-not ((Get-Content -LiteralPath (Join-Path $GameDirectory 'config.ini')) -match '^game_version=7\.1\.0\s*$')) {
-        throw 'This package requires the CN 7.1.0 client. Keep the client at this version.'
+    if (-not ((Get-Content -LiteralPath (Join-Path $GameDirectory 'config.ini')) -match '^game_version=7\.2\.0\s*$')) {
+        throw 'This package requires the CN 7.2.0 client. Keep the client at this version.'
     }
     foreach ($file in @('ext.dll', 'passport-public.pem', 'patch_game.ps1', 'game_path.ps1')) {
         if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $file) -PathType Leaf)) {
@@ -86,13 +86,13 @@ try {
 
     if (-not $Reset) {
         $status = Invoke-RestMethod -Uri ($serverUrl + '/status/server') -TimeoutSec 8
-        if ($status.retcode -ne 0 -or $status.status.version -ne '7.1.0') {
-            throw 'The endpoint is not serving AstaPS 7.1.0.'
+        if ($status.retcode -ne 0 -or $status.status.version -ne '7.2.0') {
+            throw 'The endpoint is not serving AstaPS 7.2.0.'
         }
     }
     if ($CheckOnly) {
-        Write-Output ('Validated: CN 7.1.0, package complete, server reachable at ' + $serverUrl)
-        Write-Output 'No game files changed. Account sign-in and live PvP require in-game verification.'
+        Write-Output ('Validated: CN 7.2.0, package complete, server reachable at ' + $serverUrl)
+        Write-Output 'No game files changed. Account sign-in requires in-game verification.'
         return
     }
     if (Get-Process -Name YuanShen,GenshinImpact -ErrorAction SilentlyContinue) {
@@ -132,7 +132,6 @@ try {
         Write-Output ('Account: ' + $profile.accountName + '    UID: ' + $profile.uid)
         Write-Output 'Use the password in profile.json at the game login screen.'
     }
-    Write-Output 'PvP patch is enabled; the server must authorize both accounts.'
     if (-not $ConfigureOnly) {
         $env:ASTAPS_SERVER_URL = $serverUrl
         $env:LUNAGC_DISABLE = 'misc,console,ifix'

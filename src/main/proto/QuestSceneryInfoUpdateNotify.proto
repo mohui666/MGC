@@ -1,0 +1,8 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+import "QuestSceneryInfo.proto";
+
+message QuestSceneryInfoUpdateNotify {
+  QuestSceneryInfo scenery_info = 5;
+}

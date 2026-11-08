@@ -50,6 +50,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.LongSupplier;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import lombok.*;
@@ -57,7 +58,6 @@ import lombok.*;
 import static emu.grasscutter.GameConstants.ENTITY_ID_BIT_SHIFT;
 
 public class Scene {
-    @Getter @Setter private emu.grasscutter.game.activity.leylinechallenge.LeyLineChallengeRun leyLineChallengeRun;
     @Getter private final World world;
     @Getter private final SceneData sceneData;
     @Getter private final List<Player> players;
@@ -70,7 +70,9 @@ public class Scene {
     @Getter @Setter private transient emu.grasscutter.game.dailytask.DailyTaskGroupLifecycle.State dailyTaskGroups;
     @Getter private final BlossomManager blossomManager;
     private final HashSet<Integer> unlockedForces;
-    private final long startWorldTime;
+    private final LongSupplier sceneTimeSource;
+    private long lastSceneTimeNanos;
+    private long elapsedSceneTimeNanos;
     @Getter @Setter DungeonManager dungeonManager;
     @Getter Int2ObjectMap<Route> sceneRoutes;
     private Set<SpawnDataEntry.GridBlockId> loadedGridBlocks;
@@ -107,6 +109,12 @@ public class Scene {
     private final Map<Integer, Long> arlecchinoNaBoLReduceMs = new ConcurrentHashMap<>();
 
     public Scene(World world, SceneData sceneData) {
+        this(world, sceneData, System::nanoTime);
+    }
+
+    Scene(World world, SceneData sceneData, LongSupplier sceneTimeSource) {
+        this.sceneTimeSource = sceneTimeSource;
+        this.lastSceneTimeNanos = sceneTimeSource.getAsLong();
         this.world = world;
         this.sceneData = sceneData;
         this.players = new CopyOnWriteArrayList<>();
@@ -115,8 +123,6 @@ public class Scene {
 
         this.prevScene = 3;
         this.sceneRoutes = GameData.getSceneRoutes(getId());
-
-        this.startWorldTime = world.getWorldTime();
 
         this.spawnedEntities = ConcurrentHashMap.newKeySet();
         this.deadSpawnedEntities = ConcurrentHashMap.newKeySet();
@@ -199,13 +205,20 @@ public class Scene {
 
     public void setPaused(boolean paused) {
         if (this.isPaused != paused) {
+            this.getSceneTime(); // Account for elapsed scene time before changing pause state.
             this.isPaused = paused;
             this.broadcastPacket(new PacketSceneTimeNotify(this));
         }
     }
 
-    public int getSceneTime() {
-        return (int) (this.getWorld().getWorldTime() - this.startWorldTime);
+    /** Scene animation and combat time continue while a quest locks the in-game clock. */
+    public synchronized int getSceneTime() {
+        long now = this.sceneTimeSource.getAsLong();
+        if (!this.isPaused) {
+            this.elapsedSceneTimeNanos += now - this.lastSceneTimeNanos;
+        }
+        this.lastSceneTimeNanos = now;
+        return (int) (this.elapsedSceneTimeNanos / 1_000_000L);
     }
 
     public int getSceneTimeSeconds() {
@@ -261,7 +274,6 @@ public class Scene {
     public synchronized void removePlayer(Player player) {
         emu.grasscutter.game.quest.war.ReconstructedWarRuntime.capture(player);
         emu.grasscutter.game.quest.reconstruction.StoryReconstructionRuntime.capture(player);
-        PvpDuels.onPlayerLeave(player);
         this.scriptGalleries.onPlayerLeave(player);
         this.scriptVision.onPlayerLeave(player);
         this.scriptEyePoints.removePlayer(player.getUid());
@@ -539,7 +551,6 @@ public class Scene {
         if (visionAttacker instanceof EntityClientGadget gadget && !scriptVision.canSee(gadget.getOwner(), target)) return;
         if (target instanceof EntityAvatar avatar && visionAttacker != null
                 && !scriptVision.canSee(avatar.getPlayer(), visionAttacker)) return;
-        if (PvpDuels.handleAttack(this, result)) return;
         ElementType attackType = ElementType.getTypeByValue(result.getElementType());
 
         if (target == null) {
@@ -576,6 +587,11 @@ public class Scene {
         }
 
         GameEntity attacker = getEntityById(result.getAttackerId());
+        if (target instanceof EntityAvatar defender
+                && ((attacker instanceof EntityAvatar source
+                        && source.getPlayer() != defender.getPlayer())
+                    || (attacker instanceof EntityClientGadget gadget
+                        && gadget.getOwner() != defender.getPlayer()))) return;
         // Dulin's Blood ice break: while the buff is held, hitting solid ice or an ice seal shatters it
         // immediately and consumes the buff.
         try {
@@ -910,13 +926,6 @@ public class Scene {
             ArlecchinoBurstBoL.onTick(player);
         }
 
-        if (!getPlayers().isEmpty()) {
-            var towerManager = getPlayers().get(0).getTowerManager();
-            if (towerManager != null && towerManager.isInProgress()) {
-                towerManager.onTick();
-            }
-        }
-
         this.checkNpcGroup();
 
         this.finishLoading();
@@ -927,7 +936,7 @@ public class Scene {
 
     /**
      * Reports the handful of flags that stop the client's world dead while its menus keep working:
-     * a paused world or scene, locked game time, a scene time that is not advancing, or a player
+     * a paused world or scene, a scene time that is not advancing, or a player
      * stuck short of {@link Player.SceneLoadState#LOADED}. Any of these looks identical in game -
      * the avatar will not walk and everything else stands still - and none of them logs anything on
      * its own, so say so here rather than leaving it to be guessed at.
@@ -943,7 +952,7 @@ public class Scene {
         var notLoaded =
                 this.players.stream()
                         .anyMatch(p -> p.getSceneLoadState() != Player.SceneLoadState.LOADED);
-        var frozen = this.isPaused || world.isPaused() || world.isTimeLocked() || stalled || notLoaded;
+        var frozen = this.isPaused || world.isPaused() || stalled || notLoaded;
 
         var line =
                 "Scene {} tick: sceneTime={} ({}), scenePaused={}, worldPaused={}, timeLocked={},"
@@ -1216,9 +1225,7 @@ public class Scene {
             var spawnEntry = entity.getSpawnEntry();
             if (spawnEntry != null
                     && !(entity instanceof EntityWeapon)
-                    && !visible.contains(spawnEntry)
-                    && !(getSceneType() == SceneType.SCENE_WORLD
-                            && blossomManager.isNativeCampSpawn(spawnEntry))) {
+                    && !visible.contains(spawnEntry)) {
                 toRemove.add(entity);
                 spawnedEntities.remove(spawnEntry);
             }
@@ -1314,12 +1321,6 @@ public class Scene {
             emu.grasscutter.game.world.SnezhnayaExploreSpawnHelper.ensureNearby(this);
         } catch (Throwable __t) {
             emu.grasscutter.Grasscutter.getLogger().error("SnezhnayaExploreSpawnHelper nearby check failed", __t);
-        }
-        try {
-            emu.grasscutter.game.activity.leylinechallenge.LeyLineChallengeGroupLoader.ensureNearby(this);
-        } catch (Throwable __t) {
-            emu.grasscutter.Grasscutter.getLogger()
-                    .error("LeyLineChallengeGroupLoader nearby check failed", __t);
         }
         try {
             emu.grasscutter.game.world.OfferingSpawnHelper.ensureNearby(this);

@@ -20,7 +20,7 @@ public final class DungeonRestartGuard {
         var dungeonData = manager.getDungeonData();
         synchronized (manager) {
             return isEligible(dungeonData.getId(), dungeonData.getSceneId(), scene.getId(),
-                    dungeonData.getSubType(), manager.isTowerDungeon(),
+                    dungeonData.getSubType(), false,
                     manager.isFinishedSuccessfully(), manager.hasClaimedDomainReward(player.getUid()),
                     scene.getPlayers().size(), payload.length);
         }

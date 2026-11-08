@@ -15,7 +15,7 @@ import java.io.ByteArrayOutputStream;
  */
 public class PacketLoadingFadeNotify extends BasePacket {
 
-    public static final int OPCODE = 3674;
+    public static final int OPCODE = 0; // The alternate fade's 7.2 CmdId is not recovered.
 
     public PacketLoadingFadeNotify(int templateLoadingId, float durationSeconds) {
         super(OPCODE);

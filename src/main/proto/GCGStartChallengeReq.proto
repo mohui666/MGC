@@ -1,0 +1,10 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message GCGStartChallengeReq {
+  uint32 level_id = 3;
+  uint32 config_id = 7;
+  // Native DJIKODCDLAD enum; keep its numeric wire value for failure responses.
+  uint32 level_type = 13;
+}

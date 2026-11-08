@@ -1,0 +1,9 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message GCGPVEStartGameReq {
+  uint32 game_id = 1;
+  uint32 level_id = 6;
+  repeated uint32 affix_list = 14 [packed = true];
+}

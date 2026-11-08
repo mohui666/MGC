@@ -29,7 +29,6 @@ import emu.grasscutter.game.systems.AnnouncementSystem;
 import emu.grasscutter.game.systems.InventorySystem;
 import emu.grasscutter.game.systems.MultiplayerSystem;
 import emu.grasscutter.game.talk.TalkSystem;
-import emu.grasscutter.game.tower.TowerSystem;
 import emu.grasscutter.game.world.World;
 import emu.grasscutter.game.world.WorldDataSystem;
 import emu.grasscutter.net.packet.PacketHandler;
@@ -84,7 +83,6 @@ public final class GameServer extends KcpServer implements Iterable<Player> {
     private final WorldDataSystem worldDataSystem;
     private final BattlePassSystem battlePassSystem;
     private final CombineManger combineSystem;
-    private final TowerSystem towerSystem;
     private final AnnouncementSystem announcementSystem;
     private final QuestSystem questSystem;
     private final TalkSystem talkSystem;
@@ -133,7 +131,6 @@ public final class GameServer extends KcpServer implements Iterable<Player> {
             this.worldDataSystem = null;
             this.battlePassSystem = null;
             this.combineSystem = null;
-            this.towerSystem = null;
             this.announcementSystem = null;
             this.questSystem = null;
             this.talkSystem = null;
@@ -183,7 +180,6 @@ public final class GameServer extends KcpServer implements Iterable<Player> {
         this.dropSystemLegacy = new DropSystemLegacy(this);
         this.expeditionSystem = new ExpeditionSystem(this);
         this.combineSystem = new CombineManger(this);
-        this.towerSystem = new TowerSystem(this);
         this.worldDataSystem = new WorldDataSystem(this);
         this.battlePassSystem = new BattlePassSystem(this);
         this.announcementSystem = new AnnouncementSystem(this);
@@ -461,7 +457,6 @@ public final class GameServer extends KcpServer implements Iterable<Player> {
         // Settle which Spiral Abyss rotation is live now that the resources are in. Doing it here
         // rather than on the first abyss screen means a resource set that cannot build any rotation
         // says so at boot, not to whoever opens the abyss first.
-        this.announceTowerRotation();
 
         // Schedule game loop.
         gameLoop = new Timer();
@@ -487,22 +482,7 @@ public final class GameServer extends KcpServer implements Iterable<Player> {
         event.call();
     }
 
-    private void announceTowerRotation() {
-        try {
-            var schedule = this.towerSystem.getCurrentTowerScheduleData();
-            if (schedule == null) return;
 
-            var floors = this.towerSystem.getScheduleFloors();
-            Grasscutter.getLogger()
-                    .info(
-                            "Spiral Abyss: rotation {} is live, floors 9-12 are {}, next change {}.",
-                            schedule.getScheduleId(),
-                            floors,
-                            this.towerSystem.getNextScheduleChangeTime());
-        } catch (Throwable e) {
-            Grasscutter.getLogger().error("Could not settle the Spiral Abyss rotation.", e);
-        }
-    }
 
     /** Saves every player and world before the transport stops. Leaves any interrupt set. */
     public void onServerShutdown() {

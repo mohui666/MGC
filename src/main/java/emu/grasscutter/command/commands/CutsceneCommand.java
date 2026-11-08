@@ -76,8 +76,7 @@ public final class CutsceneCommand implements CommandHandler {
             }
 
             var scene = targetPlayer.getScene();
-            if ((scene != null && scene.getScriptManager().hasPendingCutscene(cutsceneId))
-                    || targetPlayer.getTowerManager().isMidHalfCutscenePending()) {
+            if ((scene != null && scene.getScriptManager().hasPendingCutscene(cutsceneId))) {
                 CommandOutput.sendMessage(sender,
                         "Cutscene " + cutsceneId
                                 + " is awaited by gameplay; manual playback was not started.");

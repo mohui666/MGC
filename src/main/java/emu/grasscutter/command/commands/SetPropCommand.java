@@ -3,7 +3,6 @@ package emu.grasscutter.command.commands;
 import emu.grasscutter.command.*;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.PlayerProperty;
-import emu.grasscutter.game.tower.TowerLevelRecord;
 import emu.grasscutter.server.packet.send.*;
 import java.util.*;
 import picocli.CommandLine;
@@ -35,13 +34,6 @@ public final class SetPropCommand implements CommandHandler {
         this.props.put("worldlevel", worldlevel);
         this.props.put("wl", worldlevel);
 
-        Prop abyss = new Prop("Tower Level", PseudoProp.TOWER_LEVEL);
-        this.props.put("abyss", abyss);
-        this.props.put("abyssfloor", abyss);
-        this.props.put("ut", abyss);
-        this.props.put("tower", abyss);
-        this.props.put("towerlevel", abyss);
-        this.props.put("unlocktower", abyss);
 
         Prop bplevel = new Prop("BP Level", PseudoProp.BP_LEVEL);
         this.props.put("bplevel", bplevel);
@@ -154,7 +146,6 @@ public final class SetPropCommand implements CommandHandler {
                     switch (prop.pseudoProp) {
                         case WORLD_LEVEL -> targetPlayer.setWorldLevel(value);
                         case BP_LEVEL -> targetPlayer.getBattlePassManager().setLevel(value);
-                        case TOWER_LEVEL -> setTowerLevel(sender, targetPlayer, value);
                         case GOD_MODE, UNLIMITED_STAMINA, UNLIMITED_ENERGY ->
                                 setBool(sender, targetPlayer, prop.pseudoProp, value);
                         case CAN_DIVE -> canDive(targetPlayer, value);
@@ -191,16 +182,7 @@ public final class SetPropCommand implements CommandHandler {
             case WORLD_LEVEL -> Integer.toString(player.getWorldLevel());
             case BP_LEVEL -> player.getBattlePassManager() == null
                     ? null : Integer.toString(player.getBattlePassManager().getLevel());
-            case TOWER_LEVEL -> {
-                var floorIds = player.getServer().getTowerSystem().getAllFloors();
-                var records = player.getTowerManager().getRecordMap();
-                int unlocked = 0;
-                for (int id : floorIds) {
-                    if (!records.containsKey(id)) break;
-                    unlocked++;
-                }
-                yield Integer.toString(unlocked);
-            }
+
             case GOD_MODE -> Boolean.toString(player.isInGodMode());
             case UNLIMITED_STAMINA -> Boolean.toString(player.isUnlimitedStamina());
             case UNLIMITED_ENERGY ->
@@ -213,28 +195,7 @@ public final class SetPropCommand implements CommandHandler {
         };
     }
 
-    private boolean setTowerLevel(Player sender, Player targetPlayer, int topFloor) {
-        List<Integer> floorIds = targetPlayer.getServer().getTowerSystem().getAllFloors();
-        if (topFloor < 0 || topFloor > floorIds.size()) {
-            CommandOutput.sendTranslatedMessage(
-                    sender, "commands.generic.invalid.value_between", "Tower Level", 0, floorIds.size());
-            return false;
-        }
 
-        Map<Integer, TowerLevelRecord> recordMap = targetPlayer.getTowerManager().getRecordMap();
-
-        for (int floor : floorIds.subList(0, topFloor)) {
-            if (!recordMap.containsKey(floor)) {
-                recordMap.put(floor, new TowerLevelRecord(floor));
-            }
-        }
-
-        for (int floor : floorIds.subList(topFloor, floorIds.size())) {
-            recordMap.remove(floor);
-        }
-
-        return true;
-    }
 
     private boolean setBool(Player sender, Player targetPlayer, PseudoProp pseudoProp, int value) {
         boolean enabled =
@@ -283,7 +244,6 @@ public final class SetPropCommand implements CommandHandler {
     enum PseudoProp {
         NONE,
         WORLD_LEVEL,
-        TOWER_LEVEL,
         BP_LEVEL,
         GOD_MODE,
         UNLIMITED_STAMINA,

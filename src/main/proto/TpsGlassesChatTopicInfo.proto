@@ -1,0 +1,12 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message TpsGlassesChatTopicInfo {
+  repeated uint32 chosen_option_list = 2;
+  // These fields retain native names until their meanings are recovered.
+  fixed32 KGBBAACLKLB = 3;
+  uint32 CPGANAPPFDM = 8;
+  uint32 progress = 10;
+  uint32 topic_id = 12;
+}

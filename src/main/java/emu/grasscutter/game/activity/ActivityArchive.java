@@ -115,7 +115,7 @@ public final class ActivityArchive {
                 .filter(entry -> ActivityAvailability.isRetained(entry.getKey()))
                 .map(Map.Entry::getValue).toList()));
         root.add("resourceRequirements", JsonUtils.toJson(List.of(
-                "保留当前 7.1.0 客户端及下载资源；JSON 无法替代已被客户端删除的音频、场景和玩法资源。",
+                "保留当前 7.2.0 客户端及下载资源；JSON 无法替代已被客户端删除的音频、场景和玩法资源。",
                 "保留 resources（当前 LunaGC-Resources 资源库）及本服务器 JAR；导入不会补出缺失的玩法实现。",
                 "玩家活动进度单独保存在 MongoDB activities 集合，普通关闭和重开不清空进度。")));
         return root;
@@ -231,9 +231,6 @@ public final class ActivityArchive {
         var c = saved.config();
         if (c == null) return;
         var expected = ORIGINALS.getOrDefault(saved.activityId(), createConfig(saved.activityId()));
-        // Earlier MGC builds saved this retained activity as NONE before its native enum was known.
-        if (saved.activityId() == 5269 && c.getActivityType() == 0)
-            c.setActivityType(ActivityType.NEW_ACTIVITY_LEY_LINE_CHALLENGE.getValue());
         if (c.getActivityId() != saved.activityId() || c.getScheduleId() != expected.getScheduleId()
                 || c.getActivityType() != expected.getActivityType())
             throw new IllegalArgumentException("不能变更活动 ID、协议类型或排期 ID。");

@@ -97,8 +97,6 @@ See [Activities documentation](./activities.md) for more information.
 | Imaginarium Theater           |                                                    |                                                                   |
 | Ley Line Outcrop              | ![broken](https://img.shields.io/badge/broken-red) | #174 gadgets spawned manually, but they cannot be interacted with |
 | Repertoire of Myriad Melodies |                                                    |                                                                   |
-| Spiral Abyss                  |                                                    |                                                                   |
-| Stygian Onslaught             |                                                    |                                                                   |
 | Travelers' Tales              |                                                    |                                                                   |
 | Valiant Chronicles            |                                                    |                                                                   |
 | Miliastra Wonderland          |                                                    |                                                                   |

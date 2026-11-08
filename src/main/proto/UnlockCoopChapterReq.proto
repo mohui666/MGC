@@ -1,0 +1,7 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message UnlockCoopChapterReq {
+  uint32 chapter_id = 15;
+}

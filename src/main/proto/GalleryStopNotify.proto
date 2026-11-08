@@ -1,0 +1,8 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message GalleryStopNotify {
+  uint32 gallery_id = 8;
+  uint32 reason = 13;
+}

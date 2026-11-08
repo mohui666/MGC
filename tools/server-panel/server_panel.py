@@ -160,7 +160,7 @@ class PanelController:
         if not self.project.is_dir():
             raise PanelError("配置的 MGC 项目目录不存在。", 500)
         self.port = port_number(config.get("port", 17966))
-        self.jar = self.project / "grasscutter-7.1.0.jar"
+        self.jar = self.project / "grasscutter-7.2.0.jar"
         self.token = secrets.token_urlsafe(32)
         self.processes = processes or WindowsProcesses()
         self.console = console or JavaConsole()

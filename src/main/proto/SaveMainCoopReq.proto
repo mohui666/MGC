@@ -1,0 +1,11 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message SaveMainCoopReq {
+  uint32 self_confidence = 2;
+  uint32 save_point_id = 3;
+  map<uint32, int32> normal_var_map = 4;
+  uint32 id = 6;
+  map<uint32, int32> temp_var_map = 12;
+}

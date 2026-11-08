@@ -370,7 +370,20 @@ public class EntityMonster extends GameEntity {
         // first set the challenge data
         challenge.ifPresent(c -> c.onMonsterDeath(this));
 
-        if (scriptManager.isInit() && this.getGroupId() > 0) {
+        if (scene.getBlossomManager() != null
+                && scene.getBlossomManager().isNativeCampGroup(this.getGroupId())) {
+            emu.grasscutter.Grasscutter.getLogger().info(
+                    "Ley-line monster death scene={} group={} config={} deathTriggers={}",
+                    scene.getId(), this.getGroupId(), this.getConfigId(),
+                    scriptManager.getTriggersByEvent(EventType.EVENT_ANY_MONSTER_DIE).stream()
+                            .filter(trigger -> trigger.getCurrentGroup().id == this.getGroupId())
+                            .count());
+        }
+        if (this.getGroupId() > 0
+                && (scriptManager.isInit()
+                    || (scene.getBlossomManager() != null
+                        && scene.getBlossomManager().isNativeCampGroup(this.getGroupId())
+                        && scriptManager.getGroupInstanceById(this.getGroupId()) != null))) {
             Optional.ofNullable(scriptManager.getScriptMonsterSpawnService())
                     .ifPresent(s -> s.onMonsterDead(this));
 
@@ -516,32 +529,6 @@ public class EntityMonster extends GameEntity {
                                 this.getFightProperty(c.getFlat())
                                         + (this.getFightProperty(c.getBase())
                                                 * (1f + this.getFightProperty(c.getPercent())))));
-
-        // If in tower, scale max hp by
-        //   +50%: Floors 3 – 7
-        //  +100%: Floors 8 – 11
-        //  +150%: Floor 12
-        var dungeonManager = getScene().getDungeonManager();
-        // recalcStats() runs from the constructor, so a monster can be built while the scene has no
-        // players yet (scene setup, or the teardown window in DungeonSystem.restartDungeon).
-        // Resolve the tower manager lazily so an empty player list can't blow up an ordinary spawn.
-        var players = getScene().getPlayers();
-        var towerManager = players.isEmpty() ? null : players.get(0).getTowerManager();
-        if (dungeonManager != null && dungeonManager.isTowerDungeon() && towerManager != null) {
-            var floor = towerManager.getCurrentFloorNumber();
-            float additionalScaleFactor = 0f;
-            if (floor >= 12) {
-                additionalScaleFactor = 1.5f;
-            } else if (floor >= 8) {
-                additionalScaleFactor = 1.f;
-            } else if (floor >= 3) {
-                additionalScaleFactor = .5f;
-            }
-
-            this.setFightProperty(
-                    FightProperty.FIGHT_PROP_MAX_HP,
-                    this.getFightProperty(FightProperty.FIGHT_PROP_MAX_HP) * (1 + additionalScaleFactor));
-        }
 
         if (!spawnFightProperties.isEmpty()) MonsterSpawnProperties.apply(this, spawnFightProperties);
 

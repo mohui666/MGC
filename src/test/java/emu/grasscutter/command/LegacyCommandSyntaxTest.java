@@ -137,9 +137,9 @@ class LegacyCommandSyntaxTest {
             "spawn 21010101 x5 lv90", "spawn 2008 x25", "spawn 21010101 x1 lv90 hp100 maxhp100 atk10 def10 ai1",
             "spawn 70220005 x1 state201 100 200 300",
             // PageTasks / CustomCommands
-            "prop god on", "prop ns on", "prop ue on", "prop wl 8", "prop unlockmap 1", "prop ut 12", "prop bp 50",
+            "prop god on", "prop ns on", "prop ue on", "prop wl 8", "prop unlockmap 1", "prop bp 50",
             "prop fly on", "prop is_game_time_locked on", "prop is_weather_locked on", "prop SetOpenState 47",
-            "prop UnsetOpenState 48", "prop bplevel 10", "prop towerlevel 8", "prop worldlevel 8",
+            "prop UnsetOpenState 48", "prop bplevel 10", "prop worldlevel 8",
             "setfetterlevel 10", "h", "kill 0", "pos", "reload", "resetconst", "resetconst all",
             "clear all lv90 r5 5*", "clear wp lv90 r5 5*", "clear art lv20 5*", "clear mat",
             "killall", "tpall", "list uid", "say hi", "a welcome", "stop", "unlockall", "troubleshoot",

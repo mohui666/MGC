@@ -1,0 +1,8 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message TaskVar {
+  repeated int32 value_list = 3 [packed = true];
+  uint32 key = 14;
+}

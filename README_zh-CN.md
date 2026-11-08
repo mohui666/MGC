@@ -1,18 +1,21 @@
 # MGC · 7.1 默绘定制版
 
-本版补齐主线、森林书及重要世界任务机制，重建缺失关卡，支持可信好友 PvP 配对和公网/局域网不同游戏端口。请配套应用[剧情资源增量](tools/quest-resource-patches/README.md)，连接包源码见[一键连接模板](client/package-template/README.md)，支持范围见[剧情说明](docs/quest/runtime-support.md)。
+本版补齐主线、森林书及重要世界任务机制，重建缺失关卡，支持公网/局域网不同游戏端口。请配套应用[剧情资源增量](tools/quest-resource-patches/README.md)，连接包源码见[一键连接模板](client/package-template/README.md)，支持范围见[剧情说明](docs/quest/runtime-support.md)。
 
-包含原生 PVP 与多个假玩家测试目标，客户端编译及部署见 [client/](client/README.md)。
+本版服务端升级至 7.2.0，已移除 PvP、深渊和幽境玩法。客户端源码及部署见 [client/](client/README.md)，7.2 客户端尚未实机验证。
 
-提供[本机网页管理面板](tools/server-panel/README.md)，安装后双击 HTML 查看状态及开关服。当前深渊可通过[MGC 自编波次生成器](tools/tower/README.md)加载自有客户端的敌人种类和等级，数量、波次、站位由 MGC 编写。限时活动已停用；幽境目前只接入配置，玩法尚未完整恢复。
+提供[本机网页管理面板](tools/server-panel/README.md)，安装后双击 HTML 查看状态及开关服。限时活动继续停用。
 
 [English](README.md) · 简体中文 · [繁體中文](README_zh-TW.md)
 
-一个基于 Grasscutter 的《原神》**7.1.0** 私人服务器。
+一个基于 Grasscutter 的《原神》**7.2.0** 私人服务器。
 
 此源码版基于 [MeChen618/AstaPS](https://github.com/MeChen618/AstaPS)，保留原服务端许可证及客户端补丁的来源署名。
 
 > 这是一个研究与保存性质的项目，与 HoYoverse / miHoYo 没有任何从属、背书或关联，亦不作商业用途。
+
+> [!WARNING]
+> 7.2 适配仍在进行中，目前还有很多 bug。部分在 7.1 上正常的功能暂时不可用，尚缺的协议消息和字段见 [docs/protocol-7.2-gaps.md](docs/protocol-7.2-gaps.md)。
 
 如果你能修复问题，请帮帮我。
 
@@ -22,8 +25,8 @@
 |---|---|
 | Java | 编译需要 **JDK 21**，运行需要 **Java 21**。AstaPS 使用了虚拟线程等 Java 21 API。 |
 | MongoDB | Community Server，必须在服务器启动前先跑起来。 |
-| 游戏客户端 | 原神 7.1.0。Windows 客户端补丁源码与部署说明位于 [client/](client/README.md)。 |
-| 资源文件 | 7.1.0 的资源包，解压到服务器目录下的 `resources/`。如果没有资源文件，可以通过[该链接](https://github.com/MeChen618/AstaPS-Resource)下载。 |
+| 游戏客户端 | 原神 7.2.0。官方客户端会校验 region 签名，要连私服需要另打客户端补丁，例如 [hk4e-patch-universal](https://github.com/MeChen618/patch)。本仓库保留[客户端补丁源码](client/README.md)，尚未验证 7.2 客户端。 |
+| 资源文件 | 7.2.0 的资源包，解压到服务器目录下的 `resources/`。如果没有资源文件，可以通过[该链接](https://github.com/MeChen618/AstaPS-Resource)下载。 |
 
 ## 编译
 
@@ -42,14 +45,14 @@ javac -version
 ./gradlew jar -PskipHandbook=1
 ```
 
-`grasscutter-7.1.0.jar` 会生成在项目根目录。去掉 `-PskipHandbook=1` 可一并编译游戏内的手册；该步骤需要 NodeJS，没有就会失败。
+`grasscutter-7.2.0.jar` 会生成在项目根目录。去掉 `-PskipHandbook=1` 可一并编译游戏内的手册；该步骤需要 NodeJS，没有就会失败。
 
 Windows 上用 `.\gradlew.bat`。
 
 ## 运行
 
 1. 启动 MongoDB。
-2. 把 7.1.0 资源包放进 `resources/`。
+2. 把 7.2.0 资源包放进 `resources/`。
 3. 先运行一次 jar。它会生成 `config.json`，若缺少关键内容则退出。
 4. 再启动一次。默认情况下，调度服务器监听 `8088`，游戏服务器监听 `22101`。
 5. 把客户端指向调度服务器：[GrasscutterTools](https://github.com/jie65535/GrasscutterCommandGenerator) 自带代理，也可以用 Fiddler、mitmproxy 或客户端补丁。
@@ -67,15 +70,11 @@ give 202 --amount 3 @10001
 
 详细说明见 [CLI 迁移文档](docs/cli-picocli-migration.md)；插件开发参阅 [命令 API v5](docs/plugin-command-api-v5.md)。
 
-## TPS 射击（7.1）
-
-至冬的第三人称射击玩法可用。命令、TPS 秘境和尚未确定的部分见 [docs/tps/README.md](docs/tps/README.md)。
-
 ## 许可
 
 以 **GNU General Public License v3.0** 发布。见 [`LICENSE`](LICENSE)。
 
-`LICENSE-ClassGraph.txt` 不是本项目的许可。ClassGraph 是一个 MIT 许可的依赖，其编译后的类随 `grasscutter-7.1.0.jar` 一同分发，MIT 只要求其声明随附其中。
+`LICENSE-ClassGraph.txt` 不是本项目的许可。ClassGraph 是一个 MIT 许可的依赖，其编译后的类随 `grasscutter-7.2.0.jar` 一同分发，MIT 只要求其声明随附其中。
 
 ## 致谢
 
@@ -87,4 +86,4 @@ give 202 --amount 3 @10001
 
 ## 协议来源
 
-协议定义来源于 [genshin-protocol](https://gitlab.com/kitkat-multiverse/genshin-protocol)。
+协议定义来源于 **Shizuki♡**。NT 来自 **Shizuki♡**。

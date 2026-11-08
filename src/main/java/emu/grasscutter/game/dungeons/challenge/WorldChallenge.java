@@ -108,24 +108,11 @@ public class WorldChallenge {
             Grasscutter.getLogger().debug("Could not start a in progress challenge.");
             return;
         }
-        var player = scene.getPlayers().isEmpty() ? null : scene.getPlayers().get(0);
-        var towerManager = player != null ? player.getTowerManager() : null;
-        if (towerManager != null && towerManager.isAwaitingTeamReconfigure()) {
-            Grasscutter.getLogger()
-                    .info(
-                            "WorldChallenge.start blocked — awaiting tower team reconfigure uid={}",
-                            player.getUid());
-            return;
-        }
         this.progress = true;
         this.startedAt = getScene().getSceneTimeSeconds();
         getScene().broadcastPacket(new PacketDungeonChallengeBeginNotify(this));
         challengeTriggers.forEach(t -> t.onBegin(this));
 
-        var dungeonManager = scene.getDungeonManager();
-        if (dungeonManager != null && dungeonManager.isTowerDungeon() && towerManager != null) {
-            towerManager.onBegin();
-        }
     }
 
     public void done() {
@@ -148,45 +135,13 @@ public class WorldChallenge {
                                                     String.valueOf(this.getChallengeId())));
         }
 
-        // Tower lua (TPL_TIME) expects REMAINING seconds in param2 (it records the remaining time).
-        // Non-tower scripts historically used elapsed; keep that unless this is a tower dungeon.
-        int param2 = finishedTime;
-        boolean towerDungeon = dungeonManager != null && dungeonManager.isTowerDungeon();
-        if (towerDungeon && this.timeLimit > 0) {
-            param2 = Math.max(0, this.timeLimit - this.finishedTime);
-            Grasscutter.getLogger()
-                    .info(
-                            "Tower challenge success param2=remaining {} (elapsed={}, limit={})",
-                            param2,
-                            finishedTime,
-                            this.timeLimit);
-            // Pin remaining on TowerManager — lower-half ActiveChallenge reads this if TPL_TIME races.
-            if (!scene.getPlayers().isEmpty()) {
-                var tm = scene.getPlayers().get(0).getTowerManager();
-                if (tm != null) {
-                    tm.rememberAbyssCarryRemaining(param2);
-                }
-            }
-        }
+        int param2 = this.finishedTime;
         var challengeSuccess =
                 scriptManager.callEvent(
                         new ScriptArgs(this.getGroup().id, EventType.EVENT_CHALLENGE_SUCCESS)
                                 .setParam1(this.getChallengeIndex())
                                 .setParam2(param2)
                                 .setEventSource(this.getChallengeIndex()));
-
-        // Lua TowerMirrorTeamSetUp / stage=1 is async via callEvent. Pass-condition settle must
-        // wait, or the chamber settles on the upper half and the mid-half team swap is cancelled.
-        if (towerDungeon && challengeSuccess != null) {
-            try {
-                challengeSuccess.get(5, java.util.concurrent.TimeUnit.SECONDS);
-            } catch (Throwable t) {
-                Grasscutter.getLogger()
-                        .warn(
-                                "Tower wait EVENT_CHALLENGE_SUCCESS failed: {}",
-                                t.toString());
-            }
-        }
 
         this.getScene()
                 .triggerDungeonEvent(
@@ -222,18 +177,13 @@ public class WorldChallenge {
         getScene().broadcastPacket(new PacketDungeonChallengeFinishNotify(this));
     }
 
-    /**
-     * Mid-half handoff: clear the upper-half challenge HUD as a success without re-firing Lua
-     * success events or despawning (tide already unloaded by TowerMirrorTeamSetUp).
-     */
+    /** Completes a child challenge without dispatching a second Lua success event. */
     public void finishSuccessQuiet() {
         this.progress = false;
         this.success = true;
-        this.finishedTime =
-                Math.max(0, (int) (this.scene.getSceneTimeSeconds() - this.startedAt));
+        this.finishedTime = Math.max(0, this.scene.getSceneTimeSeconds() - this.startedAt);
         getScene().broadcastPacket(new PacketDungeonChallengeFinishNotify(this));
     }
-
     private void finish(boolean success) {
         this.progress = false;
         this.success = success;

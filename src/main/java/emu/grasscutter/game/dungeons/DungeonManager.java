@@ -62,7 +62,6 @@ public final class DungeonManager {
     @Getter private int startSceneTime = 0;
     @Getter private boolean started;
     @Getter private boolean persistentProgressRestored;
-    @Setter @Getter private boolean towerDungeon = false;
 
     DungeonTrialTeam trialTeam = null;
 
@@ -92,32 +91,6 @@ public final class DungeonManager {
         }
 
         if (isFinishedSuccessfully()) {
-            // Spiral Abyss mid-half: upper challenge success can satisfy pass conditions before
-            // the lower team is applied. Settling now advances the chamber and cancels the swap.
-            if (isTowerDungeon() && !scene.getPlayers().isEmpty()) {
-                var tower = scene.getPlayers().get(0).getTowerManager();
-                if (tower != null && tower.isMidHalfCutscenePending()) {
-                    Grasscutter.getLogger()
-                            .info(
-                                    "Tower finishDungeon deferred uid={} - mid-half team swap pending",
-                                    scene.getPlayers().get(0).getUid());
-                    return;
-                }
-                if (scene.getLoadedGroups().stream()
-                        .anyMatch(
-                                g -> {
-                                    var variables = scene.getScriptManager().getVariables(g.id);
-                                    return variables != null
-                                            && variables.containsKey("stage")
-                                            && Integer.valueOf(1).equals(variables.get("stage"));
-                                })) {
-                    Grasscutter.getLogger()
-                            .info(
-                                    "Tower finishDungeon deferred uid={} - lua stage=1 (lower half pending)",
-                                    scene.getPlayers().get(0).getUid());
-                    return;
-                }
-            }
             finishDungeon();
         }
     }
@@ -130,13 +103,7 @@ public final class DungeonManager {
     }
 
     public int getLevelForMonster(int id) {
-        if (isTowerDungeon()) {
-            // Tower dungeons have their own level setting in TowerLevelData
-            return scene.getPlayers().get(0).getTowerManager().getCurrentMonsterLevel();
-        } else {
-            // TODO should use levelConfigMap? and how?
-            return dungeonData.getShowLevel();
-        }
+        return dungeonData.getShowLevel();
     }
 
     public boolean isWayPointActive(int pointId) {
@@ -418,9 +385,7 @@ public final class DungeonManager {
         if (scene.getDungeonSettleListeners() != null) {
             scene.getDungeonSettleListeners().forEach(o -> o.onDungeonSettle(this, endReason));
         }
-        if (isTowerDungeon()) {
-            scene.getPlayers().forEach(player -> player.getTowerManager().onEnd());
-        }
+
         ended = true;
     }
 

@@ -58,7 +58,7 @@ class ActivityAvailabilityTest {
         var packet = new PacketActivityScheduleInfoNotify(
                 List.of(config(5072), config(5344), config(5269), config(5244), config(6010)));
         var response = ActivityScheduleInfoNotify.parseFrom(packet.getData());
-        assertEquals(List.of(5269, 5244, 6010), response.getActivityScheduleListList().stream()
+        assertEquals(List.of(5244, 6010), response.getActivityScheduleListList().stream()
                 .map(item -> item.getActivityId()).toList());
     }
 
@@ -67,13 +67,17 @@ class ActivityAvailabilityTest {
                 () -> ActivityManager.applyArchiveConfig(5072, config(5072)));
     }
 
-    @Test void removedDungeonCannotBeEnteredOrHandedOff() {
+    @Test void removedDungeonCannotBeEntered() {
         var system = new DungeonSystem(null);
         assertFalse(system.enterDungeon(null, 0, 10954, true));
-        assertFalse(system.handoffDungeon(null, 10954, List.of()));
-        assertFalse(ActivityAvailability.isRemovedEventDungeon(20000));
+        assertTrue(ActivityAvailability.isRemovedEventDungeon(20000));
         assertFalse(ActivityAvailability.isRemovedEventDungeon(20003));
         assertFalse(ActivityAvailability.isRemovedEventDungeon(3310));
+        for (var type : List.of("DUNGEON_TOWER", "DUNGEON_LEY_LINE_CHALLENGE")) {
+            GameData.getDungeonDataMap().put(10954,
+                    JsonUtils.decode("{\"id\":10954,\"type\":\"" + type + "\"}", DungeonData.class));
+            assertFalse(system.enterDungeon(null, 0, 10954, true));
+        }
     }
 
     @Test void aPermanentReferenceOrCoreStoryDungeonIsNeverBlocked() {

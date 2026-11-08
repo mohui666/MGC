@@ -100,7 +100,7 @@ final class WorldQuestFixesTest {
         var dungeons = new DungeonSystem(null);
 
         assertFalse(dungeons.enterDungeon(player, 1, DUNGEON, true));
-        assertFalse(dungeons.handoffDungeon(player, DUNGEON, List.of()));
+
         assertEquals(0, player.getPrevSceneForDungeon());
     }
 

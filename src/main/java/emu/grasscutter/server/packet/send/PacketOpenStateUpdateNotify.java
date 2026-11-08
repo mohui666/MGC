@@ -20,7 +20,7 @@ public class PacketOpenStateUpdateNotify extends BasePacket {
         GameData.getOpenStateList().stream().map(OpenStateData::getId).forEach(id -> {
             // If the player has an open state stored in their map, then it would always override any default value
             if (player.getOpenStates().containsKey(id)) {
-                proto.putOpenStateMap(id, player.getProgressManager().getOpenState(id));
+                proto.putOpenStateMap(id, player.getProgressManager().getClientOpenState(id));
             }
             // Otherwise, add the state if it is contained in the set of default open states.
             else if (PlayerProgressManager.DEFAULT_OPEN_STATES.contains(id)) {
@@ -28,14 +28,12 @@ public class PacketOpenStateUpdateNotify extends BasePacket {
             }
         });
 
-        // The 7.1 table omits TOWER (42); its native DungeonEntry requirements are checked by
-        // PlayerProgressManager. Include the stored result in the login snapshot as well.
-        if (player.getOpenStates().containsKey(42)) {
-            proto.putOpenStateMap(42, player.getProgressManager().getOpenState(42));
-        }
+        // Hide removed modes even when an older player document has unlocked them.
+        proto.putOpenStateMap(42, 0);
+        proto.putOpenStateMap(4601, 0);
 
         // Always unlock OPEN_STATE_RESIN (45). resinUsage only gates consumption — the map/HUD
-        // counter must still stack with widgets like the abyss floor/chamber display.
+        // counter must still be visible on the map and HUD.
         player.getOpenStates().put(45, 1);
         proto.putOpenStateMap(45, 1);
 

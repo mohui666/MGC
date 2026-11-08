@@ -7,7 +7,6 @@ import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.binout.ScenePointEntry;
 import emu.grasscutter.data.excels.OpenStateData;
 import emu.grasscutter.data.excels.OpenStateData.OpenStateCondType;
-import emu.grasscutter.game.dungeons.enums.DungunEntryType;
 import emu.grasscutter.game.props.ActionReason;
 import emu.grasscutter.game.quest.enums.*;
 import emu.grasscutter.net.proto.RetcodeOuterClass.Retcode;
@@ -48,7 +47,6 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
      * LunaGC does; without it the 7.0 world region never opens past the starter boundary.
      */
     static final int OPEN_STATE_LIMIT_REGION_GLOBAL = 48;
-    private static final int OPEN_STATE_TOWER = 42;
 
     public static final Set<Integer> IGNORED_OPEN_STATES =
             Set.of(
@@ -192,7 +190,16 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
 
     /** The outgoing client view may open the starter boundary without finishing its quest. */
     public int getClientOpenState(int openState) {
+        if (openState == 42 || openState == 4601) return 0;
         return openState == 47 && this.player.isExplorationUnlocked() ? 1 : getOpenState(openState);
+    }
+
+    private void notifyBlossom(int sceneId) {
+        if (this.player.getScene() != null
+                && this.player.getSceneId() == sceneId
+                && this.player.getScene().getBlossomManager() != null) {
+            this.player.getScene().getBlossomManager().notifyIcon();
+        }
     }
 
     private void setOpenState(int openState, int value, boolean sendNotify) {
@@ -208,6 +215,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
             if (sendNotify) {
                 player.getSession().send(new PacketOpenStateChangeNotify(openState, getClientOpenState(openState)));
             }
+            if (openState == 53 && sendNotify) notifyBlossom(3);
         }
     }
 
@@ -223,16 +231,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
         return quest != null && quest.getState() == QuestState.QUEST_STATE_FINISHED;
     }
 
-    /** 7.1 keeps the abyss entrance requirements in DungeonEntry, without an OpenState row 42. */
-    private boolean canUnlockTower() {
-        var entry = GameData.getDungeonEntryDataMap().get(1001);
-        return entry != null
-                && entry.getType() == DungunEntryType.DUNGEON_ENTRY_TYPE_OBSCURAE
-                && entry.getSceneId() == 3
-                && entry.getDungeonEntryId() == 45
-                && entry.getLevelCondition() > 0
-                && entry.getUnmetCondition(player.getLevel(), this::isQuestFinished) == null;
-    }
+
 
     private boolean areConditionsMet(OpenStateData openState) {
         // Check all conditions and test if at least one of them is violated.
@@ -279,11 +278,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
         // Get the data for this open state.
         OpenStateData data = GameData.getOpenStateDataMap().get(openState);
         if (data == null) {
-            if (openState == OPEN_STATE_TOWER && value == 1 && canUnlockTower()) {
-                this.setOpenState(openState, value);
-                this.player.sendPacket(new PacketSetOpenStateRsp(openState, value));
-                return;
-            }
+
             this.player.sendPacket(new PacketSetOpenStateRsp(Retcode.RET_FAIL));
             return;
         }
@@ -325,11 +320,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
                 this.setOpenState(state.getId(), 1, sendNotify);
             }
         }
-        if (!GameData.getOpenStateDataMap().containsKey(OPEN_STATE_TOWER)
-                && getOpenState(OPEN_STATE_TOWER) == 0
-                && canUnlockTower()) {
-            this.setOpenState(OPEN_STATE_TOWER, 1, sendNotify);
-        }
+
     }
 
     public void tryUnlockOpenStates() {
@@ -1197,7 +1188,8 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
 
     public void unlockSceneArea(int sceneId, int areaId) {
         // Add the area to the list of unlocked areas in its scene.
-        this.player.getUnlockedSceneAreas(sceneId).add(areaId);
+        boolean changed = this.player.getUnlockedSceneAreas(sceneId).add(areaId);
+        if (changed) notifyBlossom(sceneId);
 
         // A quest may request area 1 before statue (3,7) is activated.
         // Preserve quest progress but do not reveal the area on the client yet.
@@ -1263,6 +1255,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
             } catch (Throwable ignored) {
             }
         }
+        if (!newly.isEmpty()) notifyBlossom(sceneId);
     }
 
     /**
@@ -1299,6 +1292,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
         }
 
         var areas = this.player.getUnlockedSceneAreas(sceneId);
+        boolean changed = !areas.equals(justified);
         areas.clear();
         areas.addAll(justified);
         this.player.save();
@@ -1311,6 +1305,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
                         this.player.getUid(),
                         sceneId,
                         justified.size());
+        if (changed) notifyBlossom(sceneId);
     }
 
     /** Give replace costume to player (Amber, Jean, Mona, Rosaria) */

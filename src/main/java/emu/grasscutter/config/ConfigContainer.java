@@ -512,7 +512,6 @@ public class ConfigContainer {
         public Questing questing = new Questing();
         public ResinOptions resinOptions = new ResinOptions();
         public Rates rates = new Rates();
-        public TowerOptions tower = new TowerOptions();
 
         public HandbookOptions handbook = new HandbookOptions();
         public BirthdayMailOptions birthdayMail = new BirthdayMailOptions();
@@ -536,29 +535,7 @@ public class ConfigContainer {
             public float mora = 1.0f;
         }
 
-        /** Spiral Abyss. */
-        public static class TowerOptions {
-            /**
-             * Which rotation to serve, or 0 to follow the official resource open/close times.
-             *
-             * <p>Missing battle scripts reject entry instead of silently selecting an old season.
-             * An explicit id selects that season, subject to the same entry resource checks.
-             */
-            public int scheduleId = 0;
 
-            /**
-             * Cycle through historical rotations daily at 04:00 instead of following official dates.
-             *
-             * <p>Off by default. This is an operator option for historical seasons.
-             */
-            public boolean rotate = false;
-
-            /** How many of the newest resource rotations to cycle through. 0 uses every one. */
-            public int rotationPool = 12;
-
-            /** Hand floors 1-8 over already cleared. Off plays the corridor for real. */
-            public boolean skipEntranceFloors = true;
-        }
 
         public static class ResinOptions {
             public boolean resinUsage = false;
@@ -589,7 +566,7 @@ public class ConfigContainer {
         /** How the login Lua shell watermark is sent; its text is the built-in LuaShell chunk. */
         public static class WatermarkOptions {
             /* CmdId to send the wind seed notify under. 0 (recommended) uses
-             * PacketOpcodes.WindSeedType1Notify, 29056 in 7.1. Set to -1 to send nothing at all.
+             * PacketOpcodes.WindSeedType1Notify, 21002 in 7.2 (29056 in 7.1). Set to -1 to send nothing at all.
              *
              * If the client ever starts crashing a second or two after login, set this to -1 first:
              * this is the one packet whose payload the client EXECUTES as Lua, so a payload it does

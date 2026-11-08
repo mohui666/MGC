@@ -7,7 +7,6 @@ import emu.grasscutter.data.excels.dungeon.*;
 import emu.grasscutter.game.dungeons.fallback.MissingDomainFallbackManager;
 import emu.grasscutter.game.dungeons.handlers.DungeonBaseHandler;
 import emu.grasscutter.game.player.Player;
-import emu.grasscutter.game.tower.TowerAbyssFix;
 import emu.grasscutter.game.props.SceneType;
 import emu.grasscutter.game.world.*;
 import emu.grasscutter.net.packet.*;
@@ -146,44 +145,6 @@ public final class DungeonSystem extends BaseGameSystem {
         return true;
     }
 
-    /** used in tower dungeons handoff */
-    public boolean handoffDungeon(
-            Player player, int dungeonId, List<DungeonSettleListener> dungeonSettleListeners) {
-        if (emu.grasscutter.game.activity.ActivityAvailability.isRemovedEventDungeon(dungeonId)) {
-            return false;
-        }
-        DungeonData data = GameData.getDungeonDataMap().get(dungeonId);
-
-        if (data == null) {
-            return false;
-        }
-        Grasscutter.getLogger()
-                .info(
-                        "{}({}) is trying to enter tower dungeon {}",
-                        player.getNickname(),
-                        player.getUid(),
-                        dungeonId);
-
-        Scene current = player.getScene();
-        if (current != null
-                && current.getSceneType() == SceneType.SCENE_DUNGEON
-                && (TowerAbyssFix.isInTowerDungeon(player)
-                        || (current.getDungeonManager() != null
-                                && current.getDungeonManager().isTowerDungeon()))) {
-            TowerAbyssFix.endChallengeUi(player);
-        }
-
-        if (!player.getWorld().transferPlayerToScene(player, data.getSceneId(), data)) {
-            return false;
-        }
-        var scene = player.getScene();
-        var dungeonManager = new DungeonManager(scene, data);
-        dungeonManager.setTowerDungeon(true);
-        scene.setDungeonManager(dungeonManager);
-        dungeonSettleListeners.forEach(scene::addDungeonSettleObserver);
-        return true;
-    }
-
     public void exitDungeon(Player player) {
         Scene scene = player.getScene();
 
@@ -202,20 +163,10 @@ public final class DungeonSystem extends BaseGameSystem {
         DungeonManager dungeonManager = scene.getDungeonManager();
         DungeonData dungeonData = dungeonManager != null ? dungeonManager.getDungeonData() : null;
         Position prevPos = new Position(GameConstants.START_POSITION);
-        boolean towerDungeon =
-                (dungeonManager != null && dungeonManager.isTowerDungeon())
-                        || TowerAbyssFix.isInTowerDungeon(player);
-
-        if (towerDungeon) {
-            prevScene = TowerAbyssFix.resolveExitScene(player, prevScene);
-            prevPos = TowerAbyssFix.resolveExitPosition(player, prevScene, scene.getPrevScenePoint());
-            player.getRotation().set(TowerAbyssFix.resolveExitRotation(player));
-        }
-
         if (dungeonData != null) {
             ScenePointEntry entry = GameData.getScenePointEntryById(prevScene, scene.getPrevScenePoint());
 
-            if (!towerDungeon && entry != null) {
+            if (entry != null) {
                 prevPos.set(entry.getPointData().getTranPos());
                 if (emu.grasscutter.game.quest.world.QuestSceneOverrideRuntime.resolveDungeonExit(
                             player, dungeonData.getId()) != null
@@ -235,21 +186,6 @@ public final class DungeonSystem extends BaseGameSystem {
             // for any dead avatar to prevent switching into them.
             player.getTeamManager().checkCurrentAvatarIsAlive(null);
         }
-        if (towerDungeon) {
-            TowerAbyssFix.endChallengeUi(player);
-            TowerAbyssFix.clearEntry(player);
-            player.getTowerManager().clearAbyssResume();
-            player.getTowerManager().clearLevelEntityConfigs();
-            // Finishing a floor advances CurLevelRecord to the next floor; without clearing it the
-            // abyss UI thinks a run is still active and blocks reward claiming with the "continue challenge?" prompt.
-            player.sendPacket(
-                    emu.grasscutter.server.packet.send.PacketTowerCurLevelRecordChangeNotify.empty());
-        }
-        player.getTowerManager().clearEntry();
-        if (dungeonManager != null) {
-            dungeonManager.setTowerDungeon(false);
-        }
-
         // Transfer player back to world after a small delay.
         // This wait is important for avoiding double teleports,
         // which specifically happen when player quits a dungeon
@@ -284,15 +220,6 @@ public final class DungeonSystem extends BaseGameSystem {
             dungeonManager.restartDungeon();
         var dungeonData = dungeonManager.getDungeonData();
         var sceneId = dungeonData.getSceneId();
-        var isTower = dungeonManager.isTowerDungeon();
-
-        if (isTower || TowerAbyssFix.isInTowerDungeon(player)) {
-            TowerAbyssFix.endChallengeUi(player);
-            var tower = player.getTowerManager();
-            tower.onEnd();
-            tower.restartCurrentChamber();
-        }
-
         // Preserve the exit destination before destroying the old scene.
         var prevScene = scene.getPrevScene();
         var pointId = scene.getPrevScenePoint();
@@ -318,19 +245,11 @@ public final class DungeonSystem extends BaseGameSystem {
                 restartedScene.setPrevScene(prevScene);
                 restartedScene.setPrevScenePoint(pointId);
                 var newManager = new DungeonManager(restartedScene, dungeonData);
-                newManager.setTowerDungeon(isTower);
                 restartedScene.setDungeonManager(newManager);
-                if (isTower) {
-                    restartedScene.addDungeonSettleObserver(new TowerDungeonSettleListener());
-                } else {
-                    MissingDomainFallbackManager.install(restartedScene, dungeonData);
-                    restartedScene.addDungeonSettleObserver(basicDungeonSettleObserver);
-                }
+                MissingDomainFallbackManager.install(restartedScene, dungeonData);
+                restartedScene.addDungeonSettleObserver(basicDungeonSettleObserver);
             }
-            if (isTower) {
-                TowerAbyssFix.prepareFirstChamber(participant);
-                participant.getTowerManager().notifyCurLevelRecordChange();
-            } else if (DomainDungeonHelper.isDomainScene(joinedScene)) {
+            if (DomainDungeonHelper.isDomainScene(joinedScene)) {
                 DomainDungeonHelper.onPlayerEnterDomain(participant);
             }
             restored++;

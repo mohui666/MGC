@@ -55,17 +55,20 @@ public class HandlerSelectWorktopOptionReq extends PacketHandler {
                 return;
             }
 
-            session.getPlayer().getScene().selectWorktopOptionWith(req);
-            session
-                    .getPlayer()
-                    .getScene()
-                    .getScriptManager()
-                    .callEvent(
-                            new ScriptArgs(
-                                    entity.getGroupId(),
-                                    EventType.EVENT_SELECT_OPTION,
-                                    entity.getConfigId(),
-                                    req.getOptionId()).setUid(session.getPlayer().getUid()));
+            var scene = session.getPlayer().getScene();
+            // Ley-line encounters dispatch their original EVENT_SELECT_OPTION once.
+            // Do not also deliver the legacy EVENT_SELECT_OPTION trigger.
+            boolean notifyLua = !(entity instanceof EntityGadget flower
+                    && scene.getBlossomManager() != null
+                    && scene.getBlossomManager().isAuthoredWorktop(
+                            flower.getGroupId(), flower.getGadgetId())
+                    && req.getOptionId() == 187);
+            scene.selectWorktopOptionWith(req);
+            if (notifyLua) {
+                scene.getScriptManager().callEvent(
+                        new ScriptArgs(entity.getGroupId(), EventType.EVENT_SELECT_OPTION,
+                                entity.getConfigId(), req.getOptionId()).setUid(session.getPlayer().getUid()));
+            }
             session
                     .getPlayer()
                     .getQuestManager()
@@ -75,17 +78,6 @@ public class HandlerSelectWorktopOptionReq extends PacketHandler {
             MissingDomainFallbackManager.handleSelectWorktopOption(
                     session.getPlayer().getScene(), entity, req.getOptionId());
 
-            // Secret-realm entrance: the option enters the domain. This is the private-server F fallback;
-            // officially it goes through the activity page EnterReq.
-            if (entity instanceof EntityGadget leyGadget
-                    && emu.grasscutter.game.activity.leylinechallenge.LeyLineChallengeGroupLoader
-                            .isEntranceGadget(leyGadget)
-                    && req.getOptionId()
-                            == emu.grasscutter.game.activity.leylinechallenge.LeyLineChallengeGroupLoader
-                                    .ENTER_OPTION_ID) {
-                emu.grasscutter.game.activity.leylinechallenge.LeyLineChallengeEnterFlow.enter(
-                        session.getPlayer(), 1, true);
-            }
         } finally {
             // Always send packet
             session.send(new PacketSelectWorktopOptionRsp(req.getGadgetEntityId(), req.getOptionId()));

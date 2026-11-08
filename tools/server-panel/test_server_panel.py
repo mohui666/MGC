@@ -45,7 +45,7 @@ class FakeProcesses:
             self.mongo_running = True
         else:
             self.running = True
-            self.jar_name = "grasscutter-7.1.0.jar"
+            self.jar_name = "grasscutter-7.2.0.jar"
         return object()
 
 
@@ -83,7 +83,7 @@ class PanelTests(unittest.TestCase):
         for path in (self.java_home / "bin" / "java.exe", self.mongo_home / "bin" / "mongod.exe"):
             path.parent.mkdir(parents=True)
             path.touch()
-        (self.project / "grasscutter-7.1.0.jar").touch()
+        (self.project / "grasscutter-7.2.0.jar").touch()
         (self.project / "local" / "mongod.cfg").write_text("test-only", encoding="utf-8")
         (self.project / "local" / "environment.json").write_text(json.dumps({
             "javaHome": str(self.java_home), "mongoHome": str(self.mongo_home)}), encoding="utf-8")
@@ -163,7 +163,7 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(1, len(self.processes.starts), "the already-running MongoDB must be reused")
         executable, arguments, cwd, stdout, stderr = self.processes.starts[0]
         self.assertEqual(self.java_home / "bin" / "java.exe", executable)
-        self.assertEqual(["-jar", str(self.project / "grasscutter-7.1.0.jar")], arguments[-2:])
+        self.assertEqual(["-jar", str(self.project / "grasscutter-7.2.0.jar")], arguments[-2:])
         self.assertEqual(self.project, cwd)
         self.assertEqual(self.project / "local" / "server-stdout.log", stdout)
         self.assertEqual("running", self.controller.status()["server"]["state"])

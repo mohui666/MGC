@@ -39,7 +39,7 @@ final class AssistantBot {
                     + "解除边界：开启个人自由探索，保留主线进度；恢复边界：恢复任务原本的限制。\n树脂 200 / 冒险等级 60 / 开放滑翔 / 开放潜水",
             "世界", "时间 12:00 / 时间锁定 开/关 / 世界等级 8\n"
                     + "天气 晴天/阴天/雨天/雷雨/雪天/雾天\n解锁地图 / 解锁传送点 / 清怪\n神瞳：查看当前地区剩余神瞳；收集神瞳：收集本机已索引点位。\n"
-                    + "纪行等级 50 / 深渊层数 12 / 神像 地区编号 等级\n高级功能：命令（全部现有 GM 命令）",
+                    + "纪行等级 50 / 神像 地区编号 等级\n高级功能：命令（全部现有 GM 命令）",
             "刷怪", "刷怪 名称 [数量] [等级]\n例：刷怪 丘丘人 3 90\n可用中文、英文或怪物ID；重名会列出可选项。\n清怪：清除当前场景怪物。",
             "圣遗物", AssistantArtifacts.HELP);
 
@@ -288,7 +288,6 @@ final class AssistantBot {
             case "世界等级" -> "prop worldlevel" + (args.isEmpty() ? "" : " " + integer(args, 0, 9, "世界等级"));
             case "冒险等级" -> "prop player_level" + (args.isEmpty() ? "" : " " + integer(args, 1, 60, "冒险等级"));
             case "纪行等级" -> "prop bplevel " + integer(args, 0, 50, "纪行等级");
-            case "深渊层数" -> "prop abyss " + integer(args, 0, 100, "层数");
             case "天气" -> "weather " + switch (args) {
                 case "晴", "晴天" -> "sunny";
                 case "阴", "阴天" -> "cloudy";

@@ -15,7 +15,6 @@ import emu.grasscutter.data.custom.*;
 import emu.grasscutter.data.excels.trial.TrialAvatarActivityDataData;
 import emu.grasscutter.data.server.*;
 import emu.grasscutter.game.activity.ActivityManager;
-import emu.grasscutter.game.managers.blossom.BlossomConfig;
 import emu.grasscutter.game.quest.*;
 import emu.grasscutter.game.world.*;
 import emu.grasscutter.game.world.SpawnDataEntry.*;
@@ -92,7 +91,6 @@ public final class ResourceLoader {
         mergeDynamicAbilitiesIntoEmbryos();
 
         loadResources(true);
-        loadMonsterPreviews();
         buildAbilityTalentVarMaps();
 
         GameDepot.load();
@@ -106,7 +104,6 @@ public final class ResourceLoader {
         loadHomeworldDefaultSaveData();
         loadNpcBornData();
         loadRoutes();
-        loadBlossomResources();
         cacheTalentLevelSets();
 
         ActivityManager.loadActivityConfigData();
@@ -131,32 +128,7 @@ public final class ResourceLoader {
         loadResources(false);
     }
 
-    /** Load only the preview files referenced by tower resources; missing files remain unavailable. */
-    public static void loadMonsterPreviews() {
-        var previews = GameData.getMonsterPreviewDataMap();
-        previews.clear();
-        var names = GameData.getTowerLevelDataMap().values().stream()
-                .map(level -> level.getTowerMonsterPreview())
-                .filter(name -> name != null && !name.isBlank())
-                .distinct()
-                .sorted()
-                .toList();
-        for (var name : names) {
-            var path = getResourcePath("BinOutput/MonsterPreview/MonsterPreview_" + name + ".json");
-            if (!Files.isRegularFile(path)) {
-                Grasscutter.getLogger().warn("Tower enemy preview is not provided: {}", path);
-                continue;
-            }
-            try {
-                var rows = JsonUtils.loadToList(path, MonsterPreviewData.class);
-                var entries = rows.stream()
-                        .collect(Collectors.toUnmodifiableMap(MonsterPreviewData::getId, row -> row));
-                previews.put(name, entries);
-            } catch (IOException | com.google.gson.JsonParseException exception) {
-                Grasscutter.getLogger().error("Unable to load tower enemy preview {}", path, exception);
-            }
-        }
-    }
+
 
     public static void loadResources(boolean doReload) {
         long startTime = System.nanoTime();
@@ -914,15 +886,6 @@ public final class ResourceLoader {
             reportConfigLoad(className, folderPath, targetMap.size());
         } catch (IOException e) {
             Grasscutter.getLogger().error("Failed to load {} folder.", className);
-        }
-    }
-
-    private static void loadBlossomResources() {
-        try {
-            GameDepot.setBlossomConfig(DataLoader.loadClass("BlossomConfig.json", BlossomConfig.class));
-            Grasscutter.getLogger().debug("Loaded BlossomConfig.");
-        } catch (IOException e) {
-            Grasscutter.getLogger().warn("Failed to load BlossomConfig.");
         }
     }
 

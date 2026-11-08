@@ -1,0 +1,8 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message ItemRenameAvatarReq {
+  string avatar_name = 5;
+  uint32 rename_id = 7;
+}

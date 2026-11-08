@@ -1,0 +1,11 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+import "FBBKMKEDGPH.proto";
+
+message ItemRenameAvatarRsp {
+  uint32 rename_id = 2;
+  FBBKMKEDGPH PLDMEKAFKCJ = 3;
+  int32 retcode = 8;
+  uint32 KHNCOKFKFFL = 15;
+}

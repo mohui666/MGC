@@ -40,7 +40,7 @@ public final class PropCommandTest {
 
         for (String[] args : new String[][] {
                 {"worldlevel"}, {"godmode"}, {"bplevel"},
-                {"player_resin"}, {"player_level"}, {"dive"}, {"abyss"}
+                {"player_resin"}, {"player_level"}, {"dive"}
         }) {
             assertDoesNotThrow(() -> command().parseArgs(args), String.join(" ", args));
         }

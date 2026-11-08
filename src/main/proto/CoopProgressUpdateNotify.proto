@@ -1,0 +1,8 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+message CoopProgressUpdateNotify {
+  uint32 cur_coop_point = 7;
+  bool is_have_progress = 15;
+}

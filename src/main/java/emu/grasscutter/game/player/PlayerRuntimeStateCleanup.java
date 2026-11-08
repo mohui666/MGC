@@ -25,7 +25,6 @@ import emu.grasscutter.game.avatar.TartagliaTeamBonusHelper;
 import emu.grasscutter.game.ability.LohenExtraArtSkillLevelHelper;
 import emu.grasscutter.game.battlepass.BattlePassCompatHelper;
 import emu.grasscutter.game.dungeons.DomainContinueSpawnHelper;
-import emu.grasscutter.game.tower.TowerAbyssFix;
 
 /** Clears transient static state that otherwise outlives a player's session. */
 public final class PlayerRuntimeStateCleanup {
@@ -60,7 +59,6 @@ public final class PlayerRuntimeStateCleanup {
         run("Avatar fight prop coalesce", () -> Avatar.clearFightPropNotifyState(player));
         run("BattlePass", () -> BattlePassCompatHelper.clearPlayerState(uid));
         run("Domain continue", () -> DomainContinueSpawnHelper.clearPlayerState(uid));
-        run("Tower", () -> TowerAbyssFix.clearEntry(player));
         run("LaumaC1", () -> LaumaC1HealHelper.clearPlayerState(player));
         run("ShareCD", () -> ShareCDHelper.clearPlayer(uid));
         run("Dive", () -> DiveAbilityHelper.clearPlayer(uid));

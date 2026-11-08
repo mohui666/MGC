@@ -1,0 +1,10 @@
+// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+import "QuestEventsGivingRecord.proto";
+
+message QuestEventsData {
+  uint32 event_id = 6;
+  repeated uint32 unlocked_item_list = 10 [packed = true];
+  repeated QuestEventsGivingRecord giving_record_list = 11;
+}
