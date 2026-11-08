@@ -311,7 +311,7 @@
   <main>
     <nav class="console-nav" aria-label="GM tools">
       <a href="#activity-tool" data-zh="活动档案" data-en="Events"></a><a href="#player-tools" data-zh="玩家实验台" data-en="Player lab"></a>
-      <a href="#gacha-tool" data-zh="历史卡池" data-en="Wish banners"></a><a href="#item-tool" data-zh="物品发放" data-en="Items"></a><a href="#monster-tool">生成实体</a><a href="#artifact-tool" data-zh="DIY 圣遗物" data-en="DIY artifacts"></a>
+      <a href="#gacha-tool" data-zh="历史卡池" data-en="Wish banners"></a><a href="#item-tool" data-zh="物品 / 角色" data-en="Items / Characters"></a><a href="#monster-tool">生成实体</a><a href="#artifact-tool" data-zh="DIY 圣遗物" data-en="DIY artifacts"></a>
     </nav>
     <section class="panel" id="activity-tool">
       <div class="panel-head item-heading"><div><h2 data-zh="活动档案与重开" data-en="Event archive & replay"></h2><p data-zh="配置保存在服务器；关闭和重开默认保留玩家进度。" data-en="Schedules are saved on the server. Closing and reopening preserve progress."></p></div>
@@ -336,7 +336,7 @@
           <details><summary data-zh="查看原始定义、奖励与资源依赖" data-en="Definition, rewards & resource dependencies"></summary><pre id="activity-raw" class="activity-raw">—</pre></details>
           <details open><summary data-zh="可恢复活动包" data-en="Restorable event package"></summary><p id="activity-assets-status" class="gm-note">—</p><p id="activity-assets-path" class="gm-note"></p>
             <div class="gm-row"><button type="button" id="activity-assets-save" data-zh="保存 / 更新活动包" data-en="Save / update package"></button><button type="button" id="activity-assets-restore" data-zh="恢复原始资源" data-en="Restore original files"></button><button type="button" id="activity-assets-load" data-zh="载入已存活动设置" data-en="Load saved settings"></button><button type="button" id="activity-assets-refresh" data-zh="刷新恢复结果" data-en="Refresh restore result"></button></div>
-            <p class="gm-note" data-zh="恢复流程：退出游戏 → 恢复原始资源（Windows 管理员确认）→ 如有服务端资源则重启服务器 → 载入已存设置 → 上方重新开启。资源包限定相同 7.1.0 客户端，未实现玩法及缺失依赖仍需补齐。移动资源包时需同时带上 files 共享目录。" data-en="Restore: exit game → restore original files (Windows admin approval) → restart server for server resources → load saved settings → reopen above. Requires the same 7.1.0 client; missing gameplay/dependencies still need implementation. Keep the shared files directory with packages."></p>
+            <p class="gm-note" data-zh="恢复流程：退出游戏 → 恢复原始资源（Windows 管理员确认）→ 如有服务端资源则重启服务器 → 载入已存设置 → 上方重新开启。资源包限定相同 7.2.0 客户端，未实现玩法及缺失依赖仍需补齐。移动资源包时需同时带上 files 共享目录。" data-en="Restore: exit game → restore original files (Windows admin approval) → restart server for server resources → load saved settings → reopen above. Requires the same 7.2.0 client; missing gameplay/dependencies still need implementation. Keep the shared files directory with packages."></p>
           </details>
         </div></div><p id="activity-feedback" class="gm-feedback" role="status"></p>
       </div>
@@ -577,11 +577,11 @@
       d_FAILING_TASKS: "有任务在抛出异常", d_CPU_LIMIT: "CPU 接近上限", d_MEMORY_PRESSURE: "内存占用过高",
       d_GAME_TICK_STALLED: "游戏主循环已停止响应", d_JVM_DEADLOCK: "检测到 JVM 死锁，游戏处理可能已卡住",
       d_JVM_DEADLOCK_CHECK: "无法完成 JVM 死锁检测",
-      itemTitle: "物品快捷发放", itemSubtitle: "搜索物品，选择在线角色，直接放入背包。",
+      itemTitle: "物品与角色发放", itemSubtitle: "搜索当前资源中的角色、武器或素材，发放给在线玩家。",
       itemSearch: "搜索中文名称、英文名称或物品 ID…", reloadItems: "刷新物品", allRarities: "全部星级", commonItems: "常用物品",
-      cat_all: "全部", cat_currency: "货币", cat_weapon: "武器", cat_artifact: "圣遗物", cat_material: "素材与道具", cat_food: "食物", cat_furniture: "摆设",
+      cat_all: "全部", cat_avatar: "角色", cat_currency: "货币", cat_weapon: "武器", cat_artifact: "圣遗物", cat_material: "素材与道具", cat_food: "食物", cat_furniture: "摆设",
       recipient: "发放给", refreshPlayers: "刷新玩家", choosePlayer: "选择在线角色", noOnlinePlayer: "暂无在线角色",
-      quantity: "数量", itemLevel: "等级", refinement: "精炼等级", giveItem: "发放物品", giving: "正在发放…",
+      quantity: "数量", itemLevel: "等级", refinement: "精炼等级", giveItem: "发放物品", giveAvatar: "发放角色", giving: "正在发放…",
       selectItem: "选择一件物品", itemsLoading: "正在加载物品字典…", itemsLoadFailed: "物品加载失败，请点击“刷新物品”。",
       itemMatches: "{n} 件匹配物品", noItemMatches: "没有匹配的物品，试试其他名称或完整 ID。", unnamedItem: "名称未收录",
       offlineHint: "先进入游戏，再刷新玩家列表。物品只能发给在线角色。", selectPlayerHint: "请选择要接收物品的在线角色。",
@@ -617,11 +617,11 @@
       noPlayers: "No players online", updatedAt: "Updated {t}",
       serverLog: "Server log", all: "All", filter: "Filter log", follow: "Follow",
       h_NORMAL: "Normal", h_BUSY: "Busy", h_WARNING: "Warning", h_DANGER: "Danger",
-      itemTitle: "Quick item grant", itemSubtitle: "Find an item and send it to an online player's inventory.",
+      itemTitle: "Item & character grant", itemSubtitle: "Find characters, weapons or materials in the current server resources.",
       itemSearch: "Search by Chinese / English name or item ID…", reloadItems: "Reload items", allRarities: "All rarities", commonItems: "QUICK PICKS",
-      cat_all: "All", cat_currency: "Currency", cat_weapon: "Weapons", cat_artifact: "Artifacts", cat_material: "Materials", cat_food: "Food", cat_furniture: "Furnishings",
+      cat_all: "All", cat_avatar: "Characters", cat_currency: "Currency", cat_weapon: "Weapons", cat_artifact: "Artifacts", cat_material: "Materials", cat_food: "Food", cat_furniture: "Furnishings",
       recipient: "Recipient", refreshPlayers: "Refresh players", choosePlayer: "Choose an online player", noOnlinePlayer: "No players online",
-      quantity: "Quantity", itemLevel: "Level", refinement: "Refinement", giveItem: "Give item", giving: "Sending…",
+      quantity: "Quantity", itemLevel: "Level", refinement: "Refinement", giveItem: "Give item", giveAvatar: "Give character", giving: "Sending…",
       selectItem: "Select an item", itemsLoading: "Loading item dictionary…", itemsLoadFailed: "Could not load items. Click Reload items.",
       itemMatches: "{n} matching items", noItemMatches: "No matches. Try another name or the complete item ID.", unnamedItem: "Name unavailable",
       offlineHint: "Enter the game, then refresh players. Only online characters can receive items.", selectPlayerHint: "Choose an online recipient.",
@@ -921,7 +921,7 @@
     const out = $("cmd-output"); out.scrollTop = out.scrollHeight;
   });
 
-  const ITEM_CATEGORIES = ["all", "currency", "weapon", "artifact", "material", "food", "furniture"];
+  const ITEM_CATEGORIES = ["all", "avatar", "currency", "weapon", "artifact", "material", "food", "furniture"];
   const COMMON_IDS = [201, 202, 223, 224, 104003, 104013];
   const ITEM_PAGE_SIZE = 40;
   let itemCatalog = [], itemMap = new Map(), catalogLoaded = false, itemsLoading = false;
@@ -1025,7 +1025,7 @@
     $("give-level").min = item?.category === "artifact" ? "0" : "1";
     $("give-level").max = item?.category === "artifact" ? "20" : "100";
     $("amount-presets").replaceChildren();
-    const amounts = item?.category === "currency" ? [1, 1000, 10000, 100000] : equipment ? [1, 5, 10] : [1, 10, 100, 1000];
+    const amounts = item?.category === "avatar" ? [1, 2, 7] : item?.category === "currency" ? [1, 1000, 10000, 100000] : equipment ? [1, 5, 10] : [1, 10, 100, 1000];
     for (const amount of amounts) {
       const button = document.createElement("button"); button.type = "button"; button.textContent = amount.toLocaleString();
       button.addEventListener("click", () => { $("give-amount").value = amount; }); $("amount-presets").appendChild(button);
@@ -1054,7 +1054,7 @@
   function updateGiveAvailability() {
     const player = onlinePlayers.find((p) => String(p.uid) === $("give-player").value);
     $("give-submit").disabled = givingItem || !catalogLoaded || !selectedItem || !playersReady || !player;
-    $("give-submit").textContent = t(givingItem ? "giving" : "giveItem");
+    $("give-submit").textContent = t(givingItem ? "giving" : selectedItem?.category === "avatar" ? "giveAvatar" : "giveItem");
     $("give-hint").textContent = !playersReady ? t("playersFailed") : !onlinePlayers.length ? t("offlineHint") : !player ? t("selectPlayerHint") : t("readyHint", {name: player.nickname, uid: player.uid});
   }
 
@@ -1559,7 +1559,7 @@
   $("activity-progress").addEventListener("click",async()=>{try{const body=await getJSON(`/console/api/activities/detail?id=${activitySelected}&uid=${Number($("activity-player").value)}`);$("activity-progress-detail").textContent=body.progress?JSON.stringify(body.progress,null,2):text2("此玩家暂无该活动记录。", "This player has no progress for this event.");}catch(e){message("activity-feedback",e.message,true);}});
   $("activity-reset").addEventListener("click",()=>{const uid=Number($("activity-player").value);if(uid&&confirm(text2(`清空 UID ${uid} 的活动 ${activitySelected} 进度及领奖记录？已领物品不会被收回，可再次领奖。`, `Reset event ${activitySelected} for UID ${uid}? Claimed items remain and rewards can be claimed again.`)))activityAction("resetProgress",{uid,confirmed:true});});
   function downloadJSON(name,body){const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  $("activity-export").addEventListener("click",async()=>{try{downloadJSON("astaps-activities-7.1.json",await getJSON("/console/api/activities/export"));message("activity-feedback",text2("已导出配置与原始定义；客户端资源包不在 JSON 内。", "Exported schedules and native definitions. Client asset files are separate."));}catch(e){message("activity-feedback",e.message,true);}});
+  $("activity-export").addEventListener("click",async()=>{try{downloadJSON("astaps-activities-7.2.json",await getJSON("/console/api/activities/export"));message("activity-feedback",text2("已导出配置与原始定义；客户端资源包不在 JSON 内。", "Exported schedules and native definitions. Client asset files are separate."));}catch(e){message("activity-feedback",e.message,true);}});
   $("activity-import").addEventListener("click",()=>$("activity-file").click());
   $("activity-file").addEventListener("change",async()=>{
     const file=$("activity-file").files[0];$("activity-file").value="";if(!file||activityBusy)return;
@@ -1591,7 +1591,7 @@
   }
   async function assetAction(action) {
     if(assetBusy||!activitySelected)return;
-    if(action==="restore"&&!confirm(text2("请先退出游戏。确认使用此活动包覆盖相同 7.1.0 安装中的对应原始资源？Windows 将请求管理员确认。", "Exit the game first. Restore this package over the corresponding files in the same 7.1.0 installation? Windows will request admin approval.")))return;
+    if(action==="restore"&&!confirm(text2("请先退出游戏。确认使用此活动包覆盖相同 7.2.0 安装中的对应原始资源？Windows 将请求管理员确认。", "Exit the game first. Restore this package over the corresponding files in the same 7.2.0 installation? Windows will request admin approval.")))return;
     if(action==="load"&&!confirm(text2("用已存活动包中的设置替换此活动当前排期与开关？玩家进度保留。", "Replace this event's current schedule and switches with saved settings? Player progress is preserved.")))return;
     const id=activitySelected;assetBusy=true;renderActivityAssets();message("activity-feedback",text2("处理活动包中，请勿关机…", "Processing event package; keep the computer on…"));
     try{

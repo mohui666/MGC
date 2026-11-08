@@ -6,6 +6,21 @@ import org.junit.jupiter.api.Test;
 
 class WebConsoleItemGrantTest {
     @Test
+    void sevenTwoNativeRewardIdsHaveNamesAndACharacterCategory() {
+        var gson = new com.google.gson.Gson();
+        for (var row : java.util.Map.of(4136, "米提亚", 4137, "瓦列里").entrySet()) {
+            var item = gson.fromJson("{\"id\":" + row.getKey()
+                    + ",\"itemType\":\"ITEM_MATERIAL\",\"materialType\":\"MATERIAL_AVATAR\"}",
+                    emu.grasscutter.data.excels.ItemData.class);
+            assertEquals(row.getValue(), WebConsoleItems.entry(item).name());
+            assertEquals("avatar", WebConsoleItems.entry(item).category());
+        }
+        var weapon = gson.fromJson("{\"id\":14525,\"itemType\":\"ITEM_WEAPON\"}",
+                emu.grasscutter.data.excels.ItemData.class);
+        assertEquals("秘星典谕", WebConsoleItems.entry(weapon).name());
+    }
+
+    @Test
     void readsNativeIdsAndEquipmentOptionsWithoutCommandText() {
         var request = WebConsoleItems.Grant.parse("""
                 {"uid":10001,"itemId":11509,"amount":2,"level":90,"refinement":5}

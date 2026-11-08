@@ -109,6 +109,7 @@ class PanelTests(unittest.TestCase):
         (self.folder / ".panel-state.json").write_text('{"pid":999,"token":"old"}', encoding="utf-8")
         result = self.controller.status()
         self.assertEqual("running", result["server"]["state"])
+        self.assertEqual("7.2.0", result["server"]["targetVersion"])
         self.assertEqual(38264, result["server"]["pid"])
         self.assertEqual(str(self.project / "grasscutter-friends-7.1.jar"), result["server"]["jar"])
         self.assertEqual(self.console.metrics, result["metrics"])

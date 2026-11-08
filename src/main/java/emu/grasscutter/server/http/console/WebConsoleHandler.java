@@ -427,7 +427,7 @@ public final class WebConsoleHandler implements Router {
 
     private void exportActivities(Context ctx) {
         if (!authorized(ctx)) return;
-        ctx.header("Content-Disposition", "attachment; filename=astaps-activities-7.1.json");
+        ctx.header("Content-Disposition", "attachment; filename=astaps-activities-7.2.json");
         logicAction(ctx, "导出活动档案", ActivityArchive::exportPack);
     }
 

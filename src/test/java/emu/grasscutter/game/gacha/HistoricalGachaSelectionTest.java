@@ -33,15 +33,17 @@ class HistoricalGachaSelectionTest {
     @Test
     void hasChronologicalHistoryAndAllFourStaggered13Lineups() {
         var phases = HistoricalGachaSelection.loadHistory();
-        assertEquals(108, phases.size());
+        assertEquals(109, phases.size());
         assertArrayEquals(new int[] {1022, 11501, 15502}, phases.getFirst().up5());
         var keys = phases.stream().map(HistoricalGachaSelection.Phase::key).toList();
         int xiao = keys.indexOf("1.3.1");
         assertEquals(java.util.List.of("1.3.1", "1.3.2a", "1.3.2b", "1.3.3"), keys.subList(xiao, xiao + 4));
         assertTrue(keys.indexOf("5.8.2") < keys.indexOf("Luna I.1"));
         assertTrue(keys.indexOf("Luna VIII.2") < keys.indexOf("7.0.1"));
-        assertEquals("7.1.2", keys.getLast());
-        assertArrayEquals(new int[] {4112, 4114, 11517, 13514}, phases.getLast().up5());
+        assertEquals("7.2.1", keys.getLast());
+        assertArrayEquals(new int[] {1089, 4136, 11513, 14525}, phases.getLast().up5());
+        assertArrayEquals(new int[] {1045, 1088, 4137, 11427, 12405, 13427, 14434, 15405}, phases.getLast().up4());
+        assertFalse(keys.contains("7.2.2"), "Unannounced incomplete lineups must not be offered");
     }
 
     @Test

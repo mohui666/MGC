@@ -75,6 +75,7 @@ public final class ItemCatalog {
             case ITEM_FURNITURE -> "furniture";
             case ITEM_VIRTUAL -> "currency";
             default -> switch (item.getMaterialType()) {
+                case MATERIAL_AVATAR -> "avatar";
                 case MATERIAL_FOOD, MATERIAL_SPICE_FOOD -> "food";
                 default -> "material";
             };

@@ -251,7 +251,8 @@ class PanelController:
             state = self.phase or observed
             message = self.message or message
         return {"server": {"state": state, "pid": process["pid"] if process else None,
-                           "jar": process["jar"] if process else str(self.jar)},
+                           "jar": process["jar"] if process else str(self.jar),
+                           "targetVersion": self.jar.stem.removeprefix("grasscutter-")},
                 "metrics": metrics, "message": self.redact(message)}
 
     def request_action(self, action: str):

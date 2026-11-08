@@ -12983,15 +12983,15 @@
         "chsDescription": "巫女「花散里」曾经戴着的面具，内侧有着深色的污渍。\\n其中承载着一部分记忆。通过这份记忆，可以学会法器「白辰之环」的锻造方法。\\n如今面具与花散里分别了，派蒙也不会叫她「面具巫女」了吧。",
         "chsName": "附有记忆的面具（废弃）",
         "enDescription": "Hanachirusato the shrine maiden used to wear this mask. It is deeply stained on the inside.\\nSome memories are contained inside, through which one may learn the art of creating the Catalyst known as \"Hakushin Ring.\"\\nNow that Hanachirusato has been separated from this mask, Paimon doesn't get to call her the \"Masked Maiden\" anymore, right?",
-        "enName": "???",
+        "enName": "Mask of Memories",
         "frDescription": "Hanachirusato, la prêtresse du sanctuaire, portait ce masque auparavant. Il est profondément taché.\\nLes souvenirs qu'il contient permettent d'apprendre à fabriquer le catalyseur connu sous le nom d'« Anneau des Hakushin ».\\nMaintenant que Hanachirusato n'a plus ce masque, Paimon ne pourra plus l'appeler « prêtresse masquée »...",
         "frName": "???",
         "icon": "UI_ItemIcon_221003",
         "ptDescription": "Hanachirusato, a sacerdotisa do Santuário, usava essa máscara. Ela está muito manchada na parte de dentro.\\nAlgumas memórias estão contidas nela, e por elas é possível a arte de criar o Catalisador conhecido como \"Anel de Hakushin\".\\nAgora que Hanachirusato foi separada dessa máscara, Paimon não entende porque ainda a chamam de Sacerdotisa Mascarada.",
-        "ptName": "???",
+        "ptName": "Máscara de Reminescências",
         "qualityType": "QUALITY_PURPLE",
         "ruDescription": "Эту маску носила жрица храма Ханатирусато. Её внутренняя часть покрыта тёмными пятнами.\\nОна хранит воспоминания, которые помогут узнать способ создания катализатора «Кольцо Хакусин».\\nТеперь, когда Ханатирусато осталась без маски, Паймон перестанет называть её «жрицей в маске», ведь так?",
-        "ruName": "???",
+        "ruName": "Маска воспоминаний",
         "type": "MATERIAL_CONSUME"
     },
     "100866": {
@@ -14649,13 +14649,13 @@
         "chsName": "秘密笔记",
         "enDescription": "???",
         "enName": "Secret Notes",
-        "frDescription": "???",
+        "frDescription": "心海写的日记（test）",
         "frName": "Notes secrètes",
         "icon": "UI_ItemIcon_100214",
         "ptDescription": "???",
         "ptName": "Notas Secretas",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
+        "ruDescription": "心海写的日记（test）",
         "ruName": "Секретные записки",
         "type": "MATERIAL_QUEST"
     },
@@ -18400,7 +18400,7 @@
             "尘歌壶种植"
         ],
         "enDescription": "A peculiar mushroom that grows along the veins of the Kresnik Kristall, named for its ridged cap, which resembles a pleated parasol carved from crystal.",
-        "enName": "Crystalfold",
+        "enName": "Kristallfold",
         "enSources": [
             "Recommendation: Found in Downtown Novokitezhgrad",
             "Grown in the Serenitea Pot"
@@ -18420,7 +18420,7 @@
         ],
         "qualityType": "QUALITY_WHITE",
         "ruDescription": "Необычный гриб, растущий рядом с жилами Кресниковых кристаллов. Своё название он получил благодаря шляпке, по форме напоминающей складчатый хрустальный зонтик.",
-        "ruName": "Кристаллический складной зонт",
+        "ruName": "Кристаллический гриб-зонтик",
         "ruSources": [
             "Центр Новокитежграда",
             "Садоводство в Чайнике безмятежности"
@@ -20628,14 +20628,14 @@
         "chsName": "（test）暂借的留影机",
         "enDescription": "???",
         "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "（test）旅行者暂借的留影机，用过要还的",
+        "frName": "（test）暂借的留影机",
         "icon": "UI_ItemIcon_220018",
         "ptDescription": "???",
         "ptName": "???",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "（test）旅行者暂借的留影机，用过要还的",
+        "ruName": "（test）暂借的留影机",
         "type": "MATERIAL_WIDGET"
     },
     "101517": {
@@ -70224,18 +70224,18 @@
         "type": "MATERIAL_CONSUME"
     },
     "109672": {
-        "chsDescription": "？？？",
-        "chsName": "食谱：？？？",
-        "enDescription": "???",
-        "enName": "Recipe: ???",
-        "frDescription": "???",
-        "frName": "Recipe: ???",
+        "chsDescription": "步骤详实的食谱，记载着「雪色夜曲」的制作方法。",
+        "chsName": "食谱：雪色夜曲",
+        "enDescription": "A detailed step-by-step recipe for making Snowy Nocturne.",
+        "enName": "Recipe: Snowy Nocturne",
+        "frDescription": "Étapes de préparation du nocturne enneigé",
+        "frName": "Recette : Nocturne enneigé",
         "icon": "UI_ItemIcon_109000",
-        "ptDescription": "???",
-        "ptName": "Recipe: ???",
+        "ptDescription": "Uma receita passo a passo detalhada para fazer Noturno Nevado.",
+        "ptName": "Receita: Noturno Nevado",
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "Recipe: ???",
+        "ruDescription": "Подробный рецепт приготовления блюда «Снежный ноктюрн».",
+        "ruName": "Рецепт: Снежный ноктюрн",
         "type": "MATERIAL_CONSUME"
     },
     "1097": {
@@ -72213,8 +72213,7 @@
                 "20011401",
                 "20011501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -72310,8 +72309,7 @@
                 "20011401",
                 "20011501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -72407,8 +72405,7 @@
                 "20011401",
                 "20011501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -72543,8 +72540,7 @@
                 "21020501",
                 "21020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -72691,8 +72687,7 @@
                 "21020501",
                 "21020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -72839,8 +72834,7 @@
                 "21020501",
                 "21020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -72935,8 +72929,7 @@
                 "21030501",
                 "21030601"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73023,8 +73016,7 @@
                 "21030501",
                 "21030601"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73111,8 +73103,7 @@
                 "21030501",
                 "21030601"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73195,8 +73186,7 @@
                 "21010901",
                 "21011001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73281,8 +73271,7 @@
                 "21010901",
                 "21011001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73367,8 +73356,7 @@
                 "21010901",
                 "21011001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73461,8 +73449,7 @@
                 "21020501",
                 "21020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73547,8 +73534,7 @@
                 "21020501",
                 "21020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73633,8 +73619,7 @@
                 "21020501",
                 "21020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73707,8 +73692,7 @@
                 "22070301",
                 "22070302|22070301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73767,8 +73751,7 @@
                 "22070301",
                 "22070302|22070301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73827,8 +73810,7 @@
                 "22070301",
                 "22070302|22070301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73884,8 +73866,7 @@
                 "22010201",
                 "22010301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -73959,8 +73940,7 @@
                 "22010201",
                 "22010301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74034,8 +74014,7 @@
                 "22010201",
                 "22010301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74113,8 +74092,7 @@
             [
                 "24010201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74195,8 +74173,7 @@
             [
                 "24010201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74277,8 +74254,7 @@
             [
                 "24010201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74348,8 +74324,7 @@
                 "23030101",
                 "23040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74418,8 +74393,7 @@
                 "23030101",
                 "23040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74488,8 +74462,7 @@
                 "23030101",
                 "23040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74557,8 +74530,7 @@
             [
                 "23020101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74623,8 +74595,7 @@
             [
                 "23020101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74689,8 +74660,7 @@
             [
                 "23020101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74779,8 +74749,7 @@
                 "23030101",
                 "23040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74882,8 +74851,7 @@
                 "23030101",
                 "23040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -74985,8 +74953,7 @@
                 "23030101",
                 "23040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75074,8 +75041,7 @@
                 "25060101",
                 "25070101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75166,8 +75132,7 @@
                 "25060101",
                 "25070101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75258,8 +75223,7 @@
                 "25060101",
                 "25070101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75340,8 +75304,7 @@
                 "26010201",
                 "26010301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75419,8 +75382,7 @@
                 "26010201",
                 "26010301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75498,8 +75460,7 @@
                 "26010201",
                 "26010301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75599,8 +75560,7 @@
                 "26050781|26051001",
                 "26050881|26051101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75689,8 +75649,7 @@
                 "26050781|26051001",
                 "26050881|26051101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75779,8 +75738,7 @@
                 "26050781|26051001",
                 "26050881|26051101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75849,8 +75807,7 @@
                 "25100101",
                 "25100201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -75925,8 +75882,7 @@
                 "25100101",
                 "25100201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76001,8 +75957,7 @@
                 "25100101",
                 "25100201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76076,8 +76031,7 @@
                 "24020301",
                 "24020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76136,8 +76090,7 @@
                 "24020301",
                 "24020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76196,8 +76149,7 @@
                 "24020301",
                 "24020401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76253,8 +76205,7 @@
             [
                 "23050101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76309,8 +76260,7 @@
             [
                 "23050101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76365,8 +76315,7 @@
             [
                 "23050101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76424,8 +76373,7 @@
                 "20060301",
                 "20060701"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76496,8 +76444,7 @@
                 "20060301",
                 "20060701"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76568,8 +76515,7 @@
                 "20060301",
                 "20060701"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76640,8 +76586,7 @@
                 "22040101",
                 "22040201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76699,8 +76644,7 @@
                 "22040101",
                 "22040201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76758,8 +76702,7 @@
                 "22040101",
                 "22040201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76868,8 +76811,7 @@
                 "26090301",
                 "26090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -76990,8 +76932,7 @@
                 "26090301",
                 "26090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77112,8 +77053,7 @@
                 "26090301",
                 "26090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77213,8 +77153,7 @@
                 "26090301",
                 "26090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77301,8 +77240,7 @@
                 "26090301",
                 "26090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77389,8 +77327,7 @@
                 "26090301",
                 "26090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77462,8 +77399,7 @@
                 "25310301",
                 "25410101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77547,8 +77483,7 @@
                 "25310301",
                 "25410101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77632,8 +77567,7 @@
                 "25310301",
                 "25410101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77700,8 +77634,7 @@
                 "24030101",
                 "24030201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77756,8 +77689,7 @@
                 "24030101",
                 "24030201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77812,8 +77744,7 @@
                 "24030101",
                 "24030201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77869,8 +77800,7 @@
                 "24040201",
                 "24040301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77926,8 +77856,7 @@
                 "24040201",
                 "24040301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -77983,8 +77912,7 @@
                 "24040201",
                 "24040301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78040,8 +77968,7 @@
                 "26100401",
                 "26100501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78096,8 +78023,7 @@
                 "26100401",
                 "26100501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78152,8 +78078,7 @@
                 "26100401",
                 "26100501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78207,8 +78132,7 @@
                 "21040101",
                 "21040201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78262,8 +78186,7 @@
                 "21040101",
                 "21040201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78317,8 +78240,7 @@
                 "21040101",
                 "21040201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78397,8 +78319,7 @@
                 "26160301",
                 "26160302|26160301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78494,8 +78415,7 @@
                 "26160301",
                 "26160302|26160301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78591,8 +78511,7 @@
                 "26160301",
                 "26160302|26160301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78709,8 +78628,7 @@
                 "24066201",
                 "24066202|24066201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78825,8 +78743,7 @@
                 "24066201",
                 "24066202|24066201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -78941,8 +78858,7 @@
                 "24066201",
                 "24066202|24066201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79011,8 +78927,7 @@
                 "20051001",
                 "20051101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79069,8 +78984,7 @@
                 "20051001",
                 "20051101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79127,8 +79041,7 @@
                 "20051001",
                 "20051101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79187,8 +79100,7 @@
                 "22110301",
                 "22110402"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79246,8 +79158,7 @@
                 "22110301",
                 "22110402"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79305,8 +79216,7 @@
                 "22110301",
                 "22110402"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79362,8 +79272,7 @@
                 "23060101",
                 "23060201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79419,8 +79328,7 @@
                 "23060101",
                 "23060201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79476,8 +79384,7 @@
                 "23060101",
                 "23060201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79532,8 +79439,7 @@
             [
                 "26190201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79586,8 +79492,7 @@
             [
                 "26190201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79640,8 +79545,7 @@
             [
                 "26190201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79694,8 +79598,7 @@
             [
                 "26140201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79749,8 +79652,7 @@
             [
                 "26140201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79834,8 +79736,7 @@
             [
                 "26140201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79898,8 +79799,7 @@
                 "26230201",
                 "26230101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -79975,8 +79875,7 @@
                 "26230201",
                 "26230101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80052,8 +79951,7 @@
                 "26230201",
                 "26230101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80157,8 +80055,7 @@
                 "25510901",
                 "25511001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80265,8 +80162,7 @@
                 "25510901",
                 "25511001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80373,8 +80269,7 @@
                 "25510901",
                 "25511001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80446,8 +80341,7 @@
                 "26260201",
                 "26260301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80503,8 +80397,7 @@
                 "26260201",
                 "26260301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80560,8 +80453,7 @@
                 "26260201",
                 "26260301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80616,8 +80508,7 @@
                 "26270101",
                 "26270201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80672,8 +80563,7 @@
                 "26270101",
                 "26270201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80728,8 +80618,7 @@
                 "26270101",
                 "26270201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80783,8 +80672,7 @@
             [
                 "24090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80838,8 +80726,7 @@
             [
                 "24090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80893,8 +80780,7 @@
             [
                 "24090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -80960,8 +80846,7 @@
                 "22121401",
                 "22121501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81027,8 +80912,7 @@
                 "22121401",
                 "22121501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81094,8 +80978,7 @@
                 "22121401",
                 "22121501"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81149,8 +81032,7 @@
             [
                 "26290101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81204,8 +81086,7 @@
             [
                 "26290101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81259,8 +81140,7 @@
             [
                 "26290101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81321,8 +81201,7 @@
                 "23070390|23085201",
                 "23070600|23085301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81394,8 +81273,7 @@
                 "23070390|23085201",
                 "23070600|23085301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81467,8 +81345,7 @@
                 "23070390|23085201",
                 "23070600|23085301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81547,8 +81424,7 @@
                 "23070510|23079201",
                 "23070520|23079301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81628,8 +81504,7 @@
                 "23070510|23079201",
                 "23070520|23079301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81709,8 +81584,7 @@
                 "23070510|23079201",
                 "23070520|23079301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81779,8 +81653,7 @@
                 "20080301",
                 "20080401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81837,8 +81710,7 @@
                 "20080301",
                 "20080401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81895,8 +81767,7 @@
                 "20080301",
                 "20080401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -81952,8 +81823,7 @@
                 "26300201",
                 "26300301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82009,8 +81879,7 @@
                 "26300201",
                 "26300301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82066,8 +81935,7 @@
                 "26300201",
                 "26300301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82129,8 +81997,7 @@
                 "22130202|22130201",
                 "22131001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82192,8 +82059,7 @@
                 "22130202|22130201",
                 "22131001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82255,8 +82121,7 @@
                 "22130202|22130201",
                 "22131001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82310,8 +82175,7 @@
             [
                 "22140101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82362,8 +82226,7 @@
             [
                 "22140101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82414,8 +82277,7 @@
             [
                 "22140101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82467,8 +82329,7 @@
                 "24110101",
                 "24110111|24110101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82520,8 +82381,7 @@
                 "24110101",
                 "24110111|24110101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82573,8 +82433,7 @@
                 "24110101",
                 "24110111|24110101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82625,8 +82484,7 @@
             [
                 "24090601"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82676,8 +82534,7 @@
             [
                 "24090601"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82727,8 +82584,7 @@
             [
                 "24090601"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82784,8 +82640,7 @@
                 "25135101",
                 "25135301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82851,8 +82706,7 @@
                 "25135101",
                 "25135301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82918,8 +82772,7 @@
                 "25135101",
                 "25135301"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -82982,8 +82835,7 @@
                 "26310301",
                 "26310401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83049,8 +82901,7 @@
                 "26310301",
                 "26310401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83116,8 +82967,7 @@
                 "26310301",
                 "26310401"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83192,8 +83042,7 @@
                 "25133601",
                 "25133701"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83259,8 +83108,7 @@
                 "25133601",
                 "25133701"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83326,8 +83174,7 @@
                 "25133601",
                 "25133701"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83382,8 +83229,7 @@
                 "25137001",
                 "25138001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83440,8 +83286,7 @@
                 "25137001",
                 "25138001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83498,8 +83343,7 @@
                 "25137001",
                 "25138001"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83555,8 +83399,7 @@
             [
                 "20090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83606,8 +83449,7 @@
             [
                 "20090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -83636,7 +83478,7 @@
             "Échange Astrions : synthèse après échange"
         ],
         "icon": "UI_ItemIcon_112160",
-        "ptDescription": "Um vestígio deixado para trás por um monstro nascido do gelo e da neve após sua dispersão.\\nTocado por algum poder tremendo e desconhecido, esse monstro bestial humanóide assume uma forma de maneira diferente da de criaturas elementais comuns. A prova disso pode ser encontrada no núcleo de poder que ele deixa para trás, cujas protusões irregulares lembram as escamas de alguma fera primitiva crescendo de maneira selvagem.",
+        "ptDescription": "Um vestígio deixado para trás por um monstro nascido do gelo e da neve após sua dispersão.\\nTocado por algum poder tremendo e desconhecido, esse monstro bestial humanoide assume uma forma de maneira diferente da de criaturas elementais comuns. A prova disso pode ser encontrada no núcleo de poder que ele deixa para trás, cujas protrusões irregulares lembram as escamas de alguma fera primitiva crescendo de maneira selvagem.",
         "ptName": "Coração da Neve da Ignorância",
         "ptSources": [
             "Dropado por Filhos do Gelo Tolos Nv.60+",
@@ -83657,8 +83499,7 @@
             [
                 "20090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84060,8 +83901,7 @@
             [
                 "29010102|29010101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84109,8 +83949,7 @@
             [
                 "29010102|29010101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84159,8 +83998,7 @@
             [
                 "29010102|29010101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84212,8 +84050,7 @@
             [
                 "29020101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84263,8 +84100,7 @@
             [
                 "29020101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84313,8 +84149,7 @@
             [
                 "29020101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84539,8 +84374,7 @@
             [
                 "29030103|29030101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84588,8 +84422,7 @@
             [
                 "29030103|29030101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84637,8 +84470,7 @@
             [
                 "29030103|29030101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84731,8 +84563,7 @@
             [
                 "29040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84781,8 +84612,7 @@
             [
                 "29040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -84830,8 +84660,7 @@
             [
                 "29040101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85073,8 +84902,7 @@
             [
                 "29050102|29050101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85122,8 +84950,7 @@
             [
                 "29050102|29050101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85171,8 +84998,7 @@
             [
                 "29050102|29050101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85384,8 +85210,7 @@
             [
                 "29060201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85434,8 +85259,7 @@
             [
                 "29060201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85484,8 +85308,7 @@
             [
                 "29060201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85783,8 +85606,7 @@
             [
                 "29070101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85832,8 +85654,7 @@
             [
                 "29070101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -85882,8 +85703,7 @@
             [
                 "29070101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86016,8 +85836,7 @@
             [
                 "29080102|29080101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86066,8 +85885,7 @@
             [
                 "29080102|29080101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86115,8 +85933,7 @@
             [
                 "29080102|29080101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86374,8 +86191,7 @@
             [
                 "29090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86424,8 +86240,7 @@
             [
                 "29090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86473,8 +86288,7 @@
             [
                 "29090101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86645,8 +86459,7 @@
             [
                 "29100103|29100101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86694,8 +86507,7 @@
             [
                 "29100103|29100101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86743,8 +86555,7 @@
             [
                 "29100103|29100101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -86996,8 +86807,7 @@
             [
                 "29110101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87045,8 +86855,7 @@
             [
                 "29110101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87095,8 +86904,7 @@
             [
                 "29110101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87227,8 +87035,7 @@
                 "29120101|29121101",
                 "29120201|29121201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87277,8 +87084,7 @@
                 "29120101|29121101",
                 "29120201|29121201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87327,8 +87133,7 @@
                 "29120101|29121101",
                 "29120201|29121201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87584,8 +87389,7 @@
             [
                 "29130201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87633,8 +87437,7 @@
             [
                 "29130201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87681,8 +87484,7 @@
             [
                 "29130201"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87852,8 +87654,7 @@
             [
                 "29150102|29150101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87900,8 +87701,7 @@
             [
                 "29150102|29150101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -87947,8 +87747,7 @@
             [
                 "29150102|29150101"
             ],
-            [
-            ]
+            []
         ],
         "type": "MATERIAL_AVATAR_MATERIAL",
         "usedBy": {
@@ -88102,10 +87901,10 @@
             "Dropado por Controladores das Ondas Nv.30+"
         ],
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "Огромный якорь, некогда служивший оружием.\\nПодобно тому как далеко зашедшие желания постепенно отклоняются от своей изначальной цели, этот огромный якорь когда-то был создан, чтобы помочь исследователям выжить в открытом море. Теперь же это лишь тяжёлое оружие в руках феи, которая давно забыла о его истинном предназначении.",
+        "ruDescription": "Огромный якорь, некогда служивший оружием.\\nКак слишком давние желания со временем теряют связь с первоначальным замыслом, так и этот огромный якорь утратил своё предназначение. Созданный для исследований и выживания в море, теперь он служит лишь тяжёлым оружием в руках альва, забывшего о своей миссии.",
         "ruName": "Разбитый якорь стабильности",
         "ruSources": [
-            "Удерживающий волны"
+            "Удерживающий волны Ур. 30+"
         ],
         "sourceMonsters": [
             [
@@ -101001,16 +100800,16 @@
     "120258": {
         "chsDescription": "(test)(废弃)柯莱送的书签",
         "chsName": "(test)(废弃)柯莱送的书签",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120258",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120259": {
@@ -101031,196 +100830,196 @@
     "120260": {
         "chsDescription": "(test)提纳里的来信",
         "chsName": "(test)提纳里的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120261": {
         "chsDescription": "(test)阿贝多的来信",
         "chsName": "(test)阿贝多的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120262": {
         "chsDescription": "(test)砂糖的来信",
         "chsName": "(test)砂糖的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120263": {
         "chsDescription": "(test)丽莎的来信",
         "chsName": "(test)丽莎的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120264": {
         "chsDescription": "(test)可莉的来信",
         "chsName": "(test)可莉的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120265": {
         "chsDescription": "(test)柯莱的来信",
         "chsName": "(test)柯莱的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120266": {
         "chsDescription": "(test)莫娜的来信",
         "chsName": "(test)莫娜的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120267": {
         "chsDescription": "(test)班尼特的来信",
         "chsName": "(test)班尼特的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120268": {
         "chsDescription": "(test)安柏的来信",
         "chsName": "(test)安柏的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120269": {
         "chsDescription": "(test)米卡的来信",
         "chsName": "(test)米卡的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120270": {
         "chsDescription": "(test)赛诺的来信",
         "chsName": "(test)赛诺的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120271": {
         "chsDescription": "(test)罗莎莉亚的来信",
         "chsName": "(test)罗莎莉亚的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120272": {
         "chsDescription": "(test)雷泽的来信",
         "chsName": "(test)雷泽的来信",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "enDescription": "？？？",
+        "enName": "？？？",
+        "frDescription": "？？？",
+        "frName": "？？？",
         "icon": "UI_ItemIcon_120001",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "？？？",
+        "ptName": "？？？",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "？？？",
+        "ruName": "？？？",
         "type": "MATERIAL_QUEST"
     },
     "120273": {
@@ -101586,15 +101385,15 @@
     "120297": {
         "chsDescription": "(test)风花节食宿安排",
         "chsName": "来宾食宿安排",
-        "enDescription": "???",
+        "enDescription": "？？？",
         "enName": "Food and Lodging Arrangements",
-        "frDescription": "???",
+        "frDescription": "？？？",
         "frName": "Arrangements pour les invités",
         "icon": "UI_ItemIcon_100721",
-        "ptDescription": "???",
+        "ptDescription": "？？？",
         "ptName": "Preparativos para Alojamento e Alimentação de Convidados",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
+        "ruDescription": "？？？",
         "ruName": "План питания и ночлега гостей",
         "type": "MATERIAL_QUEST"
     },
@@ -122689,7 +122488,7 @@
         "ptDescription": "Um prisma encontrado dentro de uma árvore de cristal, outrora reverenciado como uma Relíquia Sagrada pelos feéricos. Já foi considerado pelo governante de um povo sem terra como a esperança de restaurar o reino perdido.",
         "ptName": "Prisma do Coração da Árvore",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "Призма из кристального дерева, которое феи когда-то почитали как святыню. Некогда хозяин потомков погибшего народа видел в ней надежду на возрождение прежнего государства.",
+        "ruDescription": "Призма из кристального дерева, которое альвы когда-то почитали как святыню. Некогда хозяин потомков погибшего народа видел в ней надежду на возрождение прежнего государства.",
         "ruName": "Призма древесного сердца",
         "type": "MATERIAL_QUEST"
     },
@@ -122773,13 +122572,13 @@
         "chsName": "玛柳什卡珍藏的宝石",
         "enDescription": "A gem treasured by Maryyushka. The owner of The Cellar Forge can't seem to get it out of her mind...",
         "enName": "Maryyushka's Treasured Gem",
-        "frDescription": "Un joyau précieux pour Maryyushka. Le propriétaire de la Forge de la cave semble ne pas pouvoir se le sortir de la tête...",
+        "frDescription": "Une gemme précieuse pour Maryyushka. La propriétaire de la Forge de la cave semble ne pas pouvoir se le sortir de la tête...",
         "frName": "Gemme précieuse de Maryyushka",
         "icon": "UI_ItemIcon_121719",
         "ptDescription": "Uma gema querida por Maryyushka. O proprietário da Forja da Adega não parece conseguir tirá-la da cabeça...",
         "ptName": "Gema Preciosa da Maryyushka",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "Самоцвет, который хранила Малюшка. Похоже, босс «Плавильного погреба» всё ещё не может забыть о нём...",
+        "ruDescription": "Самоцвет, который хранила Марьюшка. Похоже, босс «Плавильного погреба» всё ещё не может забыть о нём...",
         "ruName": "Самоцвет Марьюшки",
         "type": "MATERIAL_QUEST"
     },
@@ -122803,7 +122602,7 @@
         "chsName": "百中无一的稀有矿石",
         "enDescription": "A high-grade ore with a faint sheen, almost entirely free of impurities. Bezprim traded it for a bottle of fine wine, hoping to put some spirit into those timid youngsters...",
         "enName": "One-in-a-Hundred Ore",
-        "frDescription": "Un minerai de haute qualité, légèrement brillant, presque entièrement exempt d'impuretés. Bezprim l'a échangé contre une bouteille de bon vin, espérant ainsi insuffler un peu de courage à ces jeunes gens timides...",
+        "frDescription": "Un minerai de haute qualité, légèrement brillant, presque entièrement exempt d'impuretés. Bezprim l'a échangé contre une bouteille de bon vin, espérant ainsi insuffler un peu de courage à ces jeunes gens fragiles...",
         "frName": "Minerai unique en son genre",
         "icon": "UI_ItemIcon_121721",
         "ptDescription": "Um minério de alta qualidade, com um brilho suave, quase totalmente livre de impurezas. Bezprim trocou por uma garrafa de vinho das boas, esperando animar aqueles jovens tímidos...",
@@ -122818,7 +122617,7 @@
         "chsName": "做工精致的眼镜",
         "enDescription": "A pair of glasses found near the bar. Their exquisite craftsmanship suggests they may have been lost by a noble...",
         "enName": "Exquisitely Crafted Glasses",
-        "frDescription": "Une paire de lunettes trouvée près du bar. Leur fabrication exquise laisse penser qu'elles auraient pu être perdues par un noble...",
+        "frDescription": "Une paire de lunettes trouvée sur le bar. Leur fabrication exquise laisse penser qu'elles auraient pu être perdues par un noble...",
         "frName": "Lunettes d'une facture exquise",
         "icon": "UI_ItemIcon_121722",
         "ptDescription": "Um par de óculos encontrado perto do bar. A fabricação requintada dele sugere que pode ter sido perdido por um nobre...",
@@ -122919,48 +122718,48 @@
         "type": "MATERIAL_QUEST"
     },
     "121732": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "布图琳娜向你推荐的料理之一，刚进餐厅的客人大多会点一份，用来暖暖身子。",
+        "chsName": "布图琳娜推荐的红菜汤",
+        "enDescription": "One of the dishes Buturlina recommended to you. Most diners order a bowl when they first arrive to warm themselves up.",
+        "enName": "Borscht Recommended by Buturlina",
+        "frDescription": "Un des plats que Buturlina vous a recommandés. La plupart des clients en commandent un bol dès leur arrivée pour se réchauffer.",
+        "frName": "Bortsch recommandé par Buturlina",
         "icon": "UI_ItemIcon_108889",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um dos pratos que Buturlina recomendou a você. A maioria dos clientes pede uma tigela quando chegam para se aquecerem.",
+        "ptName": "Borscht Recomendado por Buturlina",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Одно из блюд, рекомендованных Бутурлиной. Большинство гостей заказывают его сразу после прихода в ресторан, чтобы согреться.",
+        "ruName": "Борщ по рекомендации Бутурлины",
         "type": "MATERIAL_QUEST"
     },
     "121733": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "布图琳娜向你推荐的料理之一，很多客人离开时会点一份打包带走。",
+        "chsName": "布图琳娜推荐的熏肠",
+        "enDescription": "One of the dishes Buturlina recommended to you. Many diners order a portion to take home before they leave.",
+        "enName": "Smoked Sausage Recommended by Buturlina",
+        "frDescription": "Un des plats que Buturlina vous a recommandés. De nombreux clients commandent une portion à emporter avant de partir.",
+        "frName": "Saucisse fumée recommandée par Buturlina",
         "icon": "UI_ItemIcon_108886",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um dos pratos que Buturlina recomendou a você. Muitos clientes pedem uma porção para levar para casa antes de saírem.",
+        "ptName": "Linguiça Defumada Recomendada por Buturlina",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Одно из блюд, рекомендованных Бутурлиной. Многие гости заказывают его с собой перед уходом из ресторана.",
+        "ruName": "Копчёная колбаса по рекомендации Бутурлины",
         "type": "MATERIAL_QUEST"
     },
     "121734": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "列车员伊莉雅娜向你推荐的料理，据说它是列车餐厅里最常被点单的料理。",
+        "chsName": "伊莉雅娜推荐的罐罐焖肉",
+        "enDescription": "A dish recommended to you by train conductor Iliana. Apparently, it's the most frequently ordered dish in the dining car.",
+        "enName": "Zharkoye Recommended by Iliana",
+        "frDescription": "Un des plats que la contrôleuse Iliana vous a recommandés. Apparemment, c'est le plat le plus commandé au wagon-restaurant.",
+        "frName": "Zharkoye recommandé par Iliana",
         "icon": "UI_ItemIcon_108885",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um prato recomendado a você pela condutora de trens Iliana. Aparentemente, é o prato mais pedido no vagão de jantar.",
+        "ptName": "Carne Braseada na Panela Recomendada por Iliana",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Блюдо, рекомендованное проводницей Ильяной. Говорят, его заказывают в вагоне-ресторане чаще всего.",
+        "ruName": "Тушёное мясо по рекомендации Ильяны",
         "type": "MATERIAL_QUEST"
     },
     "121735": {
@@ -122979,18 +122778,18 @@
         "type": "MATERIAL_QUEST"
     },
     "121736": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "玛柳什卡珍宝屋的老板提供的饰品定制服务，据说，只要原材料的品质足够优秀，就能打造出新基捷城最闪耀的杰作…",
+        "chsName": "珍贵饰品定制盒",
+        "enDescription": "A jewelry customization service offered by the owner of Maryyushka's Antykvariat. It is said that, with raw materials of sufficient quality, the most dazzling masterpiece in all of Novokitezhgrad can be created...",
+        "enName": "Premium Accessory Customization Box",
+        "frDescription": "Un service de personnalisation de bijoux proposé par le propriétaire de l'Antykvariat de Maryyushka. On dit qu'avec des matières premières de qualité supérieure, il est possible de créer le plus éblouissant chef-d'œuvre de tout Novokitezhgrad...",
+        "frName": "Boîte de personnalisation d'accessoires haut de gamme",
         "icon": "UI_ItemIcon_121736",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um serviço de personalização de joias oferecido pela proprietária do Antykvariat da Maryyushka. Dizem que, com matéria-prima de qualidade, a obra-prima mais estonteante em toda Novokitezhgrad pode ser criada...",
+        "ptName": "Caixa de Personalização de Ornamentos Premium",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Услуга по изготовлению украшений на заказ, доступная в Антиквариате Марьюшки. Говорят, из достаточно качественных материалов здесь могут создать самое роскошное украшение во всём Новокитежграде...",
+        "ruName": "Набор для создания украшения премиум-класса",
         "type": "MATERIAL_CHEST"
     },
     "121737": {
@@ -123039,15 +122838,15 @@
         "type": "MATERIAL_CONSUME"
     },
     "121739": {
-        "chsDescription": "集齐三支特普洛绿洲的残香之引后，可开启小绿洲的影域遗物宝库。\\n据说从前探索影域的小队，偶尔会遇见探索到的宝物无法从影域中取出的情况，便会在该影域处留下特定的「嗅迹」，唯有通过完整的香引，才可寻找到那些影域遗物所在的位置。",
+        "chsDescription": "集齐三支特普洛绿洲的残香之引后，可开启特普洛绿洲的影域遗物宝库。\\n据说从前探索影域的小队，偶尔会遇见探索到的宝物无法从影域中取出的情况，便会在该影域处留下特定的「嗅迹」，唯有通过完整的香引，才可寻找到那些影域遗物所在的位置。",
         "chsName": "特普洛绿洲的残香之引",
         "chsSources": [
             "特普洛绿洲探索奖励"
         ],
-        "enDescription": "Gathering three pieces of the Remnant Incense Guide - Teplo Oasis allows you to unseal the vault of Shadow Realm at the small oasis.\\nLegend has it that early squads exploring the Shadow Realm would occasionally find themselves unable to retrieve the treasures they discovered. In such cases, they would leave a specific \"scent trail\" behind. Only by piecing together the incense trail can one track down the locations of these long-lost relics.",
+        "enDescription": "Gathering three pieces of the Remnant Incense Guide - Teplo Oasis allows you to unseal the vault of Shadow Realm at Teplo Oasis.\\nLegend has it that early squads exploring the Shadow Realm would occasionally find themselves unable to retrieve the treasures they discovered. In such cases, they would leave a specific \"scent trail\" behind. Only by piecing together the incense trail can one track down the locations of these long-lost relics.",
         "enName": "Remnant Incense Guide - Teplo Oasis",
         "enSources": [
-            "Everfrozen Earth and Flamefeather Valley Exploration Reward"
+            "Teplo Oasis Exploration Reward"
         ],
         "frDescription": "#Rassembler trois morceaux du guide d'encens « Oasis de Teplo » vous permettra d'ouvrir le butin de Royaume de pénombre à l'Oasis de Teplo.\\nLa légende raconte que les premières escouades explorant les Royaumes de pénombre se retrouvaient parfois incapables de ramener les trésors qu'elles trouvaient. Dans de tels cas, elles auraient laissé derrière elles des «{NON_BREAK_SPACE}traces olfactives{NON_BREAK_SPACE}» spécifiques. Ce n'est qu'en reconstituant la piste de l'encens que l'on pourra retrouver l'emplacement de ces reliques perdues depuis longtemps.",
         "frName": "Guide d'encens : Oasis de Teplo",
@@ -123058,10 +122857,10 @@
         "ptDescription": "Reunir três partes do Guia de Incenso Remanescente - Oásis de Teplo permite que você desbloqueie o cofre do Reino das Sombras no Oásis de Teplo.\\nDiz a lenda que os primeiros esquadrões explorando o Reino das Sombras se encontravam ocasionalmente incapazes de recuperar os tesouros descobertos. Em tais casos, eles deixaram um \"rastro aromático\" específico para trás. Somente ao desvendar os rastros do incenso é possível descobrir os locais de relíquias perdidas.",
         "ptName": "Guia de Incenso Remanescente - Oásis de Teplo",
         "ptSources": [
-            "Recompensa de Exploração da Terra da Geada Eterna e do Vale da Pluma Flamejante"
+            "Recompensa de Exploração do Oásis de Teplo"
         ],
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "Соберите три Путеводителя остаточных благовоний: Оазис Тепло, чтобы снять печать с хранилища реликвий Сферы теней в оазисе.\\nПо легенде, первые отряды, исследовавшие Сферы теней, порой не могли забрать сокровища. Тогда они оставляли особый след благовоний. Лишь собрав воедино этот след благовоний, можно отыскать местонахождение давно утраченных реликвий.",
+        "ruDescription": "Соберите три Путеводителя остаточных благовоний: Оазис Тепло, чтобы снять печать с хранилища реликвий Сферы теней в оазисе Тепло.\\nПо легенде, первые отряды, исследовавшие Сферы теней, порой не могли забрать сокровища. Тогда они оставляли особый след благовоний. Лишь собрав воедино этот след благовоний, можно отыскать местонахождение давно утраченных реликвий.",
         "ruName": "Путеводитель остаточных благовоний: Оазис Тепло",
         "ruSources": [
             "Награда за исследование Оазиса Тепло"
@@ -123077,7 +122876,7 @@
         "enDescription": "Gathering three pieces of the Remnant Incense Guide - Novokitezhgrad allows you to unseal the vault of Shadow Realm at Novokitezhgrad.\\nLegend has it that early squads exploring the Shadow Realm would occasionally find themselves unable to retrieve the treasures they discovered. In such cases, they would leave a specific \"scent trail\" behind. Only by piecing together the incense trail can one track down the locations of these long-lost relics.",
         "enName": "Remnant Incense Guide - Novokitezhgrad",
         "enSources": [
-            "Everfrozen Earth and Flamefeather Valley Exploration Reward"
+            "Novokitezhgrad Exploration Reward"
         ],
         "frDescription": "#Rassembler trois morceaux du guide d'encens « Novokitezhgrad » vous permettra d'ouvrir le butin de Royaume de pénombre à Novokitezhgrad.\\nLa légende raconte que les premières escouades explorant les Royaumes de pénombre se retrouvaient parfois incapables de ramener les trésors qu'elles trouvaient. Dans de tels cas, elles auraient laissé derrière elles des «{NON_BREAK_SPACE}traces olfactives{NON_BREAK_SPACE}» spécifiques. Ce n'est qu'en reconstituant la piste de l'encens que l'on pourra retrouver l'emplacement de ces reliques perdues depuis longtemps.",
         "frName": "Guide d'encens : Novokitezhgrad",
@@ -123088,7 +122887,7 @@
         "ptDescription": "Reunir três partes do Guia de Incenso Remanescente - Novokitezhgrad permite que você desbloqueie o cofre do Reino das Sombras em Novokitezhgrad.\\nDiz a lenda que os primeiros esquadrões explorando o Reino das Sombras se encontravam ocasionalmente incapazes de recuperar os tesouros descobertos. Em tais casos, eles deixaram um \"rastro aromático\" específico para trás. Somente ao desvendar os rastros do incenso é possível descobrir os locais de relíquias perdidas.",
         "ptName": "Guia de Incenso Remanescente - Novokitezhgrad",
         "ptSources": [
-            "Recompensa de Exploração da Terra da Geada Eterna e do Vale da Pluma Flamejante"
+            "Recompensa de Exploração de Novokitezhgrad"
         ],
         "qualityType": "QUALITY_PURPLE",
         "ruDescription": "Соберите три Путеводителя остаточных благовоний: Новокитежград, чтобы снять печать с хранилища реликвий Сферы теней в Новокитежграде.\\nПо легенде, первые отряды, исследовавшие Сферы теней, порой не могли забрать сокровища. Тогда они оставляли особый след благовоний. Лишь собрав воедино этот след благовоний, можно отыскать местонахождение давно утраченных реликвий.",
@@ -123144,48 +122943,48 @@
         "type": "MATERIAL_CHEST"
     },
     "121744": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "达妮卡为运输局「特聘顾问」派蒙与旅行者准备的茶点。随点心使用的茶叶与德罗金办公室内被查封的高档品似乎是同款。来自达妮卡的个人收藏，并无「破坏证物」的风险，还请放心享用。",
+        "chsName": "达妮卡特制茶点",
+        "enDescription": "Refreshments prepared by Danica for Paimon and the Traveler, the Transport Bureau's Special Consultants. The tea that goes with the treats appears to be the same luxury variety as that confiscated from Drogin's office. It comes from Danica's personal collection, so there's no risk of \"destroying evidence.\" Please enjoy.",
+        "enName": "Danica's Special Tea and Treats",
+        "frDescription": "#Des douceurs préparées par Danica pour Paimon et vous, les {M#consultants spéciaux}{F#consultantes spéciales} du Bureau des transports. Le thé qui accompagne ces sucreries semble être de la même variété de luxe que celui confisqué au bureau de Drogin. Il provient de la collection personnelle de Danica, alors aucun risque de « destruction de preuves{NON_BREAK_SPACE}». Bon appétit{NON_BREAK_SPACE}!",
+        "frName": "Thé et collations spéciaux de Danica",
         "icon": "UI_ItemIcon_121744",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "#Lanchinhos preparados por Danica para Paimon e Viajante, Consultor{M#es}{F#as} Especiais da Secretaria de Transporte. O chá parece ser exatamente a mesma mistura luxuosa confiscada do escritório de Drogin. Ele vem da coleção pessoal de Danica, portanto não há riscos de \"destruição de provas\". Aproveite.",
+        "ptName": "Chá e Lanchinhos Especiais de Danica",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Угощения Даники для Паймон и Путешественника, особых консультантов транспортного управления. К сладостям подали тот же элитный сорт чая, который был конфискован из кабинета Дрогина. Однако этот чай из личных запасов Даники, так что об уничтожении улик можно не беспокоиться. Приятного чаепития!",
+        "ruName": "Особые чайные угощения Даники",
         "type": "MATERIAL_CHEST"
     },
     "121745": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "矿车的画片。边框上积累了一层厚灰，而下方的地面上的灰却薄了许多。",
+        "chsName": "线索画片·矿车",
+        "enDescription": "An image of a minecart. A thick layer of dust has accumulated along its rim, yet the dust on the ground beneath the cart is much thinner.",
+        "enName": "Clue Image: Minecart",
+        "frDescription": "L'image d'un wagonnet de mine. Une épaisse couche de poussière s'est accumulée sur son rebord, tandis que la poussière au sol, sous le wagonnet, est beaucoup plus fine.",
+        "frName": "Image indice : Wagonnet de mine",
         "icon": "UI_ItemIcon_100721",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma imagem de um carrinho de mina. Uma camada espessa de poeira acumulou na borda, mas a poeira debaixo do carrinho é muito mais fina.",
+        "ptName": "Pista em Imagem: Carrinho da Mina",
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Изображение вагонетки. На краях вагонетки скопился толстый слой пыли, однако под ней пыли на земле гораздо меньше.",
+        "ruName": "Изображение улики: вагонетка",
         "type": "MATERIAL_QUEST"
     },
     "121746": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "炉口的照片。熊熊的炉火似乎可以销毁一些东西，升起的炉灰又似乎会将一些碎屑扬起。",
+        "chsName": "线索画片·炉灰",
+        "enDescription": "A photograph of the furnace opening. The roaring fire could burn something up, while the rising ash might carry small fragments into the air.",
+        "enName": "Clue Image: Furnace Ash",
+        "frDescription": "Une photographie du fourneau. Les flammes rugissantes semblent capables de tout détruire, tandis que les cendres qui s'élèvent en volutes pourraient emporter avec elles de petits fragments.",
+        "frName": "Image indice : Cendres de fourneau",
         "icon": "UI_ItemIcon_100721",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma fotografia de uma fornalha. As chamas parecem capazes de destruir certas coisas, enquanto as cinzas subindo ao alto podem carregar alguns fragmentos com ela.",
+        "ptName": "Pista em Imagem: Cinzas da Fornalha",
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Фотография печи. Бушующее пламя способно уничтожить некоторые предметы, а поднимающийся пепел может унести с собой мелкие фрагменты.",
+        "ruName": "Фото улики: Пепел из печи",
         "type": "MATERIAL_QUEST"
     },
     "121747": {
@@ -123249,77 +123048,77 @@
         "type": "MATERIAL_QUEST"
     },
     "121764": {
-        "chsDescription": "？？？",
+        "chsDescription": "由人类学者编纂的历史书籍，本册主要记载了兽怪君王的事迹。",
         "chsName": "至冬国通史补编·卷一",
-        "enDescription": "???",
+        "enDescription": "A historical work compiled by researchers. This volume primarily chronicles the deeds of the Volkodlak King.",
         "enName": "General History of Snezhnaya Supplement (I)",
-        "frDescription": "???",
+        "frDescription": "Un ouvrage historique rédigé par des chercheurs humains. Ce volume raconte principalement les actes du roi volkodlak.",
         "frName": "Complément sur l'Histoire générale de Snezhnaya (1)",
         "icon": "UI_ItemIcon_121680",
-        "ptDescription": "???",
+        "ptDescription": "Livro de história compilado por pesquisadores. Este volume trata principalmente dos feitos do Rei Volkodlak.",
         "ptName": "História Geral Complementar de Snezhnaya - I",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "Дополнение к всеобщей истории Снежной. Том I",
+        "ruDescription": "Историческая книга, составленная учёными. Этот том посвящён деяниям владыки волкодлаков.",
+        "ruName": "Дополнение к Истории Снежной I",
         "type": "MATERIAL_QUEST"
     },
     "121765": {
-        "chsDescription": "？？？",
+        "chsDescription": "由人类学者编纂的历史书籍，本册主要记载了兽怪君王的事迹。",
         "chsName": "至冬国通史补编·卷二",
-        "enDescription": "???",
+        "enDescription": "A historical work compiled by researchers. This volume primarily chronicles the deeds of the Volkodlak King.",
         "enName": "General History of Snezhnaya Supplement (II)",
-        "frDescription": "???",
+        "frDescription": "Un ouvrage historique rédigé par des chercheurs humains. Ce volume raconte principalement les actes du roi volkodlak.",
         "frName": "Complément sur l'Histoire générale de Snezhnaya (2)",
         "icon": "UI_ItemIcon_121680",
-        "ptDescription": "???",
+        "ptDescription": "Livro de história compilado por pesquisadores. Este volume trata principalmente dos feitos do Rei Volkodlak.",
         "ptName": "História Geral Complementar de Snezhnaya - II",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "Дополнение к всеобщей истории Снежной. Том II",
+        "ruDescription": "Историческая книга, составленная учёными. Этот том посвящён деяниям владыки волкодлаков.",
+        "ruName": "Дополнение к Истории Снежной II",
         "type": "MATERIAL_QUEST"
     },
     "121766": {
-        "chsDescription": "？？？",
+        "chsDescription": "由人类学者编纂的历史书籍，本册主要记载了兽怪君王的事迹。",
         "chsName": "至冬国通史补编·卷三",
-        "enDescription": "???",
+        "enDescription": "A historical work compiled by researchers. This volume primarily chronicles the deeds of the Volkodlak King.",
         "enName": "General History of Snezhnaya Supplement (III)",
-        "frDescription": "???",
+        "frDescription": "Un ouvrage historique rédigé par des chercheurs humains. Ce volume raconte principalement les actes du roi volkodlak.",
         "frName": "Complément sur l'Histoire générale de Snezhnaya (3)",
         "icon": "UI_ItemIcon_121680",
-        "ptDescription": "???",
+        "ptDescription": "Livro de história compilado por pesquisadores. Este volume trata principalmente dos feitos do Rei Volkodlak.",
         "ptName": "História Geral Complementar de Snezhnaya - III",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "Дополнение к всеобщей истории Снежной. Том III",
+        "ruDescription": "Историческая книга, составленная учёными. Этот том посвящён деяниям владыки волкодлаков.",
+        "ruName": "Дополнение к Истории Снежной III",
         "type": "MATERIAL_QUEST"
     },
     "121767": {
-        "chsDescription": "？？？",
+        "chsDescription": "神秘作家赫瓦格密尔的经典讽刺小说。故事讲述为了治疗自己的精神疾病，喝下了神秘药剂的悲惨贵族，脑中居然出现了两个精神，这两个精神主宰和拉扯着肉体。最后，悲惨贵族的结局将会是…",
         "chsName": "白与黑",
-        "enDescription": "???",
+        "enDescription": "A classic satirical novel by the mysterious author Hvergelmir. Seeking a cure for his mental illness, a miserable nobleman drinks a mysterious potion, only to find two minds colliding in his head, fighting for control of his body. What fate awaits this unfortunate nobleman...?",
         "enName": "Belyi and Chernyi",
-        "frDescription": "???",
+        "frDescription": "Un roman satirique classique du mystérieux auteur Hvergelmir. En quête d'un remède à sa maladie mentale, un noble malheureux boit une potion mystérieuse et découvre que deux esprits s'affrontent dans sa tête, se disputant le contrôle de son corps. Quel sort attend ce malheureux noble ?",
         "frName": "Belyi et Chernyi",
         "icon": "UI_ItemIcon_121767",
-        "ptDescription": "???",
+        "ptDescription": "Um romance satírico clássico de autoria do misterioso Hvergelmir. Buscando uma cura para seu transtorno mental, um nobre miserável bebe uma poção misteriosa e descobre duas mentes colidindo na própria cabeça, lutando pelo controle do corpo dele. Que destino aguarda esse nobre infeliz...?",
         "ptName": "Belyi e Chernyi",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "Белый и чёрный",
+        "ruDescription": "Классический сатирический роман загадочного писателя Хвергельмира. История рассказывает о несчастном аристократе, который выпил таинственное зелье, пытаясь излечиться от душевного недуга. Однако в его сознании возникли две личности, каждая из которых стремится завладеть телом. Чем же закончится эта трагическая история?",
+        "ruName": "Белый и Чёрный",
         "type": "MATERIAL_QUEST"
     },
     "121768": {
-        "chsDescription": "？？？",
+        "chsDescription": "将一切舍弃堕入冰冷黑暗的男人，为了微不足道的愿景舍弃了身为人的一切——离经叛道的神秘作家赫瓦格密尔的经典作品，究竟是什么，让一位软弱的男士换上了兽境猎犬的心脏…",
         "chsName": "渊兽之心",
-        "enDescription": "???",
+        "enDescription": "A man casts everything aside and descends into cold darkness, surrendering all that makes him human for the sake of a paltry dream. A classic by the mysterio, iconoclastic author Hvergelmir. What could drive a meek man to replace his own heart with that of a Rifthound...?",
         "enName": "Heart of the Abyssal Beast",
-        "frDescription": "???",
+        "frDescription": "Un homme abandonne tout et sombre dans les ténèbres glaciales, renonçant à tout ce qui fait de lui un être humain pour un rêve dérisoire. Un classique du mystérieux et iconoclaste auteur Hvergelmir... Qu'est-ce qui pourrait pousser un homme si doux à remplacer son propre cœur par celui d'un Limier de faille ?",
         "frName": "Cœur de la bête abyssale",
         "icon": "UI_ItemIcon_121679",
-        "ptDescription": "???",
+        "ptDescription": "Um homem abandona tudo e cai na escuridão fria, sacrificando tudo que o torna humano pelo bem de um sonho insignificante. Um clássico pelo misterioso e iconoclasta autor Hvergelmir. O que poderia impulsionar um homem simples a substituir o próprio coração com o de um Cão da Fenda...?",
         "ptName": "Coração da Besta Abissal",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
+        "ruDescription": "Мужчина, отказавшийся от всего и погрузившийся в холодную тьму. Ради ничтожной мечты он пожертвовал всем человеческим, что в нём оставалось. Классическое произведение загадочного писателя-бунтаря Хвергельмира. Что же заставило слабохарактерного мужчину заменить собственное сердце сердцем гончей Разрыва?",
         "ruName": "Сердце зверя Бездны",
         "type": "MATERIAL_QUEST"
     },
@@ -123342,9 +123141,9 @@
         "chsDescription": "？？？",
         "chsName": "案件档案·其一",
         "enDescription": "???",
-        "enName": "???",
+        "enName": "Case Record (I)",
         "frDescription": "???",
-        "frName": "???",
+        "frName": "Dossier d'affaire (1)",
         "icon": "UI_ItemIcon_100003",
         "ptDescription": "???",
         "ptName": "Arquivo do Incidente I",
@@ -123357,9 +123156,9 @@
         "chsDescription": "？？？",
         "chsName": "案件档案·其二",
         "enDescription": "???",
-        "enName": "???",
+        "enName": "Case Record (II)",
         "frDescription": "???",
-        "frName": "???",
+        "frName": "Dossier d'affaire (2)",
         "icon": "UI_ItemIcon_100003",
         "ptDescription": "???",
         "ptName": "Arquivo do Incidente II",
@@ -123372,9 +123171,9 @@
         "chsDescription": "？？？",
         "chsName": "案件档案·其三",
         "enDescription": "???",
-        "enName": "???",
+        "enName": "Case Record (III)",
         "frDescription": "???",
-        "frName": "???",
+        "frName": "Dossier d'affaire (3)",
         "icon": "UI_ItemIcon_100003",
         "ptDescription": "???",
         "ptName": "Arquivo do Incidente III",
@@ -123387,9 +123186,9 @@
         "chsDescription": "？？？",
         "chsName": "案件档案·其四",
         "enDescription": "???",
-        "enName": "???",
+        "enName": "Case Record (IV)",
         "frDescription": "???",
-        "frName": "???",
+        "frName": "Dossier d'affaire (4)",
         "icon": "UI_ItemIcon_100003",
         "ptDescription": "???",
         "ptName": "Arquivo do Incidente IV",
@@ -124504,18 +124303,18 @@
         "type": "MATERIAL_HOME_SEED"
     },
     "130052": {
-        "chsDescription": "通过「化种匣」获取的种子，富有活力，品质上佳，种植于壶中洞天的田亩后，可在一段时间后生长为「析晶褶伞」。",
+        "chsDescription": "通过「化种匣」获取的孢子，富有活力，品质上佳，种植于壶中洞天的田亩后，可在一段时间后生长为「析晶褶伞」。",
         "chsName": "「析晶褶伞」的孢子",
-        "enDescription": "A seed obtained from the Seed Dispensary. A quality seed full of life, just waiting to be planted in the fields of the Realm Within. After some time, it will grow into Crystalfold.",
-        "enName": "Crystalfold Spore",
-        "frDescription": "Une graine obtenue dans la boîte à graines. Une graine de qualité, pleine de vie, qui n'attend qu'à être plantée dans les champs de votre royaume intérieur. Après un certain temps, elle deviendra un pli-de-cristal.",
-        "frName": "Pli-de-cristal",
+        "enDescription": "A spore obtained from the Seed Dispensary. A quality spore full of life, just waiting to be planted in the fields of the Realm Within. After some time, it will grow into Kristallfold.",
+        "enName": "Kristallfold Spore",
+        "frDescription": "Une spore obtenue dans la boîte à graines. Une graine de qualité, pleine de vie, qui n'attend qu'à être plantée dans les champs de votre royaume intérieur. Après un certain temps, elle deviendra un pli-de-cristal.",
+        "frName": "Spore de pli-de-cristal",
         "icon": "UI_ItemIcon_130052",
         "ptDescription": "Uma semente obtida pela Caixa de Sementificação. Está cheia de vida e é de excelente qualidade. Depois de ser plantada no Bule de Relachá e esperar um certo tempo, crescerá em um Cogumelo de Lamelas Cristalinas.",
         "ptName": "Esporo de Cogumelo de Lamelas Cristalinas",
         "qualityType": "QUALITY_WHITE",
-        "ruDescription": "Семена, полученные из Сундука семян. Превосходные и полные жизни семена. Посадите их на поле Чайника безмятежности, чтобы через некоторое время вырос Кристаллический складной зонт.",
-        "ruName": "Споры Кристаллического складного зонта",
+        "ruDescription": "Споры, полученные из Сундука семян. Превосходные и полные жизни споры. Посадите их на поле Чайника безмятежности, чтобы через некоторое время вырос кристаллический гриб-зонтик.",
+        "ruName": "Споры кристаллического гриба-зонтика",
         "type": "MATERIAL_HOME_SEED"
     },
     "1301": {
@@ -127604,7 +127403,7 @@
         "enSources": [
             "Obtained by cooking"
         ],
-        "frDescription": "Un plat de poulet pané. Le poulet est aplati finement, enrobé de beurre aux herbes, pané et frit jusqu'à ce qu'il soit doré et croustillant. Sous la croûte croustillante, la chair reste tendre et juteuse, et du beurre fondu et chaud s'en écoule lentement lorsqu'on l'ouvre.",
+        "frDescription": "Un plat de poulet pané. Le poulet est aplati finement, enrobé de beurre aux herbes, pané et frit jusqu'à ce qu'il soit doré et croquant. Sous la croûte croustillante, la chair reste tendre et juteuse, et du beurre fondu et chaud s'en écoule lentement lorsqu'on l'ouvre.",
         "frName": "Poulet de Kitezhgrad",
         "frSources": [
             "Cuisine"
@@ -127616,7 +127415,7 @@
             "Obtido ao cozinhar"
         ],
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "Блюдо в хрустящей панировке, обжаренной до золотистой корочки. Стоит ножу прорезать её, как наружу вытекает растопленное масло и золотистым ручейком растекается по тарелке. Вместе с нежной, тающей во рту курицей оно создаёт богатый и гармоничный вкус.",
+        "ruDescription": "Блюдо в хрустящей панировке. Куриное филе отбивают, заворачивают в него ароматное сливочное масло с травами, обваливают в сухарях и обжаривают до золотистой корочки. Снаружи котлета хрустящая, а внутри - нежная и сочная. Стоит разрезать её ножом, как наружу медленно вытекает растопленное сливочное масло.",
         "ruName": "Котлета по-китежградски",
         "ruSources": [
             "Готовка"
@@ -127694,7 +127493,7 @@
         "enSources": [
             "Obtained by cooking"
         ],
-        "frDescription": "Des blinis servis avec du caviar. Chaque blinis doré est garni d'une pointe de smetana et d'une cuillerée de caviar. Moelleux et légèrement crémeux, les blinis contrastent à merveille avec la saveur riche et iodée du caviar.",
+        "frDescription": "Des blinis servis avec du caviar. Chaque blini doré est garni d'une pointe de smetana et d'une cuillerée de caviar. Moelleux et légèrement crémeux, les blinis contrastent à merveille avec la saveur riche et iodée du caviar.",
         "frName": "Blinis au caviar",
         "frSources": [
             "Cuisine"
@@ -127784,7 +127583,7 @@
         "enSources": [
             "Obtained by cooking"
         ],
-        "frDescription": "Une soupe épaisse et acidulée, légèrement relevée. Des ingrédients coupés en dés mijotent ensemble dans l'eau claire de la rivière, tandis que le poisson et les légumes marinés confèrent au bouillon son caractère unique. Sa riche couleur rouge orangé laisse présager un savoureux mélange de saveurs acidulées, épicées et salées, qui se révèlent à chaque cuillerée.",
+        "frDescription": "Une soupe épaisse et acidulée, légèrement relevée. Des ingrédients coupés en dés mijotent ensemble dans de l'eau claire de rivière, tandis que le poisson et les légumes marinés confèrent au bouillon son caractère unique. Sa riche couleur rouge orangé laisse présager un savoureux mélange de saveurs acidulées, épicées et salées, qui se révèlent à chaque cuillerée.",
         "frName": "Solianka",
         "frSources": [
             "Cuisine"
@@ -127814,7 +127613,7 @@
         "enSources": [
             "Obtained by cooking"
         ],
-        "frDescription": "Une soupe épaisse et acidulée, légèrement relevée. Soulevez le couvercle, et le bouillon orangé-rouge, riche et appétissant, frémit dans la marmite. Prenez une gorgée, et l'acidité et la chaleur explosent en bouche, suivies d'une saveur profonde et onctueuse, lentement révélée au feu de bois... Tandis que la chaleur vous étreint, vous avez l'impression qu'une épaisse couverture douillette vous enveloppe...",
+        "frDescription": "Une soupe épaisse et acidulée, légèrement relevée. Soulevez le couvercle, et le bouillon rouge orangé, riche et appétissant, frémit dans la marmite. Prenez une gorgée, et l'acidité et la chaleur explosent en bouche, suivies d'une saveur profonde et onctueuse, lentement révélée au feu de bois... Tandis que la chaleur vous étreint, vous avez l'impression qu'une épaisse couverture douillette vous enveloppe...",
         "frName": "Solianka (délicieuse)",
         "frSources": [
             "Cuisine"
@@ -127826,7 +127625,7 @@
             "Obtido ao cozinhar"
         ],
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "Густой кисло-острый суп. Стоит снять крышку, как оранжево-красный суп начинает бурлить в котле. Сделаешь глоток, и кислинка с остротой разгуляются на языке, а следом проявятся солоноватый аромат и насыщенный вкус, медленно вызревавшие на дровяном огне… Тепло разольётся по животу, словно укутывая тело толстым шерстяным одеялом.",
+        "ruDescription": "Густой кисло-острый суп. Стоит снять крышку, как оранжево-красный суп начинает бурлить в котле. Сделаешь глоток, и кислинка с остротой разгуляются на языке, а следом проявятся солоноватый аромат и насыщенный вкус, медленно вызревавшие на дровяном огне... Тепло разольётся по животу, словно укутывая тело толстым шерстяным одеялом.",
         "ruName": "Вкусная солянка",
         "ruSources": [
             "Готовка"
@@ -127834,92 +127633,92 @@
         "type": "MATERIAL_FOOD"
     },
     "132049": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
+        "chsDescription": "带气泡的特色饮品。液体浑浊暗沉，气泡稀稀拉拉地冒了几个便彻底没了动静，像是第一个字音就跑了调的歌。",
+        "chsName": "奇怪的雪色夜曲",
         "chsSources": [
-            "？？？"
+            "烹饪获得"
         ],
-        "enDescription": "???",
-        "enName": "???",
+        "enDescription": "A specialty sparkling beverage. The drink is cloudy and lifeless, with only a few stray bubbles rising to the surface before everything goes still. It is like a song that falls out of tune on the very first note.",
+        "enName": "Suspicious Snowy Nocturne",
         "enSources": [
-            "???"
+            "Obtained by cooking"
         ],
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "Une boisson pétillante d'exception. La boisson est trouble et sans vie, seules quelques bulles éparses remontent à la surface avant que tout ne s'immobilise. C'est comme une chanson qui se désaccorde dès la première note.",
+        "frName": "Nocturne enneigé (suspect)",
         "frSources": [
-            "???"
+            "Cuisine"
         ],
         "icon": "UI_ItemIcon_108915",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma bebida gaseificada especial. O líquido é turvo e sem graça; após algumas bolhas solitárias terem dificuldade de subir à superfície, fica totalmente sem gás, como uma canção que erra o tom logo na primeira nota.",
+        "ptName": "Noturno Nevado Estranho",
         "ptSources": [
-            "???"
+            "Obtido ao cozinhar"
         ],
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Особый газированный напиток. Мутный и будто выдохшийся: лишь несколько редких пузырьков поднимаются на поверхность, после чего всё замирает. Словно песня, которая фальшивит с первой же ноты.",
+        "ruName": "Странный Снежный ноктюрн",
         "ruSources": [
-            "???"
+            "Готовка"
         ],
         "type": "MATERIAL_FOOD"
     },
     "132050": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
+        "chsDescription": "带气泡的特色饮品。以浆果与黑麦共同酿造，再注入气泡水调和而成。入口酸甜伴有麦香，不含酒精但并不寡淡。",
+        "chsName": "雪色夜曲",
         "chsSources": [
-            "？？？"
+            "烹饪获得"
         ],
-        "enDescription": "???",
-        "enName": "???",
+        "enDescription": "A specialty sparkling beverage. Berries and rye are brewed together before being blended with sparkling water. Sweet and tart on the palate with a mellow grain aroma, it contains no alcohol, yet is anything but bland.",
+        "enName": "Snowy Nocturne",
         "enSources": [
-            "???"
+            "Obtained by cooking"
         ],
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "Une boisson pétillante d'exception. Des baies et du seigle sont infusés ensemble avant d'être mélangés à de l'eau gazeuse. Douce et acidulée en bouche, avec un arôme céréalier subtil, elle ne contient pas d'alcool, mais est loin d'être fade.",
+        "frName": "Nocturne enneigé",
         "frSources": [
-            "???"
+            "Cuisine"
         ],
         "icon": "UI_ItemIcon_108915",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma bebida gaseificada especial. Bagas e centeio são fermentados antes de serem misturados com água com gás. Doce e ácido no paladar, com um aroma de grão suave, não contém álcool, mas está longe de ser insosso.",
+        "ptName": "Noturno Nevado",
         "ptSources": [
-            "???"
+            "Obtido ao cozinhar"
         ],
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Особый газированный напиток из ягод и ржи, смешанный с газированной водой. Кисло-сладкий вкус дополняет лёгкий аромат злаков. Несмотря на отсутствие алкоголя, напиток обладает насыщенным вкусом.",
+        "ruName": "Снежный ноктюрн",
         "ruSources": [
-            "???"
+            "Готовка"
         ],
         "type": "MATERIAL_FOOD"
     },
     "132051": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
+        "chsDescription": "带气泡的特色饮品。粉橘色的液体在杯中轻轻摇晃，细密的气泡争先恐后地升腾，像极了细雪在夜里纷纷扬扬地洒落。",
+        "chsName": "美味的雪色夜曲",
         "chsSources": [
-            "？？？"
+            "烹饪获得"
         ],
-        "enDescription": "???",
-        "enName": "???",
+        "enDescription": "A specialty sparkling beverage. The rosy-orange drink shimmers softly in the glass as a stream of tiny bubbles flutters eagerly toward the surface, like fine snow drifting through the night.",
+        "enName": "Delicious Snowy Nocturne",
         "enSources": [
-            "???"
+            "Obtained by cooking"
         ],
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "Une boisson pétillante d'exception. La boisson rose orangé scintille doucement dans le verre tandis qu'un flot de minuscules bulles remonte avec empressement à la surface, comme de la fine neige qui dérive dans la nuit.",
+        "frName": "Nocturne enneigé (délicieux)",
         "frSources": [
-            "???"
+            "Cuisine"
         ],
         "icon": "UI_ItemIcon_108915",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma bebida gaseificada especial. O líquido rosa-alaranjado balança gentilmente na taça enquanto incontáveis bolhas correm em direção à superfície, como uma nevasca suave dançando pela noite.",
+        "ptName": "Noturno Nevado Delicioso",
         "ptSources": [
-            "???"
+            "Obtido ao cozinhar"
         ],
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Особый газированный напиток. Розовато-оранжевый напиток мягко переливается в бокале, а вереница крошечных пузырьков устремляется к поверхности, словно мелкий снег, кружащий в ночи.",
+        "ruName": "Вкусный Снежный ноктюрн",
         "ruSources": [
-            "???"
+            "Готовка"
         ],
         "type": "MATERIAL_FOOD"
     },
@@ -127984,138 +127783,138 @@
         "type": "MATERIAL_NOTICE_ADD_HP"
     },
     "132054": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
+        "chsDescription": "以人物印象为参考制作的冰淇淋。围巾样式的杯套贴心地包裹着杯子，让人想到了能源协会的专家米提亚。",
+        "chsName": "冰淇淋・米提亚",
         "chsSources": [
-            "？？？"
+            "至冬堡探索获得"
         ],
-        "enDescription": "???",
-        "enName": "???",
+        "enDescription": "A character-inspired ice cream treat. The cup is snugly wrapped in a scarf-like sleeve, bringing to mind Mitya, the Energy Commission's expert.",
+        "enName": "Mitya's Ice Cream",
         "enSources": [
-            "???"
+            "Obtained by exploring Snezhnograd"
         ],
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "Une glace conçue pour capturer l'essence d'une personne. La coupe est soigneusement enveloppée dans un manchon en forme d'écharpe, évoquant Mitya, l'expert de la Commission énergétique.",
+        "frName": "Glace de Mitya",
         "frSources": [
-            "???"
+            "Dans Snezhnograd"
         ],
         "icon": "UI_ItemIcon_108916",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um sorvete inspirado por um personagem. O copo é envolvido cuidadosamente numa capa em formato de cachecol, lembrando o cachecol de Mitya, o especialista da Comissão de Energia.",
+        "ptName": "Sorvete de Mitya",
         "ptSources": [
-            "???"
+            "Obtido ao explorar Snezhnograd"
         ],
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Мороженое, созданное по образу персонажа. Стаканчик заботливо укутывает шарф, напоминая об эксперте Мите из Энергетической комиссии.",
+        "ruName": "Митя: Мороженое",
         "ruSources": [
-            "???"
+            "Снежноград"
         ],
         "type": "MATERIAL_NOTICE_ADD_HP"
     },
     "132055": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
+        "chsDescription": "以人物印象为参考制作的冰淇淋。饼干像是不倒的盾牌一样矗立在冰淇淋之中，让人想到了特殊任务营的瓦列里少校。",
+        "chsName": "冰淇淋・瓦列里",
         "chsSources": [
-            "？？？"
+            "至冬堡探索获得"
         ],
-        "enDescription": "???",
-        "enName": "???",
+        "enDescription": "A character-inspired ice cream treat. A cookie stands resolutely in the ice cream like an unyielding shield, calling to mind Major Valeriy of the Special Assignments Battalion.",
+        "enName": "Valeriy's Ice Cream",
         "enSources": [
-            "???"
+            "Obtained by exploring Snezhnograd"
         ],
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "Une glace conçue pour capturer l'essence d'une personne. Des biscuits se dressent obstinément dans la glace tels des boucliers inébranlables, évoquant le major Valeriy du bataillon des missions spéciales.",
+        "frName": "Glace de Valeriy",
         "frSources": [
-            "???"
+            "Dans Snezhnograd"
         ],
         "icon": "UI_ItemIcon_108917",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um sorvete inspirado por um personagem. Um biscoito fica de pé no sorvete como um escudo inabalável, lembrando o Major Valeriy do Batalhão de Missões Especiais.",
+        "ptName": "Sorvete de Valeriy",
         "ptSources": [
-            "???"
+            "Obtido ao explorar Snezhnograd"
         ],
         "qualityType": "QUALITY_GREEN",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Мороженое, созданное по образу персонажа. Печенье торчит в мороженом, словно непоколебимый щит, напоминая о майоре Валерии из батальона специального назначения.",
+        "ruName": "Валерий: Мороженое",
         "ruSources": [
-            "???"
+            "Снежноград"
         ],
         "type": "MATERIAL_NOTICE_ADD_HP"
     },
     "132056": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "达妮卡亲手准备的杯装甜品，冠上皇家特制的名号之后似乎美味也多了几分。\\n据传是采用了至冬宫女仆秘不外传的做法，但达妮卡表示并无此事。",
+        "chsName": "皇家特制冰醋栗冰淇淋",
+        "enDescription": "A cup of ice cream prepared by Danica herself. Somehow, simply adding \"Royal\" to its name seems to make it taste even better.\\nRumor has it that it was made using a secret recipe only known to the maids of the Zapolyarny Palace, though Danica denies any such thing.",
+        "enName": "Royal Rimecurrant Ice Cream",
+        "frDescription": "Un dessert en coupe préparé par Danica elle-même. Étrangement, le simple fait de le qualifier de royal semble le rendre encore plus délicieux.\\nLa rumeur court qu'il serait confectionné selon une recette secrète connue uniquement des domestiques du Palais zapolyarny, ce que Danica dément formellement.",
+        "frName": "Glace à la givroseille (version royale)",
         "icon": "UI_ItemIcon_108890",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma taça de sobremesa preparada pela própria Danica. De alguma maneira, simplesmente adicionar \"Real\" ao nome parece melhorar o sabor.\\nDizem os rumores que ele foi feito usando uma receita secreta conhecida somente pelas empregadas do Palácio Zapolyarny, embora Danica negue.",
+        "ptName": "Sorvete de Groselha de Gelo Real",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Десерт в стаканчике, приготовленный Даникой. Почему-то стоит лишь добавить к названию слово «Королевское», и кажется, что он становится ещё вкуснее.\\nХодят слухи, что десерт приготовлен по секретному рецепту, известному только служанкам Заполярного дворца, хотя Даника всё отрицает.",
+        "ruName": "Королевское смородиновое мороженое",
         "type": "MATERIAL_FOOD"
     },
     "132057": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "达妮卡亲手准备的蜂蜜蛋糕，冠上皇家特制的名号之后似乎美味也多了几分。\\n据传是采用了至冬宫女仆秘不外传的做法，但达妮卡表示并无此事。",
+        "chsName": "皇家特制千层蜂蜜糕",
+        "enDescription": "A honey cake prepared by Danica herself. Somehow, simply adding \"Royal\" to its name seems to make it taste even better.\\nRumor has it that it was made using a secret recipe only known to the maids of the Zapolyarny Palace, though Danica denies any such thing.",
+        "enName": "Royal Medovik",
+        "frDescription": "Un gâteau au miel préparé par Danica elle-même. Étrangement, le simple fait de le qualifier de royal semble le rendre encore plus délicieux.\\nLa rumeur court qu'il serait confectionné selon une recette secrète connue uniquement des domestiques du Palais zapolyarny, ce que Danica dément formellement.",
+        "frName": "Medovik (version royale)",
         "icon": "UI_ItemIcon_108892",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um bolo de mel preparado pela própria Danica. De alguma maneira, simplesmente adicionar \"Real\" ao nome parece melhorar o sabor.\\nDizem os rumores que ele foi feito usando uma receita secreta conhecida somente pelas empregadas do Palácio Zapolyarny, embora Danica negue.",
+        "ptName": "Medovik Real",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Медовик, приготовленный Даникой. Почему-то стоит лишь добавить к названию слово «Королевское», и кажется, что он становится ещё вкуснее.\\nХодят слухи, что десерт приготовлен по секретному рецепту, известному только служанкам Заполярного дворца, хотя Даника всё отрицает.",
+        "ruName": "Королевский медовик",
         "type": "MATERIAL_NOTICE_ADD_HP"
     },
     "132058": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "达妮卡亲手准备的冷食汤品，冠上皇家特制的名号之后似乎美味也多了几分。\\n据传是采用了至冬宫女仆秘不外传的做法，但达妮卡表示并无此事。",
+        "chsName": "皇家特制雪国冷汤",
+        "enDescription": "A cold soup prepared by Danica herself. Somehow, simply adding \"Royal\" to its name seems to make it taste even better.\\nRumor has it that it was made using a secret recipe only known to the maids of the Zapolyarny Palace, though Danica denies any such thing.",
+        "enName": "Royal Snowrealm Okroshkas",
+        "frDescription": "Une soupe froide préparée par Danica elle-même. Étrangement, le simple fait de la qualifier de royale semble la rendre encore plus délicieuse.\\nLa rumeur court qu'elle serait confectionnée selon une recette secrète connue uniquement des domestiques du Palais zapolyarny, ce que Danica dément formellement.",
+        "frName": "Okrochka des neiges (version royale)",
         "icon": "UI_ItemIcon_108888",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma sopa gelada preparada pela própria Danica. De alguma maneira, simplesmente adicionar \"Real\" ao nome parece melhorar o sabor.\\nDizem os rumores que ele foi feito usando uma receita secreta conhecida somente pelas empregadas do Palácio Zapolyarny, embora Danica negue.",
+        "ptName": "Okroshka do Reino da Neve Real",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Окрошка, приготовленная Даникой. Почему-то стоит лишь добавить к названию слово «Королевское», и кажется, что она становится ещё вкуснее.\\nХодят слухи, что окрошка приготовлена по секретному рецепту, известному только служанкам Заполярного дворца, хотя Даника всё отрицает.",
+        "ruName": "Королевская окрошка",
         "type": "MATERIAL_FOOD"
     },
     "132059": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "达妮卡亲手准备的分层沙拉，冠上皇家特制的名号之后似乎美味也多了几分。\\n据传是采用了至冬宫女仆秘不外传的做法，但达妮卡表示并无此事。",
+        "chsName": "皇家特制雪原上的雪球花",
+        "enDescription": "A layered salad prepared by Danica herself. Somehow, simply adding \"Royal\" to its name seems to make it taste even better.\\nRumor has it that it was made using a secret recipe only known to the maids of the Zapolyarny Palace, though Danica denies any such thing.",
+        "enName": "Royal Snowball Blooms Atop Snowfields",
+        "frDescription": "Une salade composée préparée par Danica elle-même. Étrangement, le simple fait de la qualifier de royale semble la rendre encore plus délicieuse.\\nLa rumeur court qu'elle serait confectionnée selon une recette secrète connue uniquement des domestiques du Palais zapolyarny, ce que Danica dément formellement.",
+        "frName": "Viornes en fleurs sur champ de neige (version royale)",
         "icon": "UI_ItemIcon_108894",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma salada em camadas preparada pela própria Danica. De alguma maneira, simplesmente adicionar \"Real\" ao nome parece melhorar o sabor.\\nDizem os rumores que ele foi feito usando uma receita secreta conhecida somente pelas empregadas do Palácio Zapolyarny, embora Danica negue.",
+        "ptName": "Flores Nevadas Sobre Campos de Neve Real",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "«Снежноцвет на снежной равнине», приготовленный Даникой. Почему-то стоит лишь добавить к названию слово «Королевское», и кажется, что он становится ещё вкуснее.\\nХодят слухи, что салат приготовлен по секретному рецепту, известному только служанкам Заполярного дворца, хотя Даника всё отрицает.",
+        "ruName": "Королевский «Снежноцвет на снежной равнине»",
         "type": "MATERIAL_FOOD"
     },
     "132060": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "达妮卡亲手准备的布林饼，冠上皇家特制的名号之后似乎美味也多了几分。\\n据传是采用了至冬宫女仆秘不外传的做法，但达妮卡表示并无此事。",
+        "chsName": "皇家特制鱼子酱布林饼",
+        "enDescription": "A blini prepared by Danica herself. Somehow, simply adding \"Royal\" to its name seems to make it taste even better.\\nRumor has it that it was made using a secret recipe only known to the maids of the Zapolyarny Palace, though Danica denies any such thing.",
+        "enName": "Royal Caviar Blini",
+        "frDescription": "Des blinis préparés par Danica elle-même. Étrangement, le simple fait de les qualifier de royaux semble les rendre encore plus délicieux.\\nLa rumeur court qu'ils seraient confectionnés selon une recette secrète connue uniquement des domestiques du Palais zapolyarny, ce que Danica dément formellement.",
+        "frName": "Blinis au caviar (version royale)",
         "icon": "UI_ItemIcon_108911",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um Blini preparado pela própria Danica. De alguma maneira, simplesmente adicionar \"Real\" ao nome parece melhorar o sabor.\\nDizem os rumores que ele foi feito usando uma receita secreta conhecida somente pelas empregadas do Palácio Zapolyarny, embora Danica negue.",
+        "ptName": "Blini com Caviar Real",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Блины, приготовленные Даникой. Почему-то стоит лишь добавить к названию слово «Королевские», и кажется, что они становятся ещё вкуснее.\\nХодят слухи, что блины приготовлены по секретному рецепту, известному только служанкам Заполярного дворца, хотя Даника всё отрицает.",
+        "ruName": "Королевские блины с икрой",
         "type": "MATERIAL_FOOD"
     },
     "133": {
@@ -144982,24 +144781,24 @@
         "enDescription": "Namecard style.\\nOmens of suffering always appear like bubbles rising to the surface.",
         "enName": "Achievement: Enigmatic Core",
         "enSources": [
-            "Reward for completing all achievements under \"Land of Surging Shadows.\""
+            "Reward for completing all achievements under \"Land of Surging Shadows (I)\""
         ],
         "frDescription": "Thème.\\nLes présages de souffrance apparaissent toujours comme des bulles qui remontent à la surface.",
         "frName": "Succès - Noyau énigmatique",
         "frSources": [
-            "#Obtention de tous les succès de «{NON_BREAK_SPACE}Terre des ombres déferlantes{NON_BREAK_SPACE}»"
+            "#Obtention de tous les succès de «{NON_BREAK_SPACE}Terre des ombres déferlantes - I »"
         ],
         "icon": "UI_NameCardIcon_Shadow",
         "ptDescription": "Estilo de cartão de visita.\\nPresságios de sofrimento sempre aparecem como bolhas subindo à superfície.",
         "ptName": "Conquista - Núcleo Enigmático",
         "ptSources": [
-            "Recompensa por concluir todas as conquistas sob \"Terra das Sombras em Movimento\"."
+            "Recompensa por concluir todas as conquistas sob \"Terra das Sombras em Movimento - I\"."
         ],
         "qualityType": "QUALITY_PURPLE",
         "ruDescription": "Именная карта.\\nПредвестники страданий всегда всплывают подобно пузырям.",
         "ruName": "Таинственное ядро",
         "ruSources": [
-            "Набор достижений «Край пробудившихся теней»"
+            "Набор достижений «Край пробудившихся теней I»"
         ],
         "type": "MATERIAL_NAMECARD"
     },
@@ -145154,60 +144953,60 @@
         "type": "MATERIAL_NAMECARD"
     },
     "210299": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
+        "chsDescription": "名片纹饰。\\n米提亚的围巾朋友拥有许多普通围巾所没有的美好品质和功能。比如说：更坚韧、更保暖、更好看，而且拥有自己的智能。如果一朵玫瑰比所有的玫瑰都更加玫瑰，那它的名字一定是玫瑰。所以围巾朋友的名字就是围巾。",
+        "chsName": "米提亚·围巾",
         "chsSources": [
             "米提亚的好感等级达到10级时获取。"
         ],
-        "enDescription": "???",
-        "enName": "???",
+        "enDescription": "Namecard style.\\nMitya's scarf friend has many wonderful qualities and abilities that ordinary scarves lack. It's sturdier, warmer, more beautiful, and even has a mind of its own. If a rose were more of a rose than any other, then surely its name would be Rose. And so, Mitya's scarf friend is simply named Scarf.",
+        "enName": "Mitya: Scarf",
         "enSources": [
             "Reward for reaching Friendship Lv. 10 with Mitya"
         ],
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "Thème.\\nL'écharpe amie de Mitya possède de nombreuses qualités et talents exceptionnels que les écharpes ordinaires n'ont pas. Elle est plus robuste, plus chaude, plus jolie et a même sa propre volonté. Si une rose était plus rose que toutes les autres, elle s'appellerait sans aucun doute Rose. C'est pourquoi cette écharpe s'appelle Écharpe.",
+        "frName": "Mitya - Écharpe",
         "frSources": [
             "Niveau d'affinité 10 avec Mitya"
         ],
         "icon": "UI_NameCardIcon_Mitya",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Estilo de cartão de visita.\\nO amigo cachecol de Mitya tem muitas qualidades maravilhosas, além de talentos que nenhum outro cachecol tem. É mais resistente, mais quentinho, mais bonito e tem até uma mente própria. Se uma rosa fosse mais rosa do que qualquer outra rosa, então com certeza o nome dela seria Rosa. Assim, o nome do amigo cachecol de Mitya é Cachecol.",
+        "ptName": "Mitya: Cachecol",
         "ptSources": [
             "Recompensa por alcançar Amizade Nv.10 com Mitya."
         ],
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Именная карта.\\nУ шарфа Мити множество удивительных качеств и способностей, которых нет у обычных шарфов. Он прочнее, теплее, красивее и даже обладает собственным разумом. Если бы какая-нибудь роза была прекраснее всех остальных роз, её непременно звали бы Розой. Вот и шарф зовут Шарф.",
+        "ruName": "Шарф",
         "ruSources": [
             "Уровень дружбы с Митей: 10"
         ],
         "type": "MATERIAL_NAMECARD"
     },
     "210300": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
+        "chsDescription": "名片纹饰。\\n你能在战场上见到的最高军衔就是少校了。这就是瓦列里一直没有晋升的原因之一。另一个原因就是他不太懂上流社交所需的音乐和豪饮。",
+        "chsName": "瓦列里·勋衔",
         "chsSources": [
             "瓦列里的好感等级达到10级时获取。"
         ],
-        "enDescription": "???",
-        "enName": "???",
+        "enDescription": "Namecard style.\\nThe highest rank you're likely to see on the battlefield is major. That's one reason Valeriy has never risen any higher. The other is that he knows little about the music and heavy drinking expected at high-society gatherings.",
+        "enName": "Valeriy: Rank",
         "enSources": [
             "Reward for reaching Friendship Lv. 10 with Valeriy"
         ],
-        "frDescription": "???",
-        "frName": "???",
+        "frDescription": "Thème.\\nLe grade le plus élevé que vous rencontrerez probablement sur le champ de bataille est celui de major. C'est l'une des raisons pour lesquelles Valeriy n'a jamais été promu au-delà. L'autre raison est qu'il n'a ni l'oreille musicale ni le goût pour la boisson, qualités pourtant essentielles dans la haute société.",
+        "frName": "Valeriy - Grade",
         "frSources": [
             "Niveau d'affinité 10 avec Valeriy"
         ],
         "icon": "UI_NameCardIcon_Valeriy",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Estilo de cartão de visita.\\nA patente mais alta que você encontrará no campo de batalha é provavelmente a de major. Esse é um motivo para Valeriy jamais ter avançado além dela. O outro é que ele não tem nem o ouvido para as músicas, nem o estômago para as bebidas que a alta-sociedade exige.",
+        "ptName": "Valeriy: Patente",
         "ptSources": [
             "Recompensa por alcançar Amizade Nv.10 com Valeriy."
         ],
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Именная карта.\\nМайор - высшее звание, которое обычно можно встретить на поле боя. Это одна из причин, почему Валерий так и не продвинулся дальше. Другая заключается в том, что у него нет ни музыкального слуха, ни способности пить столько, сколько принято в высшем обществе.",
+        "ruName": "Звание",
         "ruSources": [
             "Уровень дружбы с Валерием: 10"
         ],
@@ -146025,7 +145824,7 @@
             "Récompense de défi de l'Écho peinturé"
         ],
         "icon": "UI_TraceEffectIcon_Xilonen",
-        "ptDescription": "Viagem Imaginária de Xilonen. \"Conforme a música ressoa sob os céus, ela deixa onda para trás. Conforme as pessoas viajam pela terra, elas deixam rastros para trás.\"",
+        "ptDescription": "Viagem Imaginária de Xilonen. \"Conforme a música ressoa sob os céus, ela deixa ondas para trás. Conforme as pessoas viajam pela terra, elas deixam rastros para trás.\"",
         "ptName": "Viagem: Fogo Ardente Forja a Alma",
         "ptSources": [
             "Recompensa de desafio da Viagem Imaginária"
@@ -146049,7 +145848,7 @@
         "enSources": [
             "Envisaged Echoes challenge reward"
         ],
-        "frDescription": "L'écho peinturé de Yae Miko. « Elle revêt une myriade de formes, révélant l'inconnu et l'invisible... Tout comme le destin brille sur moi et sur le monde infini. »",
+        "frDescription": "L'écho peinturé de Yae Miko. « Sa forme n'arrêtait pas de changer, révélant l'inconnu et l'invisible... Tout comme la façon dont le destin brille sur moi et sur le monde sans fin. »",
         "frName": "Écho : Frivolité ingénieuse",
         "frSources": [
             "Récompense de défi de l'Écho peinturé"
@@ -146941,7 +146740,7 @@
     "220033": {
         "chsDescription": "从萍姥姥处获得的神奇匣子。据萍姥姥说，这匣子具有「化种」之能…依据原有植物的特性，可以将「化种」所得的种子种植在「尘歌壶」的对应田亩中。\\n可供种植的植物：霓裳花、甜甜花、塞西莉亚花、琉璃百合、风车菊、清心、琉璃袋、落落莓、小灯草、绝云椒椒、胡萝卜、白萝卜、薄荷、蘑菇、鸣草、马尾、金鱼草、莲蓬、嘟嘟莲、海草、海灵芝、香辛果、墩墩桃、须弥蔷薇、久雨莲、茉洁草、柔灯铃、虹彩蔷薇、颗粒果、苦种、肉龙掌、青蜜莓、灼灼彩菊、浪沫羽鳃、微光角菌、云岩裂叶、霜盏花、夏槲果、白灵果、松珀香、冬凌草、霜仙花、植绒草、金蕨、红甜菜、冰醋栗、雪球花、妖精绿艾、析晶褶伞。",
         "chsName": "化种匣",
-        "enDescription": "A special container obtained from Madame Ping. According to her, this dispensary has the power to \"generate seeds\"... That is to say, it can create the seeds of various plants according to their special traits, which can then be planted within the appropriate fields within your Serenitea Pot.\\nPlants available for planting: Silk Flower, Sweet Flower, Cecilia, Glaze Lily, Windwheel Aster, Qingxin, Violetgrass, Valberry, Small Lamp Grass, Jueyun Chili, Carrot, Radish, Mint, Mushroom, Naku Weed, Horsetail, Snapdragon, Lotus Head, Calla Lily, Seagrass, Sea Ganoderma, Harra Fruit, Zaytun Peach, Sumeru Rose, Pluie Lotus, Marcotte, Lumidouce Bell, Rainbow Rose, Grainfruit, Cacahuatl, Saurian Claw Succulent, Quenepa Berry, Brilliant Chrysanthemum, Sprayfeather Gill, Glowing Hornshroom, Skysplit Gembloom, Frostlamp Flower, Midsommar Berry, Lakkaberry, Pine Amber, Winter Icelea, Frostfairy Flower, Flockingweed, Golden Fern, Red Beet, Rimecurrant, Snowball Flower, Fairy Wormwood, Crystalfold.",
+        "enDescription": "A special container obtained from Madame Ping. According to her, this dispensary has the power to \"generate seeds\"... That is to say, it can create the seeds of various plants according to their special traits, which can then be planted within the appropriate fields within your Serenitea Pot.\\nPlants available for planting: Silk Flower, Sweet Flower, Cecilia, Glaze Lily, Windwheel Aster, Qingxin, Violetgrass, Valberry, Small Lamp Grass, Jueyun Chili, Carrot, Radish, Mint, Mushroom, Naku Weed, Horsetail, Snapdragon, Lotus Head, Calla Lily, Seagrass, Sea Ganoderma, Harra Fruit, Zaytun Peach, Sumeru Rose, Pluie Lotus, Marcotte, Lumidouce Bell, Rainbow Rose, Grainfruit, Cacahuatl, Saurian Claw Succulent, Quenepa Berry, Brilliant Chrysanthemum, Sprayfeather Gill, Glowing Hornshroom, Skysplit Gembloom, Frostlamp Flower, Midsommar Berry, Lakkaberry, Pine Amber, Winter Icelea, Frostfairy Flower, Flockingweed, Golden Fern, Red Beet, Rimecurrant, Snowball Flower, Fairy Wormwood, Kristallfold.",
         "enName": "Seed Dispensary",
         "frDescription": "Une boîte magique obtenue auprès de Madame Ping. Selon elle, cette boîte a le pouvoir de « générer des graines »... C'est-à-dire qu'elle peut créer des graines de diverses plantes selon leurs caractéristiques particulières, qui peuvent ensuite être plantées dans les champs appropriés de votre Sérénithéière.\\nLes plantes qui peuvent être semées sont les suivantes : fleur de soie, fleur sucrante, cécilia, lys vernis, chrysanthème à aubes, fleur de Qingxin, muguet bleu, tombaie, herbe à lampe, piment de Jueyun, carotte, radis, menthe, champignon, herbe à sanglots, queue de cheval, gueule-de-loup, fruit du lotus, lys calla, herbe marine, ganoderma marin, fruit harra, pêche zaytun, rose sumérienne, lotus pluvieux, marcotte, clochette de Lumidouce, rose arc-en-ciel, granifruit, cacahuatl, patte saurienne, baie de quenettier, chrysanthème brillant, branchie mousseplume, champicorne brillant, floraigemme brise-ciel, fleur lampe-de-givre, baie du solstice, lakkabaie, ambre de pin, glacelée d'hiver, fleur de féegivre, floc-d'herbe, fougère dorée, betterave rouge, givroseille, viorne de neige, armoise nivéole et pli-de-cristal.",
         "frName": "Boîte à graines",
@@ -146949,7 +146748,7 @@
         "ptDescription": "Um recipiente especial obtido da Madame Ping. Segundo ela, este dispensário tem o poder de \"gerar sementes\"... Ou seja, pode criar as sementes de várias plantas de acordo com suas características especiais, que podem então ser plantadas nos campos apropriados dentro do seu Bule de Relachá.\\nAs plantas que podem ser semeadas são as seguintes: Flor de Seda, Flor Doce, Cecília, Lírio de Vidro, Margaridas Voadoras, Qingxin, Violeta, Valberry, Lâmpada de Grama Pequena, Pimenta de Jueyun, Cenoura, Rabanete Branco, Menta, Cogumelo, Erva Naku, Rabo de Cavalo, Flor Crânio de Dragão, Cabeças de Lótus, Lótus de Leite, Erva Marinha, Fungos Marítimos, Fruta Harra, Pêssego Zaytun, Rosa de Sumeru, Lótus Pluie, Marcotte, Campânula Lumidouce, Rosa Arco-Íris, Frutogrão, Cacahuatl, Suculenta de Garra Sauriana, Baga Quenepa, Crisântemo Brilhante, Guelra da Espuma, Cogumelo Brilhante, Florgema Celeste, Flor da Geada, Baga de Veraneio, Lakkabaga, Âmbar de Pinheiro, Capim de Gelo Invernal, Flor Imortal Gélida, Ervaglomerada, Samambaia Dourada, Beterraba Vermelha, Groselha de Gelo, Flor Bola de Neve, Absinto Feérico e Cogumelo de Lamelas Cristalinas.",
         "ptName": "Caixa de Sementificação",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "Чудесный сундучок от мадам Пин. По её словам, он обладает силой создавать семена... То есть, производить семена различных растений в соответствии с их особенностями, которые можно посадить на подходящем поле Чайника безмятежности.\\nРастения, которые можно посадить: шелковица, цветок-сахарок, сесилия, глазурная лилия, ветряная астра, цветок цинсинь, стеклянные колокольчики, валяшка, трава-светяшка, заоблачный перчик, морковь, редис, мята, гриб, трава наку, конский хвост, львиный зев, чашечка лотоса, лилия калла, морская водоросль, морской гриб, фрукт харра, персик зайтун, сумерская роза, дожделотос, маркот, ламповый колокольчик, радужная роза, злакофрукт, какауатль, лапа завриана, ягода квенепа, сверкающая хризантема, морское перо, мерцающий рогатый гриб, заоблачный камнелист, инеевый цветок, летника, ягоды лакка, сосновый янтарь, шпороцветник, морозник, флоковая трава, золотой папоротник, свёкла, смородина, снежноцвет, Полынь альвов и Кристаллический складной зонт.",
+        "ruDescription": "Чудесный сундучок от мадам Пин. По её словам, он обладает силой создавать семена... То есть, производить семена различных растений в соответствии с их особенностями, которые можно посадить на подходящем поле Чайника безмятежности.\\nРастения, которые можно посадить: шелковица, цветок-сахарок, сесилия, глазурная лилия, ветряная астра, цветок цинсинь, стеклянные колокольчики, валяшка, трава-светяшка, заоблачный перчик, морковь, редис, мята, гриб, трава наку, конский хвост, львиный зев, чашечка лотоса, лилия калла, морская водоросль, морской гриб, фрукт харра, персик зайтун, сумерская роза, дожделотос, маркот, ламповый колокольчик, радужная роза, злакофрукт, какауатль, лапа завриана, ягода квенепа, сверкающая хризантема, морское перо, мерцающий рогатый гриб, заоблачный камнелист, инеевый цветок, летника, ягоды лакка, сосновый янтарь, шпороцветник, морозник, флоковая трава, золотой папоротник, свёкла, смородина, снежноцвет, Полынь альвов и Кристаллический гриб-зонтик.",
         "ruName": "Сундук семян",
         "type": "MATERIAL_WIDGET"
     },
@@ -148677,14 +148476,14 @@
         "chsDescription": "叶斯菲莉托付给你和派蒙的专用留影机，她希望你们在各种情景下拍出宣传战斗意志的画面，从而学习更为高深的摄制的技巧…",
         "chsName": "「定格力量」留影机",
         "enDescription": "A special Kamera that Esfir entrusted to you and Paimon. She hopes the two of you will capture images that celebrate the will to fight in all manner of situations, thereby learning more advanced skills in photography...",
-        "enName": "Power-Framing Kamera",
+        "enName": "\"Power-Framing\" Kamera",
         "frDescription": "Un Daguerréotype spécial qu'Esfir vous a confié, à Paimon et à vous. Elle espère que vous prendrez des photos qui célèbrent la volonté de se battre en toutes circonstances, et que vous développerez ainsi des compétences photographiques plus avancées.",
         "frName": "Daguerréotype instantané",
         "icon": "UI_ItemIcon_220139",
         "ptDescription": "Um Aparelho Fotográfico especial que Esfir confiou a você e Paimon. Ela espera que vocês capturem imagens que celebrem a determinação para lutar em todo tipo de situação, dominando assim habilidades mais avançadas de fotografia...",
         "ptName": "Câmera Fotográfica de Força",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "Особая фотокамера, которую Есфирь доверила вам с Паймон. Она надеется, что вы сможете запечатлеть боевой дух в самых разных ситуациях и тем самым освоить более сложные приёмы фотографии...",
+        "ruDescription": "Особая фотокамера, которую Есфирь доверила вам с Паймон. Она надеется, что вы сможете запечатлеть боевой дух в самых разных ситуациях, а она благодаря этому освоит более сложные приёмы фотографии...",
         "ruName": "Фотокамера «Сила стоп-кадра»",
         "type": "MATERIAL_WIDGET"
     },
@@ -148704,18 +148503,18 @@
         "type": "MATERIAL_WIDGET"
     },
     "220141": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "属于米提亚的装扮物品盒，存有「能级辉光」饰品，可以随时选用合意的搭配…",
+        "chsName": "米提亚的饰品盒",
+        "enDescription": "An accessory box belonging to Mitya. It contains \"Energy Glow\" accessories, allowing you to choose whichever combination you like at any time...",
+        "enName": "Mitya's Accessory Box",
+        "frDescription": "Une boîte à accessoires appartenant à Mitya. Elle contient des accessoires d'éclat d'énergie, vous permettant de choisir la tenue que vous préférez à tout moment...",
+        "frName": "Boîte à accessoires de Mitya",
         "icon": "UI_ItemIcon_121736",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Uma caixa de ornamentos pertencente a Mitya. Ela contém ornamentos de \"Brilho Energético\", permitindo que você escolha qualquer combinação que quiser a qualquer momento...",
+        "ptName": "Caixa de Ornamentos de Mitya",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Шкатулка с аксессуарами Мити. В ней хранятся аксессуары «Энергетическое сияние», которые можно в любой момент сочетать по своему вкусу...",
+        "ruName": "Шкатулка с украшениями Мити",
         "type": "MATERIAL_CHANGE_ORNAMENT"
     },
     "221": {
@@ -150642,7 +150441,7 @@
         "chsDescription": "枪械的配件蓝图，可用来在「灰眸」展开的视界中消耗材料以制作蓝图中记录的武器配件。",
         "chsName": "「索斯卢科的灼炎」的「瞄具」",
         "chsSources": [
-            "前往如慈皑圣原裂谷探索以解锁"
+            "前往慈皑圣原裂谷探索以解锁"
         ],
         "enDescription": "Blueprint for a firearm accessory that can be used to create said inscribed weapon accessory by consuming materials in the Eye of Graeae's HUD.",
         "enName": "Sosruko's Flame: Gunsight",
@@ -150664,7 +150463,7 @@
         "ruDescription": "Чертёж оружейного модуля. Используйте его в интерфейсе Ока Грай, чтобы, расходуя материалы, изготовить указанный в чертеже модуль.",
         "ruName": "Пламя Сосруко: Прицел",
         "ruSources": [
-            "Разлом Священной равнины Цыай"
+            "Разлом Священной равнины"
         ],
         "type": "MATERIAL_TPS_ACCESSORY"
     },
@@ -150722,7 +150521,7 @@
         ],
         "qualityType": "QUALITY_PURPLE",
         "ruDescription": "Чертёж оружейного модуля. Используйте его в интерфейсе Ока Грай, чтобы, расходуя материалы, изготовить указанный в чертеже модуль.",
-        "ruName": "Циркулятор для Горной охоты Апсата: Усилитель",
+        "ruName": "Горная охота Апсата: Усилитель",
         "ruSources": [
             "Крылатый пик"
         ],
@@ -158059,7 +157858,7 @@
         "ptDescription": "Uma face de carta que pode ser obtida no Chamado Sagrado dos Sete. A arte da carta exibe um efeito visual único, enquanto sua moldura tem um brilho cristalino, a tornando uma carta altamente cobiçada.",
         "ptName": "Varka",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "Дизайн карт, который можно получить в «Священном призыве семерых». Рисунок карты обладает особенным визуальным эффектом, а его обрамление сияет кристальным блеском, что делает его чрезвычайно ценным коллекционным предметом.",
+        "ruDescription": "В «Священном призыве семерых» можно получить карты с уникальным дизайном: особенная поверхность и сияющие, словно кристалл, рамки делают их редкими коллекционными экземплярами.",
         "ruName": "Варка",
         "type": "MATERIAL_GCG_CARD_FACE"
     },
@@ -190147,8 +189946,8 @@
         "chsName": "工厂地灯-「稳固照明」",
         "enDescription": "A detailed step-by-step blueprint for making \"Factory Floor Lamp: Reliable Illumination.\"\\nAfter using this item, you can view it in the Creation Screen.",
         "enName": "Factory Floor Lamp: Reliable Illumination",
-        "frDescription": "Étapes de fabrication du lampadaire d'usine « Éclairage fiable ».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
-        "frName": "Lampadaire d'usine « Éclairage fiable »",
+        "frDescription": "#Étapes de fabrication du lampadaire d'usine «{NON_BREAK_SPACE}Éclairage fiable{NON_BREAK_SPACE}».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
+        "frName": "#Lampadaire d'usine «{NON_BREAK_SPACE}Éclairage fiable{NON_BREAK_SPACE}»",
         "icon": "UI_ItemIcon_Home_Common",
         "ptDescription": "Um diagrama que descreve passo a passo como fabricar Luminária de Chão da Fábrica: Iluminação Confiável.\\nApós usar, você pode entrar na Tela de Criação para visualizar",
         "ptName": "Luminária de Chão da Fábrica: Iluminação Confiável",
@@ -193912,7 +193711,7 @@
         "chsName": "「循棱印迹」",
         "enDescription": "A detailed step-by-step blueprint for making \"Traces Along the Edges.\"\\nAfter using this item, you can view it in the Creation Screen.",
         "enName": "Traces Along the Edges",
-        "frDescription": "Étapes de fabrication des « Traces le long des bords ».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
+        "frDescription": "#Étapes de fabrication des «{NON_BREAK_SPACE}Traces le long des bords{NON_BREAK_SPACE}».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
         "frName": "« Traces le long des bords »",
         "icon": "UI_ItemIcon_Home_Common",
         "ptDescription": "Um diagrama que descreve passo a passo como fabricar Traços Pelas Bordas.\\nApós usar, você pode entrar na Tela de Criação para visualizar.",
@@ -194028,18 +193827,18 @@
         "type": "MATERIAL_FURNITURE_FORMULA"
     },
     "382410": {
-        "chsDescription": "？？？",
-        "chsName": "？？？",
-        "enDescription": "???",
-        "enName": "???",
-        "frDescription": "???",
-        "frName": "???",
+        "chsDescription": "步骤详实的图纸，记载着「『陪伴型猜拳手』」的制作方法。\\n使用后可进入制作界面查看。",
+        "chsName": "「陪伴型猜拳手」",
+        "enDescription": "A detailed step-by-step blueprint for making \"Rock-Paper-Scissors Companion.\"\\nAfter using this item, you can view it in the Creation Screen.",
+        "enName": "Rock-Paper-Scissors Companion",
+        "frDescription": "Étapes de fabrication du compagnon de pierre-feuille-ciseaux.\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
+        "frName": "Compagnon de pierre-feuille-ciseaux",
         "icon": "UI_ItemIcon_Home_Common",
-        "ptDescription": "???",
-        "ptName": "???",
+        "ptDescription": "Um diagrama que descreve passo a passo como fabricar Companheiro de Pedra-Papel-Tesoura.\\nApós usar, você pode entrar na Tela de Criação para visualizar.",
+        "ptName": "Companheiro de Pedra-Papel-Tesoura",
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
-        "ruName": "???",
+        "ruDescription": "Подробная схема изготовления предмета декора «Компаньон для игры в камень, ножницы, бумагу».\\nПосле использования чертежа вы можете перейти в меню создания для просмотра.",
+        "ruName": "Компаньон для игры в камень, ножницы, бумагу",
         "type": "MATERIAL_FURNITURE_FORMULA"
     },
     "383101": {
@@ -206782,7 +206581,7 @@
         "chsName": "酒馆招牌-「每日菜单」",
         "enDescription": "A detailed step-by-step blueprint for making \"Tavern Signboard: Daily Menu.\"\\nAfter using this item, you can view it in the Creation Screen.",
         "enName": "Tavern Signboard: Daily Menu",
-        "frDescription": "Étapes de fabrication de la pancarte de taverne « Menu du jour ».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
+        "frDescription": "#Étapes de fabrication de la pancarte de taverne «{NON_BREAK_SPACE}Menu du jour{NON_BREAK_SPACE}».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
         "frName": "Pancarte de taverne « Menu du jour »",
         "icon": "UI_ItemIcon_Home_Common",
         "ptDescription": "Um diagrama que descreve passo a passo como fabricar Placa da Taverna: Cardápio Diário.\\nApós usar, você pode entrar na Tela de Criação para visualizar.",
@@ -206797,7 +206596,7 @@
         "chsName": "酒馆酒桶-「扎实留存」",
         "enDescription": "A detailed step-by-step blueprint for making \"Tavern Barrel: Stout Storage.\"\\nAfter using this item, you can view it in the Creation Screen.",
         "enName": "Tavern Barrel: Stout Storage",
-        "frDescription": "Étapes de fabrication du tonneau de taverne « Stockage robuste ».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
+        "frDescription": "#Étapes de fabrication du tonneau de taverne «{NON_BREAK_SPACE}Stockage robuste{NON_BREAK_SPACE}».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
         "frName": "Tonneau de taverne « Stockage robuste »",
         "icon": "UI_ItemIcon_Home_Common",
         "ptDescription": "Um diagrama que descreve passo a passo como fabricar Barril da Taverna: Armazenamento Robusto.\\nApós usar, você pode entrar na Tela de Criação para visualizar.",
@@ -207307,8 +207106,8 @@
         "chsName": "工厂护栏-「明确界定」",
         "enDescription": "A detailed step-by-step blueprint for making \"Factory Railing: Clear Demarcation.\"\\nAfter using this item, you can view it in the Creation Screen.",
         "enName": "Factory Railing: Clear Demarcation",
-        "frDescription": "Étapes de fabrication du garde-corps d'usine « Démarcation claire ».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
-        "frName": "Garde-corps d'usine « Démarcation claire »",
+        "frDescription": "#Étapes de fabrication du garde-corps d'usine «{NON_BREAK_SPACE}Démarcation claire{NON_BREAK_SPACE}».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
+        "frName": "#Garde-corps d'usine «{NON_BREAK_SPACE}Démarcation claire{NON_BREAK_SPACE}»",
         "icon": "UI_ItemIcon_Home_Common",
         "ptDescription": "Um diagrama que descreve passo a passo como fabricar Grade da Fábrica: Demarcação Clara.\\nApós usar, você pode entrar na Tela de Criação para visualizar.",
         "ptName": "Grade da Fábrica: Demarcação Clara",
@@ -207682,8 +207481,8 @@
         "chsName": "酒馆坐凳-「平稳着陆」",
         "enDescription": "A detailed step-by-step blueprint for making \"Tavern Stool: Steady Landing.\"\\nAfter using this item, you can view it in the Creation Screen.",
         "enName": "Tavern Stool: Steady Landing",
-        "frDescription": "Étapes de fabrication du tabouret de taverne « Atterrissage en douceur ».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
-        "frName": "Tabouret de taverne « Atterrissage en douceur »",
+        "frDescription": "#Étapes de fabrication du tabouret de taverne «{NON_BREAK_SPACE}Atterrissage en douceur{NON_BREAK_SPACE}».\\nAprès utilisation, ce plan sera disponible dans l'interface de fabrication des décorations.",
+        "frName": "#Tabouret de taverne «{NON_BREAK_SPACE}Atterrissage en douceur{NON_BREAK_SPACE}»",
         "icon": "UI_ItemIcon_Home_Common",
         "ptDescription": "Um diagrama que descreve passo a passo como fabricar Banco da Taverna: Aterrissagem Estável.\\nApós usar, você pode entrar na Tela de Criação para visualizar.",
         "ptName": "Banco da Taverna: Aterrissagem Estável",
@@ -209553,47 +209352,47 @@
         "type": "MATERIAL_COMMON"
     },
     "405": {
-        "chsDescription": "？？？",
+        "chsDescription": "通过进行各项驰援行动，显著削减东部战域「圣土化」威胁的量化值。\\n综合全面的情报与科学的评估方法，危险与威胁的等级均可被用数字代表，以便战斗人员直观、精确地评估局势…",
         "chsName": "东部威胁削弱值",
-        "enDescription": "???",
+        "enDescription": "Carry out reinforcement operations to significantly reduce the quantified threat level posed by the Holy Soil phenomenon in the Eastern Combat Zone.\\nBy integrating comprehensive intelligence with scientific assessment methods, danger and threat levels can be quantified and expressed in numbers, allowing combat personnel to assess the situation clearly and precisely...",
         "enName": "Eastern Threat Suppression",
-        "frDescription": "???",
+        "frDescription": "Mener des opérations de soutien permet de réduire significativement la menace de la sanctification des terres sur le front est.\\nEn intégrant des renseignements complets à des méthodes d'évaluation scientifiques, les niveaux de danger et de menace peuvent être quantifiés et exprimés en chiffres, permettant ainsi au personnel de combat d'évaluer la situation clairement et précisément.",
         "frName": "Suppression de menace orientale",
         "icon": "UI_ItemIcon_405",
-        "ptDescription": "???",
+        "ptDescription": "Realize operações de reforço para reduzir significativamente o nível de ameaça quantificado representado pelo Fenômeno de Solo Sagrado na Zona de Combate Leste.\\nAo integrar informações abrangentes com métodos de avaliação científicos, níveis de perigo e ameaça podem ser quantificados e expressos em números, permitindo que membros das equipes de combate avaliem a situação precisamente...",
         "ptName": "Supressão da Ameaça Leste",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
+        "ruDescription": "Укрепите оборону, чтобы значительно снизить уровень угрозы феномена святой земли в восточной зоне боевых действий.\\nКомплексный анализ разведданных и научные методы оценки позволяют количественно определять уровень опасности, выражая его в числах, чтобы бойцы могли точно оценивать обстановку...",
         "ruName": "Подавление угрозы на востоке",
         "type": "MATERIAL_COMMON"
     },
     "406": {
-        "chsDescription": "？？？",
+        "chsDescription": "通过进行各项驰援行动，显著削减中部战域「圣土化」威胁的量化值。\\n综合全面的情报与科学的评估方法，危险与威胁的等级均可被用数字代表，以便战斗人员直观、精确地评估局势…",
         "chsName": "中部威胁削弱值",
-        "enDescription": "???",
+        "enDescription": "Carry out reinforcement operations to significantly reduce the quantified threat level posed by the Holy Soil phenomenon in the Central Combat Zone.\\nBy integrating comprehensive intelligence with scientific assessment methods, danger and threat levels can be quantified and expressed in numbers, allowing combat personnel to assess the situation clearly and precisely...",
         "enName": "Central Threat Suppression",
-        "frDescription": "???",
+        "frDescription": "Mener des opérations de soutien permet de réduire significativement la menace de la sanctification des terres sur le front central.\\nEn intégrant des renseignements complets à des méthodes d'évaluation scientifiques, les niveaux de danger et de menace peuvent être quantifiés et exprimés en chiffres, permettant ainsi au personnel de combat d'évaluer la situation clairement et précisément.",
         "frName": "Suppression de menace centrale",
         "icon": "UI_ItemIcon_405",
-        "ptDescription": "???",
+        "ptDescription": "Realize operações de reforço para reduzir significativamente o nível de ameaça quantificado representado pelo Fenômeno de Solo Sagrado na Zona de Combate Central.\\nAo integrar informações abrangentes com métodos de avaliação científicos, níveis de perigo e ameaça podem ser quantificados e expressos em números, permitindo que membros das equipes de combate avaliem a situação precisamente...",
         "ptName": "Supressão da Ameaça Central",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
+        "ruDescription": "Укрепите оборону, чтобы значительно снизить уровень угрозы феномена святой земли в центральной зоне боевых действий.\\nКомплексный анализ разведданных и научные методы оценки позволяют количественно определять уровень опасности, выражая его в числах, чтобы бойцы могли точно оценивать обстановку...",
         "ruName": "Подавление угрозы в центре",
         "type": "MATERIAL_COMMON"
     },
     "407": {
-        "chsDescription": "？？？",
+        "chsDescription": "通过进行各项驰援行动，显著削减北部战域「圣土化」威胁的量化值。\\n综合全面的情报与科学的评估方法，危险与威胁的等级均可被用数字代表，以便战斗人员直观、精确地评估局势…",
         "chsName": "北部威胁削弱值",
-        "enDescription": "???",
+        "enDescription": "Carry out reinforcement operations to significantly reduce the quantified threat level posed by the Holy Soil phenomenon in the Northern Combat Zone.\\nBy integrating comprehensive intelligence with scientific assessment methods, danger and threat levels can be quantified and expressed in numbers, allowing combat personnel to assess the situation clearly and precisely...",
         "enName": "Northern Threat Suppression",
-        "frDescription": "???",
+        "frDescription": "Mener des opérations de soutien permet de réduire significativement la menace de la sanctification des terres sur le front nord.\\nEn intégrant des renseignements complets à des méthodes d'évaluation scientifiques, les niveaux de danger et de menace peuvent être quantifiés et exprimés en chiffres, permettant ainsi au personnel de combat d'évaluer la situation clairement et précisément.",
         "frName": "Suppression de menace nord",
         "icon": "UI_ItemIcon_405",
-        "ptDescription": "???",
+        "ptDescription": "Realize operações de reforço para reduzir significativamente o nível de ameaça quantificado representado pelo Fenômeno de Solo Sagrado na Zona de Combate Norte.\\nAo integrar informações abrangentes com métodos de avaliação científicos, níveis de perigo e ameaça podem ser quantificados e expressos em números, permitindo que membros das equipes de combate avaliem a situação precisamente...",
         "ptName": "Supressão da Ameaça Norte",
         "qualityType": "QUALITY_BLUE",
-        "ruDescription": "???",
+        "ruDescription": "Укрепите оборону, чтобы значительно снизить уровень угрозы феномена святой земли в северной зоне боевых действий.\\nКомплексный анализ разведданных и научные методы оценки позволяют количественно определять уровень опасности, выражая его в числах, чтобы бойцы могли точно оценивать обстановку...",
         "ruName": "Подавление угрозы на севере",
         "type": "MATERIAL_COMMON"
     },
@@ -210563,24 +210362,24 @@
         "chsSources": [
             "祈愿"
         ],
-        "enDescription": "???",
+        "enDescription": "An exceptionally ingenious energy specialist and a master of the fine art of \"schedule-dodging.\"",
         "enName": "Mitya",
         "enSources": [
             "Wish"
         ],
-        "frDescription": "???",
+        "frDescription": "Un spécialiste de l'énergie exceptionnellement ingénieux et un maître dans l'art subtil de « contourner les horaires ».",
         "frName": "Mitya",
         "frSources": [
             "Vœux"
         ],
         "icon": "UI_AvatarIcon_Mitya_Card",
-        "ptDescription": "???",
+        "ptDescription": "Um especialista energético, especialmente engenhoso e mestre da bela arte da \"evasão planejada\".",
         "ptName": "Mitya",
         "ptSources": [
             "Oração"
         ],
         "qualityType": "QUALITY_ORANGE",
-        "ruDescription": "???",
+        "ruDescription": "Первоклассный специалист по энергетике и изобретательный мастер «побега от расписания».",
         "ruName": "Митя",
         "ruSources": [
             "Молитва"
@@ -210593,24 +210392,24 @@
         "chsSources": [
             "祈愿"
         ],
-        "enDescription": "???",
+        "enDescription": "Commander of the Special Assignments Battalion. A soldier skilled at protecting key personnel and keeping operations on track.",
         "enName": "Valeriy",
         "enSources": [
             "Wish"
         ],
-        "frDescription": "???",
+        "frDescription": "Le commandant du bataillon des missions spéciales et un soldat expert dans la protection du personnel clé et le bon déroulement des opérations.",
         "frName": "Valeriy",
         "frSources": [
             "Vœux"
         ],
         "icon": "UI_AvatarIcon_Valeriy_Card",
-        "ptDescription": "???",
+        "ptDescription": "Comandante do Batalhão de Missões Especiais. Um soldado habilidoso em proteger pessoas importantes e manter operações em progresso.",
         "ptName": "Valeriy",
         "ptSources": [
             "Oração"
         ],
         "qualityType": "QUALITY_PURPLE",
-        "ruDescription": "???",
+        "ruDescription": "Командир батальона специального назначения. Опытный военный, умеющий защищать важных персон и воплощать планы в жизнь.",
         "ruName": "Валерий",
         "ruSources": [
             "Молитва"

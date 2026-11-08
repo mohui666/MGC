@@ -2875,6 +2875,20 @@
         "weaponIcon": "UI_EquipIcon_Catalyst_Bludnye",
         "weaponType": "WEAPON_CATALYST"
     },
+    "14525": {
+        "ascensionStats": {
+            "CRIT DMG%": 88.2,
+            "atk": 542
+        },
+        "chsName": "秘星典谕",
+        "enName": "Starsealed Edict",
+        "frName": "Édit d'astre secret",
+        "ptName": "Ordens Canônicas Estelares",
+        "qualityType": "QUALITY_ORANGE",
+        "ruName": "Звёздный указ",
+        "weaponIcon": "UI_EquipIcon_Catalyst_Chernaya",
+        "weaponType": "WEAPON_CATALYST"
+    },
     "15101": {
         "ascensionStats": {
             "atk": 171

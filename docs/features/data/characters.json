@@ -2393,6 +2393,43 @@
         "ruName": "#{F#Путешественница}{M#Путешественник}",
         "weaponType": "WEAPON_CROSSBOW"
     },
+    "10000136": {
+        "CardImg": "UI_Gacha_AvatarIcon_Mitya",
+        "GachaImg": "UI_Gacha_AvatarImg_Mitya",
+        "ascensionStats": {
+            "CRIT DMG%": 38.4,
+            "Elemental Mastery": "100",
+            "atk": 263,
+            "def": 792,
+            "hp": 11634
+        },
+        "chsName": "米提亚",
+        "element": "Electro",
+        "enName": "Mitya",
+        "frName": "Mitya",
+        "ptName": "Mitya",
+        "qualityType": "QUALITY_ORANGE",
+        "ruName": "Митя",
+        "weaponType": "WEAPON_CATALYST"
+    },
+    "10000137": {
+        "CardImg": "UI_Gacha_AvatarIcon_Valeriy",
+        "GachaImg": "UI_Gacha_AvatarImg_Valeriy",
+        "ascensionStats": {
+            "ATK%": 24.0,
+            "atk": 255,
+            "def": 703,
+            "hp": 10005
+        },
+        "chsName": "瓦列里",
+        "element": "Electro",
+        "enName": "Valeriy",
+        "frName": "Valeriy",
+        "ptName": "Valeriy",
+        "qualityType": "QUALITY_PURPLE",
+        "ruName": "Валерий",
+        "weaponType": "WEAPON_SWORD_ONE_HAND"
+    },
     "10000140": {
         "CardImg": "UI_Gacha_AvatarIcon_Vodyanitsa",
         "GachaImg": "UI_Gacha_AvatarImg_Vodyanitsa",

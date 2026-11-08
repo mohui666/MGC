@@ -4,6 +4,7 @@ Input URLs and licensing: src/main/resources/gacha/SOURCES.md.
 Download banners.yaml and banner-data.json to local/gacha-sources/ before running.
 """
 import json
+import argparse
 import re
 import unicodedata
 from pathlib import Path
@@ -11,6 +12,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--resources", type=Path, default=ROOT / "resources")
+parser.add_argument("--sources", type=Path, default=ROOT / "local/gacha-sources")
+args = parser.parse_args()
 
 
 def read(path):
@@ -22,8 +27,8 @@ def normalized(name):
     return re.sub("[^a-z0-9]", "", ascii_name.lower())
 
 
-materials = read("resources/ExcelBinOutput/MaterialExcelConfigData.json")
-weapons = read("resources/ExcelBinOutput/WeaponExcelConfigData.json")
+materials = json.loads((args.resources / "ExcelBinOutput/MaterialExcelConfigData.json").read_text(encoding="utf-8-sig"))
+weapons = json.loads((args.resources / "ExcelBinOutput/WeaponExcelConfigData.json").read_text(encoding="utf-8-sig"))
 native_items = {row["id"]: row for row in materials + weapons}
 avatar_cards = {}
 for row in sorted(materials, key=lambda row: row["id"]):
@@ -38,7 +43,7 @@ names = {normalized(row["enName"]): avatar_cards[int(avatar_id)]
          if avatar_id.isdigit() and int(avatar_id) in avatar_cards}
 names.update({normalized(row["enName"]): int(item_id)
               for item_id, row in read("docs/features/data/weapons.json").items()})
-source = yaml.safe_load((ROOT / "local/gacha-sources/samsara-banners.yaml").read_text(encoding="utf-8"))
+source = yaml.safe_load((args.sources / "samsara-banners.yaml").read_text(encoding="utf-8"))
 phases = {}
 for group, rows in source.items():
     tier = "up5" if group.startswith("five") else "up4"
@@ -56,9 +61,9 @@ phases["1.3.2b"] = phases.pop("1.3.2")
 for tier in ("up5", "up4"):
     phases["1.3.3"][tier].update(weapons_13_2[tier])
 
-# The announcement watcher uses full avatar IDs; verify both current 7.1 phases.
+# The announcement watcher uses full avatar IDs; verify the currently announced phases.
 current = {}
-for row in read("local/gacha-sources/UIGF-banner-data.json").values():
+for row in json.loads((args.sources / "UIGF-banner-data.json").read_text(encoding="utf-8-sig")).values():
     key = f"{row['version_number']}.{row['order_number']}"
     pools = current.setdefault(key, {"up5": set(), "up4": set()})
     for field, tier in (("UpOrangeList", "up5"), ("UpPurpleList", "up4")):
@@ -85,7 +90,11 @@ def label(key):
 
 
 result = []
+latest_announced = max(current, key=order)
 for key in sorted(phases, key=order):
+    # Future lineups may list only the announced five-stars. Do not invent their four-stars.
+    if order(key) > order(latest_announced):
+        continue
     pools = phases[key]
     for tier, rank in (("up5", 5), ("up4", 4)):
         assert pools[tier], (key, tier)
