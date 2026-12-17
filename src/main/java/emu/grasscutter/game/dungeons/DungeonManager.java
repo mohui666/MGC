@@ -350,10 +350,15 @@ public final class DungeonManager {
                 started = true;
             }
         }
-        for (var player : List.copyOf(scene.getPlayers())) onPlayerLoaded(player);
+        // Explicit script starts may precede the client's scene-loaded acknowledgement.
+        for (var player : List.copyOf(scene.getPlayers())) enterRun(player, true);
     }
 
     public void onPlayerLoaded(Player player) {
+        enterRun(player, false);
+    }
+
+    private void enterRun(Player player, boolean explicitStart) {
         // The scene clock takes the scene monitor. Read it before taking the run monitor.
         int sceneTime = scene.getSceneTimeSeconds();
         boolean firstEntry;
@@ -361,7 +366,7 @@ public final class DungeonManager {
             if (isEnded()
                     || player.getScene() != scene
                     || scene.getDungeonManager() != this
-                    || player.getSceneLoadState() != SceneLoadState.LOADED
+                    || (!explicitStart && player.getSceneLoadState() != SceneLoadState.LOADED)
                     || !scene.getPlayers().contains(player)) return;
 
             firstEntry = loadedEntryTokens.isEmpty();

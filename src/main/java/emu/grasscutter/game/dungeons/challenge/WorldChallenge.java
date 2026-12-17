@@ -217,7 +217,9 @@ public class WorldChallenge {
             // reporting 0% and instantly failing the challenge.
             return 100;
         }
-        return (int) Math.max(0d, Math.min(100d, 100d * curHp / maxHp));
+        // A zero percentage tells the guard trigger that the target has died.
+        if (curHp <= 0f) return 0;
+        return Math.max(1, (int) Math.min(100d, 100d * curHp / maxHp));
     }
 
     public void onMonsterDeath(EntityMonster monster) {
