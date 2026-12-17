@@ -138,7 +138,7 @@ final class ImportantWorldQuestGapsTest {
         player.goal().setState(QuestState.QUEST_STATE_UNFINISHED);
         assertTrue(player.inventory.addItems(List.of(item(120400,280))).allAccepted());
         assertEquals(280,player.comedy.get(7402526).getEarnedItems());assertEquals(300,player.inventory.getItemCountById(120400));
-        assertFalse(player.inventory.addItems(List.of(item(120400,10000))).allAccepted());
+        assertFalse(player.inventory.addItems(List.of(item(120400,GameData.getItemDataMap().get(120400).getInventoryStackLimit()))).allAccepted());
         assertEquals(280,player.comedy.get(7402526).getEarnedItems());
         ComedyVoucherRuntime.onTick(player);piece(player);drain();assertEquals(1,player.goal().finishes);
         assertEquals(100,player.comedy.get(7402526).getWorkpiecePoints());assertEquals(300,player.inventory.getItemCountById(120400));

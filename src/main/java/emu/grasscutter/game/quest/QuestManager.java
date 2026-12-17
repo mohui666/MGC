@@ -950,6 +950,8 @@ public final class QuestManager extends BasePlayerManager {
     }
 
     private static boolean recheckWithoutEventParams(QuestContent type) {
+        if (type == QuestContent.QUEST_CONTENT_ACHIEVEMENT_STATE_EQUAL
+                || type == QuestContent.QUEST_CONTENT_ACHIEVEMENT_ISACHIEVED) return true;
         return switch (type) {
             case QUEST_CONTENT_QUEST_STATE_EQUAL,
                     QUEST_CONTENT_QUEST_STATE_NOT_EQUAL,

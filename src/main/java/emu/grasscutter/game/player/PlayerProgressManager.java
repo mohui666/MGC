@@ -1487,7 +1487,12 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
             return false;
         }
         synchronized (this.player) {
-            if (this.player.getPlayerProgress().setMapLayersUnlocked(layerIds, unlocked)) {
+            var overrides = this.player.getQuestSceneOverrides();
+            var previous = overrides.unlockedMapLayers(unlocked ? java.util.List.of() : layerIds);
+            boolean overrideChanged = unlocked ? !previous.containsAll(layerIds)
+                    : previous.stream().anyMatch(layerIds::contains);
+            overrides.setMapLayerUnlocks(layerIds, unlocked);
+            if (this.player.getPlayerProgress().setMapLayersUnlocked(layerIds, unlocked) || overrideChanged) {
                 this.player.save();
                 this.player.sendPacket(new PacketPlayerWorldSceneInfoListNotify(this.player));
             }

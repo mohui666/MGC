@@ -15,20 +15,7 @@ public class HandlerAddQuestContentProgressReq extends PacketHandler {
 
         // Find all conditions in quest that are the same as the given one
         var type = QuestContent.getContentTriggerByValue(req.getContentType());
-        if (type != null && !type.isServerStatePredicate()
-                && type != QuestContent.QUEST_CONTENT_ENTER_VEHICLE
-                && type != QuestContent.QUEST_CONTENT_ENTER_FEATURE_TAG_VEHICLE
-                && type != QuestContent.QUEST_CONTENT_LEAVE_FEATURE_TAG_VEHICLE
-                && type != QuestContent.QUEST_CONTENT_LEAVE_VEHICLE
-                && type != QuestContent.QUEST_CONTENT_CALL_PLAYER_TRAIN_IN_RANGE
-                && type != QuestContent.QUEST_CONTENT_FINISH_ANY_FOOD_COOK
-                && !emu.grasscutter.game.quest.reconstruction.CalibertQuestReconstruction.isServerOwnedClientProgress(type,req.getParam())
-                && !emu.grasscutter.game.quest.reconstruction.StoryReconstructionRuntime.isServerOwnedClientProgress(type,req.getParam())
-                && !(type == QuestContent.QUEST_CONTENT_LUA_NOTIFY
-                        && emu.grasscutter.game.quest.war.ReconstructedWarRuntime.isServerOwnedLuaNotification(
-                                Integer.toUnsignedString(req.getParam())))) {
-            session.getPlayer().getQuestManager().queueEvent(type, req.getParam());
-        }
+        queueReportedProgress(session.getPlayer(), type, req.getParam());
 
         session.send(new PacketAddQuestContentProgressRsp(req.getContentType()));
     }
@@ -39,7 +26,18 @@ public class HandlerAddQuestContentProgressReq extends PacketHandler {
             if (scene != null && scene.getId() == param) {
                 HandlerPostEnterSceneReq.queueOwnWorldSceneEntryQuestEvent(player, scene);
             }
-        } else if (type != null) {
+        } else if (type != null && type != QuestContent.QUEST_CONTENT_NONE && !type.isServerStatePredicate()
+                && type != QuestContent.QUEST_CONTENT_ENTER_VEHICLE
+                && type != QuestContent.QUEST_CONTENT_ENTER_FEATURE_TAG_VEHICLE
+                && type != QuestContent.QUEST_CONTENT_LEAVE_FEATURE_TAG_VEHICLE
+                && type != QuestContent.QUEST_CONTENT_LEAVE_VEHICLE
+                && type != QuestContent.QUEST_CONTENT_CALL_PLAYER_TRAIN_IN_RANGE
+                && type != QuestContent.QUEST_CONTENT_FINISH_ANY_FOOD_COOK
+                && !emu.grasscutter.game.quest.reconstruction.CalibertQuestReconstruction.isServerOwnedClientProgress(type,param)
+                && !emu.grasscutter.game.quest.reconstruction.StoryReconstructionRuntime.isServerOwnedClientProgress(type,param)
+                && !(type == QuestContent.QUEST_CONTENT_LUA_NOTIFY
+                        && emu.grasscutter.game.quest.war.ReconstructedWarRuntime.isServerOwnedLuaNotification(
+                                Integer.toUnsignedString(param)))) {
             player.getQuestManager().queueEvent(type, param);
         }
     }

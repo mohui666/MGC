@@ -147,17 +147,16 @@ final class AranaraCollectionTest {
     }
 
     @Test
-    void packetsMatchIndependentNativeSevenOneParserFixtures() throws Exception {
-        // JJJGHNOLJHI parser: tags 0x48->previous, 0x60->target, 0x68->page, 0x70->type.
+    void packetsMatchSevenThreeSchemaFixtures() throws Exception {
+        // 7.3 field numbers. The two transition field meanings are inferred.
         var change = new PacketAddAranaraCollectionNotify(1, new AranaraCollectionState.Change(7, 1, 2));
-        assertArrayEquals(HexFormat.of().parseHex("4801600268077001"), change.getData());
-        assertEquals(25348, change.getOpcode());
+        assertArrayEquals(HexFormat.of().parseHex("0801400150027007"), change.getData());
+        assertEquals(22735, change.getOpcode());
         var player = player();
         player.getAranaraCollection().modify(7, 2);
-        // NINALKKEMHN tag0x1a; JDANHNGAMJM map tag0x22 (key1/value2), type tag0x38.
         var full = new PacketAranaraCollectionDataNotify(player);
-        assertArrayEquals(HexFormat.of().parseHex("1a082204080710023801"), full.getData());
-        assertEquals(4234, full.getOpcode());
+        assertArrayEquals(HexFormat.of().parseHex("3a081801220408071002"), full.getData());
+        assertEquals(29546, full.getOpcode());
         var decoded = AranaraCollectionDataNotify.parseFrom(full.getData());
         assertEquals(2, decoded.getCollectionSuiteList(0).getCollectionIdStateMapValueOrThrow(7));
     }

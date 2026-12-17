@@ -31,26 +31,58 @@ public class HandlerSelectWorktopOptionReq extends PacketHandler {
             }
 
             if (emu.grasscutter.game.gcg.story.StoryCardRuntime.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
             if (emu.grasscutter.game.quest.scenery.QuestSceneryRuntime.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
             if (emu.grasscutter.game.quest.field.QuestFieldRuntime.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
             if (emu.grasscutter.game.quest.comedy.ComedyVoucherRuntime.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
             if (emu.grasscutter.game.quest.coop.CoopProgression.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
             if (emu.grasscutter.game.quest.reconstruction.QuestActivityRuntime.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
 
             if (emu.grasscutter.game.quest.reconstruction.StoryReconstructionRuntime.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
             if (emu.grasscutter.game.quest.reconstruction.SnezhnayaIceQuestReconstruction.tryInteract(
-                    session.getPlayer(),entity,req.getOptionId())) return;
+                    session.getPlayer(),entity,req.getOptionId())) {
+                retcode = Retcode.RET_SUCC;
+                return;
+            }
 
-            if (entity instanceof EntityGadget jadeGadget
-                    && jadeGadget.getContent() instanceof emu.grasscutter.game.entity.gadget.GadgetLiyueJadeMaterials jade) {
-                jade.openCage(session.getPlayer(), req.getOptionId());
+            if (gadget.getContent()
+                    instanceof emu.grasscutter.game.entity.gadget.GadgetLiyueJadeMaterials jade) {
+                retcode =
+                        jade.openCage(player, req.getOptionId())
+                                ? Retcode.RET_SUCC
+                                : Retcode.RET_WORKTOP_OPTION_NOT_EXIST;
+                return;
+            }
+            if (!(gadget.getContent() instanceof GadgetWorktop worktop)
+                    || !worktop.getWorktopOptions().contains(req.getOptionId())) {
+                retcode = Retcode.RET_WORKTOP_OPTION_NOT_EXIST;
                 return;
             }
 
@@ -84,6 +116,7 @@ public class HandlerSelectWorktopOptionReq extends PacketHandler {
             MissingDomainFallbackManager.handleSelectWorktopOption(
                     session.getPlayer().getScene(), entity, req.getOptionId());
 
+            retcode = Retcode.RET_SUCC;
         } finally {
             // Always send packet
             session.send(

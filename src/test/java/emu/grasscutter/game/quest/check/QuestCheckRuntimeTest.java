@@ -186,7 +186,7 @@ final class QuestCheckRuntimeTest {
     }
 
     @Test
-    void recoveredNativeWireKeepsItsVerifiedRequestAndResponseTags() throws Exception {
+    void legacyQuestCheckStaysLocalAndPreservesItsData() throws Exception {
         var request = QuestCheckReq.newBuilder().setCheckId(1005).setParentQuestId(19182).build();
         var bytes = CodedInputStream.newInstance(request.toByteArray());
         assertEquals(32, bytes.readTag()); assertEquals(1005, bytes.readUInt32());
@@ -194,7 +194,7 @@ final class QuestCheckRuntimeTest {
         assertEquals(0, bytes.readTag());
         var player = player();
         var packet = new PacketQuestCheckRsp(QuestCheckRuntime.roll(player, 19182, 1005, faces -> 20));
-        assertEquals(23568, packet.getOpcode());
+        assertEquals(0, packet.getOpcode(), "No confirmed 7.3 command for this local response");
         var response = QuestCheckRsp.parseFrom(packet.getData());
         assertEquals(1005, response.getCheckId()); assertEquals(19182, response.getParentQuestId());
         assertEquals(25, response.getTotalRoll()); assertTrue(response.getIsSuccess());

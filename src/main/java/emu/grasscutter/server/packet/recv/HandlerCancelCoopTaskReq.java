@@ -15,7 +15,9 @@ public class HandlerCancelCoopTaskReq extends PacketHandler {
         CancelCoopTaskReqOuterClass.CancelCoopTaskReq req =
                 CancelCoopTaskReqOuterClass.CancelCoopTaskReq.parseFrom(payload);
         var chapterId = req.getChapterId();
-        int result = emu.grasscutter.game.quest.coop.CoopSystem.cancel(session.getPlayer(), chapterId);
+        int result = session.getPlayer() == null
+                ? emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_FAIL_VALUE
+                : emu.grasscutter.game.quest.coop.CoopSystem.cancel(session.getPlayer(), chapterId);
         session.send(new PacketCancelCoopTaskRsp(chapterId, result));
     }
 }

@@ -254,29 +254,29 @@ final class StoryCardRuntimeTest {
     }
 
     @Test
-    void threeNativeLaunchRequestsReturnFailureWithOriginalTagsWithoutInventingAGameOrVictory() throws Exception {
+    void localLaunchRequestsReturnFailureWithoutInventingAGameOrVictory() throws Exception {
         var player = player(7066602); var session = new Session(player);
         var bytes = new ByteArrayOutputStream(); var wire = CodedOutputStream.newInstance(bytes);
         wire.writeUInt32(3,20001); wire.writeUInt32(7,77); wire.writeUInt32(13,3); wire.flush();
         new HandlerGCGStartChallengeReq().handle(session,new byte[0],bytes.toByteArray());
-        var packet = session.sent.getLast(); assertEquals(24456,packet.getOpcode());
+        var packet = session.sent.getLast(); assertEquals(3235,packet.getOpcode());
         var ordinary = GCGStartChallengeRsp.parseFrom(packet.getData());
         assertEquals(8,ordinary.getRetcode()); assertEquals(20001,ordinary.getLevelId());
-        assertEquals(77,ordinary.getConfigId()); assertEquals(3,ordinary.getLevelType());
+        assertEquals(77,ordinary.getConfigId()); assertEquals(3,ordinary.getLevelTypeValue());
 
         bytes = new ByteArrayOutputStream(); wire = CodedOutputStream.newInstance(bytes);
         wire.writeUInt32(1,4); wire.writeUInt32(5,20001); wire.writeUInt32(14,88); wire.flush();
         new HandlerGCGStartChallengeByCheckRewardReq().handle(session,new byte[0],bytes.toByteArray());
-        packet = session.sent.getLast(); assertEquals(4269,packet.getOpcode());
+        packet = session.sent.getLast(); assertEquals(25286,packet.getOpcode());
         var check = GCGStartChallengeByCheckRewardRsp.parseFrom(packet.getData());
         assertEquals(8,check.getRetcode()); assertEquals(20001,check.getLevelId());
-        assertEquals(88,check.getConfigId()); assertEquals(4,check.getLevelType());
+        assertEquals(88,check.getConfigId()); assertEquals(4,check.getLevelTypeValue());
 
         bytes = new ByteArrayOutputStream(); wire = CodedOutputStream.newInstance(bytes);
         wire.writeUInt32(1,20001); wire.writeUInt32(6,91);
         wire.writeTag(14,2); wire.writeUInt32NoTag(2); wire.writeUInt32NoTag(3); wire.writeUInt32NoTag(4); wire.flush();
         new HandlerGCGPVEStartGameReq().handle(session,new byte[0],bytes.toByteArray());
-        packet = session.sent.getLast(); assertEquals(3903,packet.getOpcode());
+        packet = session.sent.getLast(); assertEquals(0,packet.getOpcode(),"Unmapped PVE reply stays local");
         var pve = GCGPVEStartGameRsp.parseFrom(packet.getData());
         assertEquals(8,pve.getRetcode()); assertEquals(91,pve.getLevelId());
         assertNull(player.state.getDuel()); assertTrue(player.state.getOutcomes().isEmpty());

@@ -10,6 +10,11 @@ $ErrorActionPreference = 'Stop'
 
 try {
     if ($CheckOnly -and $Reset) { throw 'Use CheckOnly or Reset, not both.' }
+    if ($CheckOnly) {
+        if ($ConfigureOnly) { throw 'CheckOnly and ConfigureOnly cannot be combined.' }
+        & (Join-Path $PSScriptRoot 'Test-MGCConnection.ps1') -GameDirectory $GameDirectory -ProfilePath $ProfilePath
+        return
+    }
     if (-not $ProfilePath) { $ProfilePath = Join-Path $PSScriptRoot 'profile.json' }
     $ProfilePath = (Resolve-Path -LiteralPath $ProfilePath).Path
     $profile = Get-Content -LiteralPath $ProfilePath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -89,11 +94,6 @@ try {
         if ($status.retcode -ne 0 -or $status.status.version -ne '7.2.0') {
             throw 'The endpoint is not serving AstaPS 7.2.0.'
         }
-    }
-    if ($CheckOnly) {
-        Write-Output ('Validated: CN 7.2.0, package complete, server reachable at ' + $serverUrl)
-        Write-Output 'No game files changed. Account sign-in requires in-game verification.'
-        return
     }
     if (Get-Process -Name YuanShen,GenshinImpact -ErrorAction SilentlyContinue) {
         throw 'Exit the game first, then run this launcher again.'

@@ -48,7 +48,8 @@ public final class ContentServerState extends BaseContent {
             case QUEST_CONTENT_EVENTS_ITEM_STATUS -> ContentEventsItemStatus.matchesCurrent(quest, condition);
             case QUEST_CONTENT_SCENE_LEVEL_TAG_EQ ->
                     emu.grasscutter.game.quest.QuestSceneTags.matchesCurrent(quest, target[0]);
-            case QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED -> target[0] > 0 && owner.getWidgetId() == target[0];
+            case QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED -> target[0] > 0 && owner.getWidgetId() == target[0]
+                    && owner.getInventory().hasWidget(target[0]);
             case QUEST_CONTENT_AVATAR_RENAME_COMPLETE -> ContentAvatarRenameComplete.matchesCurrent(quest, condition);
             case QUEST_CONTENT_MISC_RENAME_COMPLETE -> emu.grasscutter.game.quest.rename.QuestMiscRenameService.matchesCurrent(quest,condition);
             case QUEST_CONTENT_ACTIVITY_TRIGGER_UPDATE -> emu.grasscutter.game.quest.reconstruction.QuestActivityRuntime.matchesCurrent(quest,condition);

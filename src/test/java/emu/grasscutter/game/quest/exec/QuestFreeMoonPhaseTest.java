@@ -36,15 +36,15 @@ final class QuestFreeMoonPhaseTest {
         assertTrue(other.sent.isEmpty());
         assertEquals(2, player.saves);
         var packet = notifications.getFirst();
-        assertEquals(29844, packet.getOpcode());
-        // KBHAJLIBJLP parser RVA 0x12BEE6B0: level4, activation3, type7.
+        assertEquals(28976, packet.getOpcode());
+        // Type, level and activation have different tags in the 7.3 message.
         var wire = CodedInputStream.newInstance(packet.getData());
-        assertEquals(24, wire.readTag());
-        assertTrue(wire.readBool());
-        assertEquals(32, wire.readTag());
-        assertEquals(2, wire.readUInt32());
-        assertEquals(56, wire.readTag());
+        assertEquals(16, wire.readTag());
         assertEquals(20000, wire.readUInt32());
+        assertEquals(80, wire.readTag());
+        assertEquals(2, wire.readUInt32());
+        assertEquals(104, wire.readTag());
+        assertTrue(wire.readBool());
         assertEquals(0, wire.readTag());
 
         var updated = _TeamMoonPhaseChangeNotify.parseFrom(new PacketTeamMoonPhaseChangeNotify(player).getData());
@@ -54,13 +54,13 @@ final class QuestFreeMoonPhaseTest {
     }
 
     @Test
-    void normalMoonPhaseLevelUsesNativeFieldFour() throws Exception {
+    void normalMoonPhaseLevelUsesSevenThreeFields() throws Exception {
         var packet = new PacketTeamMoonPhaseChangeNotify(2);
         var wire = CodedInputStream.newInstance(packet.getData());
-        assertEquals(32, wire.readTag());
-        assertEquals(2, wire.readUInt32());
-        assertEquals(56, wire.readTag());
+        assertEquals(16, wire.readTag());
         assertEquals(10000, wire.readUInt32());
+        assertEquals(80, wire.readTag());
+        assertEquals(2, wire.readUInt32());
         assertEquals(0, wire.readTag());
     }
 

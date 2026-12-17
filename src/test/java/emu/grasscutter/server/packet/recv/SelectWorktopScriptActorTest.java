@@ -55,6 +55,9 @@ final class SelectWorktopScriptActorTest {
             var gadget = new EntityGadget(scene,70360001,new Position(1,2,3));
             gadget.setGroupId(199007201);
             gadget.setConfigId(9001);
+            var worktop = new emu.grasscutter.game.entity.gadget.GadgetWorktop(gadget);
+            worktop.addWorktopOptions(new int[]{7});
+            gadget.replaceContent(worktop);
             scene.getEntities().put(gadget.getId(),gadget);
             var session = new GameSession(null) {
                 @Override public Player getPlayer() { return player; }

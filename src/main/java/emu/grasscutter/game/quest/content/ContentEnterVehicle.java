@@ -16,8 +16,23 @@ import java.util.Arrays;
 public class ContentEnterVehicle extends BaseContent {
     @Override
     public boolean execute(
-            GameQuest quest, QuestData.QuestContentCondition condition, String paramStr, int... params) {
-        return params.length > 0 && condition.getParam() != null && condition.getParam().length > 0
-                && condition.getParam()[0] == params[0];
+            GameQuest quest,
+            QuestData.QuestContentCondition condition,
+            String paramStr,
+            int... params) {
+        int[] target = condition.getParam();
+        if (condition.getType() == QUEST_CONTENT_ENTER_FEATURE_TAG_VEHICLE
+                || condition.getType() == QUEST_CONTENT_LEAVE_FEATURE_TAG_VEHICLE) {
+            return target != null
+                    && target.length > 0
+                    && target[0] > 0
+                    && Arrays.stream(params).anyMatch(tag -> tag == target[0]);
+        }
+        return target != null
+                && target.length > 0
+                && target[0] >= 0
+                && params.length > 0
+                && params[0] > 0
+                && (target[0] == 0 || target[0] == params[0]);
     }
 }

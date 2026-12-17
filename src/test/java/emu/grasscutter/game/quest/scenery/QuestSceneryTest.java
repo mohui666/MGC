@@ -144,14 +144,14 @@ final class QuestSceneryTest {
         assertNotEquals(QuestState.QUEST_STATE_FINISHED,dialogue.getState());
         assertTrue(player.state.entry(101002).getResumeStarts().isEmpty());
     }
-    @Test void notifyUsesActualFdfMessageElementsAndTheExactFiveEightTwoFiveSevenWireTags() throws Exception {
+    @Test void notifyUsesSevenThreeSceneStateAndSubSceneryFields() throws Exception {
         var player=player();assertTrue(QuestSceneryRuntime.activate(player.quest(4024402),10100202));
-        var packet=new PacketQuestSceneryInfoUpdateNotify(player);assertEquals(20490,packet.getOpcode());
-        var outer=CodedInputStream.newInstance(packet.getData());assertEquals(42,outer.readTag());
-        var info=CodedInputStream.newInstance(outer.readByteArray());assertEquals(66,info.readTag());
+        var packet=new PacketQuestSceneryInfoUpdateNotify(player);assertEquals(24712,packet.getOpcode());
+        var outer=CodedInputStream.newInstance(packet.getData());assertEquals(66,outer.readTag());
+        var info=CodedInputStream.newInstance(outer.readByteArray());assertEquals(114,info.readTag());
         var entry=CodedInputStream.newInstance(info.readByteArray());var fields=new HashMap<Integer,Integer>();
         for(int tag;(tag=entry.readTag())!=0;)fields.put(tag,entry.readUInt32());
-        assertEquals(Map.of(16,101002,40,2,56,10100202),fields);
+        assertEquals(Map.of(40,101002,8,2,16,10100202),fields);
     }
     @Test void finishingRequiresTheActualListedFinalQuestAndCannotBeRequestedByASelector() throws Exception {
         var player=player();assertTrue(QuestSceneryRuntime.activate(player.quest(4024402),10100202));

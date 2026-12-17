@@ -7,7 +7,8 @@ import emu.grasscutter.data.binout.MainQuestData;
 import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.RewardData;
 import emu.grasscutter.data.excels.quest.QuestData;
-import emu.grasscutter.game.inventory.Inventory;
+import emu.grasscutter.game.inventory.*;
+import emu.grasscutter.data.excels.ItemData;
 import emu.grasscutter.game.props.ActionReason;
 import emu.grasscutter.game.world.TestWorld.TestPlayer;
 import emu.grasscutter.utils.JsonUtils;
@@ -21,9 +22,16 @@ final class QuestParentRewardSelectionTest {
     private static final class RewardPlayer extends TestPlayer {
         final List<ItemParamData> granted = new ArrayList<>();
         private final Inventory inventory = new Inventory(this) {
-            @Override public void addItemParamDatas(Collection<ItemParamData> items, ActionReason reason) {
-                assertEquals(ActionReason.QuestReward,reason);
-                granted.addAll(items);
+            @Override public synchronized InventoryAddResult addItems(Collection<GameItem> items,
+                    ActionReason reason, InventoryAddPolicy policy, java.util.function.BooleanSupplier authorize,
+                    Runnable confirmed) {
+                assertEquals(ActionReason.QuestReward, reason);
+                assertEquals(InventoryAddPolicy.ALL_OR_NOTHING, policy);
+                assertTrue(authorize.getAsBoolean());
+                for (var item : items) granted.add(new ItemParamData(item.getItemId(), item.getCount()));
+                confirmed.run();
+                return new InventoryAddResult(items.stream().map(item -> new InventoryAddResult.Entry(
+                        item.getItemId(), item.getCount(), item.getCount(), InventoryAddResult.Status.ADDED)).toList());
             }
         };
         @Override public Inventory getInventory() { return inventory; }
@@ -43,6 +51,11 @@ final class QuestParentRewardSelectionTest {
     @AfterEach void restoreData() { Collections.reverse(restore); restore.forEach(Runnable::run); }
 
     private SavedMain main(RewardPlayer player, String rewards) {
+        for (int id : new int[]{100001, 100002, 102, 201, 202}) {
+            String type = id < 1000 ? "ITEM_VIRTUAL" : "ITEM_MATERIAL";
+            install(GameData.getItemDataMap(), id, JsonUtils.decode(
+                    "{id:" + id + ",itemType:'" + type + "',stackLimit:99999}", ItemData.class));
+        }
         install(GameData.getMainQuestDataMap(),MAIN,JsonUtils.decode(
                 "{id:" + MAIN + ",rewardIdList:" + rewards + ",subQuests:[{subId:" + SUB + "}]}",MainQuestData.class));
         install(GameData.getQuestDataMap(),SUB,JsonUtils.decode(

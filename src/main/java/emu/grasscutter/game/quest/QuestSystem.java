@@ -34,7 +34,10 @@ public final class QuestSystem extends BaseGameSystem {
         this.registerHandlers(this.execHandlers, QuestExecHandler.class);
         var serverState = new ContentServerState();
         for (var type : QuestContent.values()) {
-            if (type.isServerStatePredicate()) this.contHandlers.put(type.getValue(), serverState);
+            if (type.isServerStatePredicate()
+                    && type != QuestContent.QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED
+                    && type != QuestContent.QUEST_CONTENT_OBTAIN_MATERIAL_WITH_SUBTYPE)
+                this.contHandlers.put(type.getValue(), serverState);
         }
         var questParty = new emu.grasscutter.game.quest.exec.QuestPartyExec();
         for (var type : emu.grasscutter.game.quest.exec.QuestPartyExec.TYPES)

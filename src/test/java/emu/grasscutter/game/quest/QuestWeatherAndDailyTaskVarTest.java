@@ -26,8 +26,12 @@ final class QuestWeatherAndDailyTaskVarTest {
     private static final int AREA_B = 997044;
     private static final int AREA_OTHER_SCENE = 997045;
 
+    private final emu.grasscutter.data.excels.DailyTaskData previousTask = GameData.getDailyTaskDataMap().get(29400);
+
     @AfterEach
     void cleanup() {
+        if (previousTask == null) GameData.getDailyTaskDataMap().remove(29400);
+        else GameData.getDailyTaskDataMap().put(29400, previousTask);
         GameData.getWeatherDataMap().remove(AREA_A);
         GameData.getWeatherDataMap().remove(AREA_B);
         GameData.getWeatherDataMap().remove(AREA_OTHER_SCENE);
@@ -90,8 +94,13 @@ final class QuestWeatherAndDailyTaskVarTest {
 
     @Test
     void dailyTaskVarExecsAndConditionsReadAndUpdatePersistedValues() throws Exception {
-        var player = new Player();
-        var manager = new DailyTaskManager();
+        var player = new Player() {
+            @Override public void sendPacket(emu.grasscutter.net.packet.BasePacket packet) {
+                assertEquals(emu.grasscutter.net.packet.PacketOpcodes.TaskVarNotify, packet.getOpcode());
+            }
+        };
+        GameData.getDailyTaskDataMap().put(29400, JsonUtils.decode("{id:29400}", emu.grasscutter.data.excels.DailyTaskData.class));
+        var manager = new DailyTaskManager() { @Override public void save() {} };
         manager.setPlayer(player);
         Field field = Player.class.getDeclaredField("dailyTaskManager");
         field.setAccessible(true);

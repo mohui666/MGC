@@ -45,7 +45,8 @@ public class PacketPlayerWorldSceneInfoListNotify extends BasePacket {
                         MapLayerInfo._MapLayerInfo.newBuilder()
                                 .addAllUnlockMapLayerList(
                                         emu.grasscutter.game.quest.world.QuestSceneOverrideRuntime.unlockedMapLayers(
-                                                player, GameData.getMapLayerDataMap().keySet())) // MapLayer Ids
+                                                player, GameData.getMapLayerDataMap().keySet()).stream()
+                                            .filter(id -> !lockedLayers.contains(id)).toList()) // MapLayer Ids
                                 .addAllUnlockMapLayerGroupList(
                                         emu.grasscutter.game.quest.world.QuestSceneOverrideRuntime.shownMapLayerGroups(
                                                 player, GameData.getMapLayerGroupDataMap().keySet()))

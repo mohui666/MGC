@@ -113,11 +113,11 @@ final class QuestMapLayerVisibilityTest {
     }
 
     @Test
-    void actualSevenOneWireSeparatesShownGroupsAndUnlockedLayersAndUsesTheCurrentSceneEnvelope() throws Exception {
+    void sevenThreeWireSeparatesShownGroupsAndUnlockedLayersAndUsesTheCurrentSceneEnvelope() throws Exception {
         var owner = new MapPlayer();
         owner.getSceneTags().put(3,new HashSet<>(Set.of(3077)));
         assertTrue(new ExecShowMapLayerGroup().execute(quest(owner),null,"33104"));
-        assertEquals(21302,owner.sent.getLast().getOpcode());
+        assertEquals(2964,owner.sent.getLast().getOpcode());
         assertTrue(new ExecSetMapLayerUnlockState().execute(quest(owner),null,"3310401","0"));
         var outer = CodedInputStream.newInstance(owner.sent.getLast().getData());
         byte[] map = null;
@@ -125,7 +125,7 @@ final class QuestMapLayerVisibilityTest {
         Set<Integer> sceneFields = null;
         while (!outer.isAtEnd()) {
             int tag = outer.readTag();
-            if (tag != 42) { outer.skipField(tag); continue; } // Native AGFDHNAFLBL info_list=5.
+            if (tag != 122) { outer.skipField(tag); continue; }
             var info = CodedInputStream.newInstance(outer.readByteArray());
             int scene = 0;
             byte[] candidate = null;
@@ -134,30 +134,29 @@ final class QuestMapLayerVisibilityTest {
             while (!info.isAtEnd()) {
                 int field = info.readTag();
                 fields.add(field >>> 3);
-                if (field == 104) scene = info.readUInt32(); // FKCDBJPOIJI scene_id=13.
-                else if (field == 114) candidate = info.readByteArray(); // map_layer_info=14.
-                else if ((field >>> 3) == 4) readUInts(info,field,candidateTags);
+                if (field == 72) scene = info.readUInt32();
+                else if (field == 10) candidate = info.readByteArray();
+                else if ((field >>> 3) == 3) readUInts(info,field,candidateTags);
                 else info.skipField(field);
             }
             if (scene == 3) { map=candidate; tags=candidateTags; sceneFields=fields; }
         }
         assertNotNull(map);
         assertEquals(List.of(3077),tags);
-        assertEquals(Set.of(4,13,14),sceneFields);
+        assertEquals(Set.of(1,3,9),sceneFields);
         var encoded = CodedInputStream.newInstance(map);
         var lists = new HashMap<Integer,List<Integer>>();
         while (!encoded.isAtEnd()) {
             int field = encoded.readTag();
             readUInts(encoded,field,lists.computeIfAbsent(field >>> 3,ignored -> new ArrayList<>()));
         }
-        // IOOBEFIGOOB parser 99F4DF0 and LJAJLLGANBO consumer 9C67630:
-        // field 2 indexes individual layers; field 7 indexes their group models.
-        assertEquals(Set.of(2,7),lists.keySet());
-        assertTrue(lists.get(7).contains(33104));
-        assertFalse(lists.get(7).contains(3310401));
-        assertTrue(lists.get(2).contains(3300101));
-        assertFalse(lists.get(2).contains(33104));
-        assertFalse(lists.get(2).contains(3310401));
+        // 7.3 keeps layers and layer groups separate.
+        assertEquals(Set.of(8,14),lists.keySet());
+        assertTrue(lists.get(14).contains(33104));
+        assertFalse(lists.get(14).contains(3310401));
+        assertTrue(lists.get(8).contains(3300101));
+        assertFalse(lists.get(8).contains(33104));
+        assertFalse(lists.get(8).contains(3310401));
     }
 
     private static void readUInts(CodedInputStream stream, int tag, List<Integer> values) throws Exception {

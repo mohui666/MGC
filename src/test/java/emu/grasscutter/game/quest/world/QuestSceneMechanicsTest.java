@@ -65,7 +65,7 @@ final class QuestSceneMechanicsTest {
         execute(quest,QuestExec.QUEST_EXEC_UNLOCK_SCENE_MP);
         assertEquals(Set.of(103),host.getQuestSceneMechanics().unlockedSceneMps());
         assertFalse(QuestSceneMechanicsRuntime.isMultiplayerBlocked(host));
-        var packed=fieldBytes(last(host,9135).getData(),3);
+        var packed=fieldBytes(last(host,27304).getData(),11);
         assertEquals(103,CodedInputStream.newInstance(packed).readUInt32());
         int saves=host.saves;
         execute(quest,QuestExec.QUEST_EXEC_UNLOCK_SCENE_MP);
@@ -97,8 +97,8 @@ final class QuestSceneMechanicsTest {
         assertTrue(nativeShape.getAsJsonArray("BFLLDPOAJGD").size()>3);
         assertEquals(List.of(REGION),regionIds(new PacketSceneDataNotify(host).getData()));
         execute(quest(host,1504301),QuestExec.QUEST_EXEC_SET_LIMIT_REGION_STATE);
-        var notify=last(host,29381).getData();
-        assertTrue(fields(notify).contains(9),"an explicit empty native region message clears the prior barrier");
+        var notify=last(host,1351).getData();
+        assertTrue(fields(notify).contains(12),"an explicit empty native region message clears the prior barrier");
         assertEquals(List.of(),regionIds(notify));
         assertEquals(List.of(REGION),regionIds(new PacketSceneDataNotify(other).getData()));
         assertFalse(QuestSceneMechanicsRuntime.setLimitRegion(host,31001002,0));
@@ -119,7 +119,7 @@ final class QuestSceneMechanicsTest {
         assertFalse(QuestSceneMechanicsRuntime.isMultiplayerBlocked(owner));
         assertEquals(List.of(),QuestSceneMechanicsRuntime.limitRegions(owner,3).getLimitedRegionListList());
         QuestSceneMechanicsRuntime.notifySceneEntry(owner);
-        assertEquals(103,CodedInputStream.newInstance(fieldBytes(last(owner,9135).getData(),3)).readUInt32());
+        assertEquals(103,CodedInputStream.newInstance(fieldBytes(last(owner,27304).getData(),11)).readUInt32());
         assertTrue(QuestSceneMechanicsRuntime.limitRegions(owner,103).getLimitedRegionListList().isEmpty());
     }
 
@@ -128,7 +128,8 @@ final class QuestSceneMechanicsTest {
         assertFalse(QuestSceneMechanicsRuntime.setSceneVariable(owner,999999,hash,0));
         assertFalse(QuestSceneMechanicsRuntime.setSceneVariable(owner,3,hash,Float.NaN));
         assertTrue(QuestSceneMechanicsRuntime.setSceneVariable(owner,3,hash,-1.25f));
-        var update=last(owner,29407).getData();
+        assertEquals(0, PacketOpcodes.SceneVarUpdateNotify);
+        var update=last(owner,PacketOpcodes.SceneVarUpdateNotify).getData();
         assertEquals(3,varint(update,8));
         var entry=fieldBytes(update,12);
         assertEquals(hash,(int)varint(entry,9));
@@ -136,7 +137,8 @@ final class QuestSceneMechanicsTest {
         assertTrue(QuestSceneMechanicsRuntime.setSceneVariable(owner,3,hash,0));
         var relogged=player(5151,3); installState(relogged,JsonUtils.encode(owner.getQuestSceneMechanics()));
         QuestSceneMechanicsRuntime.notifySceneEntry(relogged);
-        var snapshot=last(relogged,1292).getData();
+        assertEquals(0, PacketOpcodes.SceneVarListNotify);
+        var snapshot=last(relogged,PacketOpcodes.SceneVarListNotify).getData();
         assertEquals(3,varint(snapshot,12));
         var saved=fieldBytes(snapshot,9);
         assertEquals(hash,(int)varint(saved,9));
@@ -182,10 +184,10 @@ final class QuestSceneMechanicsTest {
         return player.packets.reversed().stream().filter(p->p.getOpcode()==opcode).findFirst().orElseThrow();
     }
     private static List<Integer> regionIds(byte[] notify) throws Exception {
-        var info=fieldBytes(notify,9); var result=new ArrayList<Integer>(); var in=CodedInputStream.newInstance(info);
+        var info=fieldBytes(notify,12); var result=new ArrayList<Integer>(); var in=CodedInputStream.newInstance(info);
         for (int tag;(tag=in.readTag())!=0;) {
-            if (tag==90) { var packed=CodedInputStream.newInstance(in.readByteArray()); while (!packed.isAtEnd()) result.add(packed.readUInt32()); }
-            else if (tag==88) result.add(in.readUInt32()); else in.skipField(tag);
+            if (tag==106) { var packed=CodedInputStream.newInstance(in.readByteArray()); while (!packed.isAtEnd()) result.add(packed.readUInt32()); }
+            else if (tag==104) result.add(in.readUInt32()); else in.skipField(tag);
         }
         return result;
     }

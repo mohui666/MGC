@@ -71,7 +71,7 @@ final class DailyQuestExecTest {
         player.daily.getDailyTasks().addAll(List.of(task(20500),task(29400),task(29500),task(43200)));
         date(player.daily);int serial=player.daily.getGenerationSerial();player.daily.onPlayerLogin();
         assertEquals(serial,player.daily.getGenerationSerial());assertEquals(4,player.daily.getDailyTasks().size());
-        var packet=player.packets.reversed().stream().filter(p->p.getOpcode()==29103).findFirst().orElseThrow();
+        var packet=player.packets.reversed().stream().filter(p->p.getOpcode()==24575).findFirst().orElseThrow();
         var vectors=readVectors(packet.getData());assertEquals(List.of(0,-6,0,0,Integer.MAX_VALUE),vectors.get(29400));assertEquals(List.of(0,0),vectors.get(29500));
     }
     @Test void realNotifyRequiresIssuedOwnerBoardAndFinishedSourceThenPaysOnlyOnce() throws Exception {
@@ -120,8 +120,8 @@ final class DailyQuestExecTest {
     }
     private static Map<Integer,List<Integer>> readVectors(byte[] data) throws Exception {
         var result=new HashMap<Integer,List<Integer>>();var outer=CodedInputStream.newInstance(data);
-        for(int t;(t=outer.readTag())!=0;){assertEquals(50,t);var entry=CodedInputStream.newInstance(outer.readByteArray());int id=0;var values=new ArrayList<Integer>();
-            for(int s;(s=entry.readTag())!=0;){if(s==112)id=entry.readUInt32();else if(s==26){var packed=CodedInputStream.newInstance(entry.readByteArray());while(!packed.isAtEnd())values.add(packed.readInt32());}else fail("unexpected native tag "+s);}
+        for(int t;(t=outer.readTag())!=0;){assertEquals(122,t);var entry=CodedInputStream.newInstance(outer.readByteArray());int id=0;var values=new ArrayList<Integer>();
+            for(int s;(s=entry.readTag())!=0;){if(s==64)id=entry.readUInt32();else if(s==114){var packed=CodedInputStream.newInstance(entry.readByteArray());while(!packed.isAtEnd())values.add(packed.readInt32());}else fail("unexpected native tag "+s);}
             result.put(id,values);
         }return result;
     }

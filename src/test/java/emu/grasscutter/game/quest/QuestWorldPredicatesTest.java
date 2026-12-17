@@ -414,7 +414,7 @@ final class QuestWorldPredicatesTest {
     private static final class TrackingQuest extends GameQuest {
         int finishes;
         TrackingQuest(GameMainQuest main, QuestData data) { super(main, data); }
-        @Override public void finish() { finishes++; }
+        @Override public void finish() { finishes++; setState(QuestState.QUEST_STATE_FINISHED); }
         @Override public void save() {}
     }
 

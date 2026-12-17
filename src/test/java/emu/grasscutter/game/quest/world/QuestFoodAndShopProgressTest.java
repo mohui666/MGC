@@ -111,7 +111,7 @@ final class QuestFoodAndShopProgressTest {
         var player=player(6101); var quest=quest(player,7603303); var gadget=cooker(player,133601030,30001);
         ingredientIds.forEach(id->own(player,id,0)); cook(player,2603); assertEquals(0,quest.finishes);
         ingredientIds.forEach(id->own(player,id,999));
-        own(player,108881,GameData.getItemDataMap().get(108881).getStackLimit()); cook(player,2603); assertEquals(0,quest.finishes);
+        own(player,108881,GameData.getItemDataMap().get(108881).getInventoryStackLimit()); cook(player,2603); assertEquals(0,quest.finishes);
         own(player,108881,1); gadget.setGroupId(133601031); cook(player,2603); assertEquals(0,quest.finishes);
         gadget.setGroupId(133601030); player.getPosition().addX(5); cook(player,2603); assertEquals(0,quest.finishes);
         player.getPosition().set(COOKER); player.setSceneLoadState(Player.SceneLoadState.LOADING); cook(player,2603);
@@ -177,7 +177,7 @@ final class QuestFoodAndShopProgressTest {
     @Test void actualBuyHandlerCountsOnlyAcceptedOutputAndCompletesOnTheLastGood() throws Exception {
         var player=player(6601); var quest=quest(player,7419304); var goods=shopSystem.getShopData().get(1108);
         var first=goods.getFirst(); int currency=player.getInventory().getItemCountById(101234);
-        own(player,first.getGoodsItem().getId(),GameData.getItemDataMap().get(first.getGoodsItem().getId()).getStackLimit());
+        own(player,first.getGoodsItem().getId(),GameData.getItemDataMap().get(first.getGoodsItem().getId()).getInventoryStackLimit());
         buy(player,1108,first,first.getBuyLimit());
         assertNull(player.getGoodsLimit(first.getGoodsId())); assertEquals(0,quest.finishes);
         assertEquals(currency,player.getInventory().getItemCountById(101234),"stack admission must run before payment");
@@ -240,6 +240,7 @@ final class QuestFoodAndShopProgressTest {
             var item=GameData.getItemDataMap().get(good.getGoodsItem().getId());
             if(item!=null && item.getItemType()==ItemType.ITEM_MATERIAL && !item.isUseOnGain()) own(player,item.getId(),1);
         }
+        for (int recipe : List.of(1601,2602,2603,2604)) player.getUnlockedRecipies().put(recipe, 0);
         ingredientIds.forEach(id->own(player,id,999)); own(player,101234,999);
         return player;
     }
@@ -262,8 +263,8 @@ final class QuestFoodAndShopProgressTest {
     }
     private static byte[] cookRequest(int recipe,int quality,int count) throws Exception {
         var bytes=new ByteArrayOutputStream(); var out=CodedOutputStream.newInstance(bytes);
-        // 7.1 GFDLJECHCOO native writer: quality 1, count 4, assist 6, recipe 14.
-        out.writeUInt32(1,quality); out.writeUInt32(4,count); out.writeUInt32(14,recipe); out.flush(); return bytes.toByteArray();
+        // 7.3 PlayerCookReq, independently encoded.
+        out.writeUInt32(3,quality); out.writeUInt32(14,count); out.writeUInt32(4,recipe); out.flush(); return bytes.toByteArray();
     }
     private static void cook(Player player,int recipe) throws Exception {
         new HandlerPlayerCookReq().handle(player.getSession(),new byte[0],cookRequest(recipe,3,1)); drain();
@@ -296,10 +297,13 @@ final class QuestFoodAndShopProgressTest {
     private static final class CallbackInventory extends Inventory {
         Runnable afterAcceptedOutput;
         CallbackInventory(Player player){super(player);}
-        @Override public boolean addItem(GameItem item,ActionReason reason) {
-            boolean accepted=super.addItem(item,reason);
-            if(accepted && afterAcceptedOutput!=null) afterAcceptedOutput.run();
-            return accepted;
+        @Override public synchronized InventoryAddResult addItems(Collection<GameItem> items,
+                ActionReason reason, InventoryAddPolicy policy, java.util.function.BooleanSupplier authorize,
+                Runnable confirmed) {
+            var result = super.addItems(items, reason, policy, authorize, confirmed);
+            if (reason == ActionReason.Cook && result.allAccepted() && afterAcceptedOutput != null)
+                afterAcceptedOutput.run();
+            return result;
         }
     }
     private static final class RecordingSession extends GameSession {

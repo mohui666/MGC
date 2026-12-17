@@ -15,6 +15,10 @@ public final class ContentFinishAnyFoodCook extends BaseContent {
             QuestData.QuestContentCondition condition,
             String paramStr,
             int... params) {
+        if (params.length == 4 && quest != null) {
+            return emu.grasscutter.game.quest.world.QuestCookingProgress.matches(
+                    quest, condition, paramStr, params);
+        }
         var expected = condition.getParam();
         if (expected == null
                 || expected.length < 2

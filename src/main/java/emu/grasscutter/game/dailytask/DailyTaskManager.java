@@ -157,6 +157,7 @@ public class DailyTaskManager {
 		 * it will NEVER reroll it merely because the server restarted.
 		 */
 		this.ensureDailyTasksForToday(false);
+        if (this.retryPendingTaskRewards()) this.save();
 
 		/*
 		 * Do not remove supposedly unsupported tasks here.

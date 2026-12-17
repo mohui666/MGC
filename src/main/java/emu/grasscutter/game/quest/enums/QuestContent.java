@@ -174,7 +174,8 @@ public enum QuestContent implements QuestTrigger {
     static {
         Stream.of(values())
                 .forEach(e -> {
-                    if (e.getValue() >= 0) contentMap.put(e.getValue(), e);
+                    if (e.getValue() >= 0 && e != QUEST_CONTENT_SPECIFIC_WIDGET_ATTACHED)
+                contentMap.put(e.getValue(), e);
                     contentStringMap.put(e.name(), e);
                 });
     }

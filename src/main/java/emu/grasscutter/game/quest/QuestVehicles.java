@@ -8,7 +8,6 @@ import emu.grasscutter.game.world.Position;
 import emu.grasscutter.game.world.Scene;
 import emu.grasscutter.net.proto.VehicleInteractTypeOuterClass.VehicleInteractType;
 import emu.grasscutter.net.proto.VehicleMemberOuterClass.VehicleMember;
-import emu.grasscutter.game.quest.enums.QuestContent;
 import emu.grasscutter.server.packet.send.PacketVehicleInteractRsp;
 import java.util.List;
 
@@ -59,30 +58,10 @@ public final class QuestVehicles {
     }
 
     public static boolean board(EntityVehicle vehicle, VehicleMember member) {
-        synchronized (vehicle) {
-            if (vehicle.getVehicleMembers().stream().anyMatch(existing -> existing.getUid() == member.getUid()))
-                return false;
-            vehicle.getVehicleMembers().add(member);
-        }
-        for (var player : vehicle.getScene().getPlayers()) {
-            if (player.getUid() != member.getUid()) continue;
-            player.getQuestManager().queueEvent(QuestContent.QUEST_CONTENT_ENTER_VEHICLE, vehicle.getGadgetId());
-            for (int tag : featureTags(vehicle.getGadgetId())) player.getQuestManager().queueEvent(
-                    QuestContent.QUEST_CONTENT_ENTER_FEATURE_TAG_VEHICLE, tag);
-        }
-        return true;
+        return vehicle.updateMember(member, true);
     }
 
     public static boolean dismount(EntityVehicle vehicle, VehicleMember member) {
-        synchronized (vehicle) {
-            if (!vehicle.getVehicleMembers().removeIf(existing -> existing.getUid() == member.getUid())) return false;
-        }
-        for (var player : vehicle.getScene().getPlayers()) {
-            if (player.getUid() != member.getUid()) continue;
-            player.getQuestManager().queueEvent(QuestContent.QUEST_CONTENT_LEAVE_VEHICLE, vehicle.getGadgetId());
-            for (int tag : featureTags(vehicle.getGadgetId())) player.getQuestManager().queueEvent(
-                    QuestContent.QUEST_CONTENT_LEAVE_FEATURE_TAG_VEHICLE, tag);
-        }
-        return true;
+        return vehicle.updateMember(member, false);
     }
 }
