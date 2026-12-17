@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
+from ctypes import wintypes
 import hmac
 import http.client
 import json
@@ -112,6 +114,56 @@ class WindowsProcesses:
     def hidden_options():
         return {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
 
+    @staticmethod
+    def read_identity(pid: int):
+        # CIM hides elevated processes' paths/arguments. Query them read-only with
+        # PROCESS_QUERY_LIMITED_INFORMATION, using one handle for the whole identity.
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel.QueryFullProcessImageNameW.argtypes = [wintypes.HANDLE, wintypes.DWORD,
+                                                    wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)]
+        kernel.QueryFullProcessImageNameW.restype = wintypes.BOOL
+        kernel.GetProcessTimes.argtypes = [wintypes.HANDLE, *([ctypes.POINTER(wintypes.FILETIME)] * 4)]
+        kernel.GetProcessTimes.restype = wintypes.BOOL
+        query = ctypes.WinDLL("ntdll").NtQueryInformationProcess
+        query.argtypes = [wintypes.HANDLE, wintypes.ULONG, wintypes.LPVOID,
+                          wintypes.ULONG, ctypes.POINTER(wintypes.ULONG)]
+        query.restype = wintypes.LONG
+
+        class UnicodeString(ctypes.Structure):
+            _fields_ = [("length", wintypes.USHORT), ("maximum", wintypes.USHORT),
+                        ("buffer", wintypes.LPVOID)]
+
+        handle = kernel.OpenProcess(0x1000, False, pid)
+        if not handle:
+            raise ctypes.WinError()
+        try:
+            size = wintypes.DWORD(32768)
+            executable = ctypes.create_unicode_buffer(size.value)
+            if not kernel.QueryFullProcessImageNameW(handle, 0, executable, ctypes.byref(size)):
+                raise ctypes.WinError()
+            created, exited, kernel_time, user_time = (wintypes.FILETIME() for _ in range(4))
+            if not kernel.GetProcessTimes(handle, ctypes.byref(created), ctypes.byref(exited),
+                                          ctypes.byref(kernel_time), ctypes.byref(user_time)):
+                raise ctypes.WinError()
+            needed = wintypes.ULONG()
+            # ProcessCommandLineInformation (60), available since Windows 8.1.
+            status = query(handle, 60, None, 0, ctypes.byref(needed))
+            if status & 0xffffffff != 0xc0000004 or needed.value < ctypes.sizeof(UnicodeString):
+                raise OSError(f"Windows command line query failed: 0x{status & 0xffffffff:08x}")
+            buffer = ctypes.create_string_buffer(needed.value)
+            status = query(handle, 60, buffer, len(buffer), ctypes.byref(needed))
+            if status != 0:
+                raise OSError(f"Windows command line query failed: 0x{status & 0xffffffff:08x}")
+            command = UnicodeString.from_buffer(buffer)
+            return {"exe": executable.value,
+                    "command": ctypes.wstring_at(command.buffer, command.length // 2),
+                    "created": (created.dwHighDateTime << 32) | created.dwLowDateTime}
+        finally:
+            kernel.CloseHandle(handle)
+
     def inspect(self, http_port: int):
         if os.name != "nt":
             raise PanelError("开服进程管理需要 Windows。", 500)
@@ -122,8 +174,7 @@ $listeners = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
   Where-Object { $_.LocalPort -in @(__HTTP_PORT__,27017) } |
   Select-Object @{n='port';e={$_.LocalPort}},@{n='pid';e={$_.OwningProcess}})
 $processes = @(Get-CimInstance Win32_Process -Filter "Name = 'java.exe' OR Name = 'mongod.exe'" |
-  Select-Object @{n='pid';e={$_.ProcessId}},@{n='exe';e={$_.ExecutablePath}},
-    @{n='command';e={$_.CommandLine}},@{n='created';e={$_.CreationDate.ToString('o')}})
+  Select-Object @{n='pid';e={$_.ProcessId}})
 @{listeners=$listeners;processes=$processes} | ConvertTo-Json -Depth 4 -Compress
 """.replace("__HTTP_PORT__", str(port_number(http_port)))
         try:
@@ -135,6 +186,13 @@ $processes = @(Get-CimInstance Win32_Process -Filter "Name = 'java.exe' OR Name 
             data = json.loads(result.stdout)
             if not isinstance(data.get("processes"), list) or not isinstance(data.get("listeners"), list):
                 raise ValueError("invalid process snapshot")
+            for process in data["processes"]:
+                try:
+                    process.update(self.read_identity(process["pid"]))
+                except OSError:
+                    # Exited or inaccessible processes remain unverified; port
+                    # ownership checks below still refuse to manage them.
+                    process.update(exe=None, command=None, created=None)
             return data
         except (subprocess.SubprocessError, OSError, ValueError) as error:
             raise PanelError("无法读取 Windows 进程与端口状态。", 500) from error

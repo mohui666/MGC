@@ -716,7 +716,8 @@ public class SceneScriptManager {
                     && !Grasscutter.config.server.game.cacheSceneEntitiesEveryRun
                     && !noCacheGroupGridsToDisk) {
                 try {
-                    var groupGrids = JsonUtils.loadToList(path, Grid.class);
+                    var groupGrids = NativeSceneGrid.isEnabled()
+                            ? NativeSceneGrid.load(path) : JsonUtils.loadToList(path, Grid.class);
                     groupGridsCache.put(sceneId, groupGrids);
                     if (groupGrids != null) return groupGrids;
                 } catch (IOException e) {

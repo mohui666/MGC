@@ -67,7 +67,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
         int index);
 
     /**
-     * <code>uint32 total_page_count = 20000;</code>
+     * <pre>
+     * 7.2 client: tag 0x20 -&gt; offset 0x34, used to allocate the page bitmap.
+     * </pre>
+     *
+     * <code>uint32 total_page_count = 4;</code>
      * @return The totalPageCount.
      */
     int getTotalPageCount();
@@ -79,7 +83,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
     boolean getIsCollected();
 
     /**
-     * <code>uint32 page_index = 20001;</code>
+     * <pre>
+     * Tag 0x70 -&gt; offset 0x2c; the receiver subtracts one before indexing pages.
+     * </pre>
+     *
+     * <code>uint32 page_index = 14;</code>
      * @return The pageIndex.
      */
     int getPageIndex();
@@ -214,10 +222,14 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
       return mailList_.get(index);
     }
 
-    public static final int TOTAL_PAGE_COUNT_FIELD_NUMBER = 20000;
+    public static final int TOTAL_PAGE_COUNT_FIELD_NUMBER = 4;
     private int totalPageCount_ = 0;
     /**
-     * <code>uint32 total_page_count = 20000;</code>
+     * <pre>
+     * 7.2 client: tag 0x20 -&gt; offset 0x34, used to allocate the page bitmap.
+     * </pre>
+     *
+     * <code>uint32 total_page_count = 4;</code>
      * @return The totalPageCount.
      */
     @java.lang.Override
@@ -236,10 +248,14 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
       return isCollected_;
     }
 
-    public static final int PAGE_INDEX_FIELD_NUMBER = 20001;
+    public static final int PAGE_INDEX_FIELD_NUMBER = 14;
     private int pageIndex_ = 0;
     /**
-     * <code>uint32 page_index = 20001;</code>
+     * <pre>
+     * Tag 0x70 -&gt; offset 0x2c; the receiver subtracts one before indexing pages.
+     * </pre>
+     *
+     * <code>uint32 page_index = 14;</code>
      * @return The pageIndex.
      */
     @java.lang.Override
@@ -275,6 +291,9 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(transaction_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 2, transaction_);
       }
+      if (totalPageCount_ != 0) {
+        output.writeUInt32(4, totalPageCount_);
+      }
       if (retcode_ != 0) {
         output.writeInt32(5, retcode_);
       }
@@ -284,11 +303,8 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
       if (isCollected_ != false) {
         output.writeBool(12, isCollected_);
       }
-      if (totalPageCount_ != 0) {
-        output.writeUInt32(20000, totalPageCount_);
-      }
       if (pageIndex_ != 0) {
-        output.writeUInt32(20001, pageIndex_);
+        output.writeUInt32(14, pageIndex_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -296,6 +312,10 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
       int size = 0;
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(transaction_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(2, transaction_);
+      }
+      if (totalPageCount_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(4, totalPageCount_);
       }
       if (retcode_ != 0) {
         size += com.google.protobuf.CodedOutputStream
@@ -314,13 +334,9 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(12, isCollected_);
       }
-      if (totalPageCount_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(20000, totalPageCount_);
-      }
       if (pageIndex_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(20001, pageIndex_);
+          .computeUInt32Size(14, pageIndex_);
       }
       return size;
     }
@@ -674,6 +690,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
                 bitField0_ |= 0x00000001;
                 break;
               } // case 18
+              case 32: {
+                totalPageCount_ = input.readUInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 32
               case 40: {
                 retcode_ = input.readInt32();
                 bitField0_ |= 0x00000020;
@@ -697,16 +718,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
                 bitField0_ |= 0x00000008;
                 break;
               } // case 96
-              case 160000: {
-                totalPageCount_ = input.readUInt32();
-                bitField0_ |= 0x00000004;
-                break;
-              } // case 160000
-              case 160008: {
+              case 112: {
                 pageIndex_ = input.readUInt32();
                 bitField0_ |= 0x00000010;
                 break;
-              } // case 160008
+              } // case 112
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -1032,7 +1048,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
 
       private int totalPageCount_ ;
       /**
-       * <code>uint32 total_page_count = 20000;</code>
+       * <pre>
+       * 7.2 client: tag 0x20 -&gt; offset 0x34, used to allocate the page bitmap.
+       * </pre>
+       *
+       * <code>uint32 total_page_count = 4;</code>
        * @return The totalPageCount.
        */
       @java.lang.Override
@@ -1040,7 +1060,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
         return totalPageCount_;
       }
       /**
-       * <code>uint32 total_page_count = 20000;</code>
+       * <pre>
+       * 7.2 client: tag 0x20 -&gt; offset 0x34, used to allocate the page bitmap.
+       * </pre>
+       *
+       * <code>uint32 total_page_count = 4;</code>
        * @param value The totalPageCount to set.
        * @return This builder for chaining.
        */
@@ -1052,7 +1076,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
         return this;
       }
       /**
-       * <code>uint32 total_page_count = 20000;</code>
+       * <pre>
+       * 7.2 client: tag 0x20 -&gt; offset 0x34, used to allocate the page bitmap.
+       * </pre>
+       *
+       * <code>uint32 total_page_count = 4;</code>
        * @return This builder for chaining.
        */
       public Builder clearTotalPageCount() {
@@ -1096,7 +1124,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
 
       private int pageIndex_ ;
       /**
-       * <code>uint32 page_index = 20001;</code>
+       * <pre>
+       * Tag 0x70 -&gt; offset 0x2c; the receiver subtracts one before indexing pages.
+       * </pre>
+       *
+       * <code>uint32 page_index = 14;</code>
        * @return The pageIndex.
        */
       @java.lang.Override
@@ -1104,7 +1136,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
         return pageIndex_;
       }
       /**
-       * <code>uint32 page_index = 20001;</code>
+       * <pre>
+       * Tag 0x70 -&gt; offset 0x2c; the receiver subtracts one before indexing pages.
+       * </pre>
+       *
+       * <code>uint32 page_index = 14;</code>
        * @param value The pageIndex to set.
        * @return This builder for chaining.
        */
@@ -1116,7 +1152,11 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
         return this;
       }
       /**
-       * <code>uint32 page_index = 20001;</code>
+       * <pre>
+       * Tag 0x70 -&gt; offset 0x2c; the receiver subtracts one before indexing pages.
+       * </pre>
+       *
+       * <code>uint32 page_index = 14;</code>
        * @return This builder for chaining.
        */
       public Builder clearPageIndex() {
@@ -1224,12 +1264,12 @@ public final class GetAllMailResultNotifyOuterClass extends com.google.protobuf.
   static {
     java.lang.String[] descriptorData = {
       "\n\034GetAllMailResultNotify.proto\032\016MailData" +
-      ".proto\"\244\001\n\026GetAllMailResultNotify\022\023\n\013tra" +
+      ".proto\"\240\001\n\026GetAllMailResultNotify\022\023\n\013tra" +
       "nsaction\030\002 \001(\t\022\034\n\tmail_list\030\006 \003(\0132\t.Mail" +
-      "Data\022\032\n\020total_page_count\030\240\234\001 \001(\r\022\024\n\014is_c" +
-      "ollected\030\014 \001(\010\022\024\n\npage_index\030\241\234\001 \001(\r\022\017\n\007" +
-      "retcode\030\005 \001(\005B\033\n\031emu.grasscutter.net.pro" +
-      "tob\006proto3"
+      "Data\022\030\n\020total_page_count\030\004 \001(\r\022\024\n\014is_col" +
+      "lected\030\014 \001(\010\022\022\n\npage_index\030\016 \001(\r\022\017\n\007retc" +
+      "ode\030\005 \001(\005B\033\n\031emu.grasscutter.net.protob\006" +
+      "proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

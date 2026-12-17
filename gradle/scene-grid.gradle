@@ -1,0 +1,21 @@
+// The native decoder is opt-in; ordinary Java-only builds keep their existing tool requirements.
+def sceneGridDirectory = file('native/scene-grid')
+def sceneGridLibrary = new File(sceneGridDirectory, 'target/release/' + System.mapLibraryName('mgc_scene_grid'))
+def buildSceneGrid = tasks.register('buildRustSceneGrid', Exec) {
+    workingDir sceneGridDirectory
+    commandLine 'cargo', 'build', '--release', '--locked'
+    inputs.files(fileTree(new File(sceneGridDirectory, 'src')), new File(sceneGridDirectory, 'Cargo.toml'),
+            new File(sceneGridDirectory, 'Cargo.lock'))
+    outputs.file sceneGridLibrary
+}
+
+if (project.hasProperty('rustSceneGrid')) {
+    tasks.named('run') {
+        dependsOn buildSceneGrid
+        systemProperty 'astaps.rustSceneGrid', sceneGridLibrary.absolutePath
+    }
+    tasks.named('test') {
+        dependsOn buildSceneGrid
+        systemProperty 'astaps.rustSceneGrid', sceneGridLibrary.absolutePath
+    }
+}

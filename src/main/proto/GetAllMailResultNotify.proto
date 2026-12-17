@@ -7,8 +7,10 @@ import "MailData.proto";
 message GetAllMailResultNotify {
   string transaction = 2;
   repeated MailData mail_list = 6;
-  uint32 total_page_count = 20000;
+  // 7.2 client: tag 0x20 -> offset 0x34, used to allocate the page bitmap.
+  uint32 total_page_count = 4;
   bool is_collected = 12;
-  uint32 page_index = 20001;
+  // Tag 0x70 -> offset 0x2c; the receiver subtracts one before indexing pages.
+  uint32 page_index = 14;
   int32 retcode = 5;
 }

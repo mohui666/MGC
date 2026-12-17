@@ -103,9 +103,10 @@ public final class GridPosition implements Serializable {
 
     @Override
     public int hashCode() {
-        int result = x ^ (x >>> 32);
-        result = 31 * result + (z ^ (z >>> 32));
-        result = 31 * result + (width ^ (width >>> 32));
+        // int shifts mask the distance to 0..31: n ^ (n >>> 32) is always zero.
+        int result = x;
+        result = 31 * result + z;
+        result = 31 * result + width;
         return result;
     }
 

@@ -434,3 +434,4 @@ run {
 }
 
 apply from: 'gradle/protocol-generation.gradle'
+apply from: 'gradle/scene-grid.gradle'

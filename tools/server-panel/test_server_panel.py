@@ -2,13 +2,44 @@
 
 import http.client
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.parse import quote
 
 import server_panel as panel
+
+
+@unittest.skipUnless(os.name == "nt", "Windows process identity query")
+class WindowsProcessTests(unittest.TestCase):
+    def test_inspect_reads_identity_even_when_cim_cannot_expose_paths(self):
+        snapshot = {"processes": [{"pid": os.getpid(), "exe": None, "command": None}],
+                    "listeners": [{"port": 27017, "pid": os.getpid()}]}
+        result = subprocess.CompletedProcess([], 0, stdout=json.dumps(snapshot))
+        with patch.object(panel.subprocess, "run", return_value=result):
+            observed = panel.WindowsProcesses().inspect(8088)
+        identity = observed["processes"][0]
+        self.assertTrue(panel.same_path(identity["exe"], sys.executable))
+        self.assertIn(Path(sys.executable).name.casefold(), identity["command"].casefold())
+        self.assertGreater(identity["created"], 0)
+        self.assertEqual(identity, {"pid": os.getpid(), **panel.WindowsProcesses.read_identity(os.getpid())})
+        self.assertEqual(snapshot["listeners"], observed["listeners"])
+
+    def test_unreadable_process_is_not_given_a_verified_identity(self):
+        snapshot = {"processes": [{"pid": 999}], "listeners": [{"port": 27017, "pid": 999}]}
+        result = subprocess.CompletedProcess([], 0, stdout=json.dumps(snapshot))
+        processes = panel.WindowsProcesses()
+        with patch.object(panel.subprocess, "run", return_value=result), \
+                patch.object(processes, "read_identity", side_effect=PermissionError("access denied")):
+            observed = processes.inspect(8088)
+        settings = {"mongo": Path("foreign-mongod.exe"), "mongo_config": Path("foreign.cfg")}
+        with self.assertRaises(panel.PanelError):
+            panel.PanelController.mongo_state(observed, settings)
 
 
 class FakeProcesses:
