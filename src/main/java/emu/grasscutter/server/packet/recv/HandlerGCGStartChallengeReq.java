@@ -14,7 +14,7 @@ public final class HandlerGCGStartChallengeReq extends PacketHandler {
         StoryCardRuntime.offerLevel(session.getPlayer(), req.getLevelId());
         var reply = new BasePacket(PacketOpcodes.GCGStartChallengeRsp);
         reply.setData(GCGStartChallengeRsp.newBuilder().setLevelId(req.getLevelId())
-                .setConfigId(req.getConfigId()).setLevelType(req.getLevelType()).setRetcode(8));
+                .setConfigId(req.getConfigId()).setLevelTypeValue(req.getLevelType()).setRetcode(8));
         session.send(reply);
     }
 }

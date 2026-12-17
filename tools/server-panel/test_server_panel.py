@@ -44,6 +44,7 @@ class WindowsProcessTests(unittest.TestCase):
 
 class FakeProcesses:
     def __init__(self, project, java, mongo):
+        self.mongo_project = project
         self.project, self.java, self.mongo = project, java, mongo
         self.running = False
         self.mongo_running = True
@@ -64,7 +65,7 @@ class FakeProcesses:
             listeners.append({"port": http_port, "pid": 999})
         if self.mongo_running:
             processes.append({"pid": 100, "exe": str(self.mongo), "created": "mongo-start",
-                              "command": f'"{self.mongo}" --config "{self.project / "local" / "mongod.cfg"}"'})
+                              "command": f'"{self.mongo}" --config "{self.mongo_project / "local" / "mongod.cfg"}"'})
             listeners.append({"port": 27017, "pid": 999 if self.foreign_mongo else 100})
         return {"processes": processes, "listeners": listeners}
 
@@ -76,7 +77,7 @@ class FakeProcesses:
             self.mongo_running = True
         else:
             self.running = True
-            self.jar_name = "grasscutter-7.2.0.jar"
+            self.jar_name = "grasscutter-7.3.0.jar"
         return object()
 
 
@@ -114,7 +115,7 @@ class PanelTests(unittest.TestCase):
         for path in (self.java_home / "bin" / "java.exe", self.mongo_home / "bin" / "mongod.exe"):
             path.parent.mkdir(parents=True)
             path.touch()
-        (self.project / "grasscutter-7.2.0.jar").touch()
+        (self.project / "grasscutter-7.3.0.jar").touch()
         (self.project / "local" / "mongod.cfg").write_text("test-only", encoding="utf-8")
         (self.project / "local" / "environment.json").write_text(json.dumps({
             "javaHome": str(self.java_home), "mongoHome": str(self.mongo_home)}), encoding="utf-8")
@@ -129,6 +130,25 @@ class PanelTests(unittest.TestCase):
         self.controller = panel.PanelController(self.config, self.processes, self.console,
                                                 startup_timeout=.3, stop_timeout=.1)
 
+    def test_upgrade_keeps_previous_mongo_config_and_working_directory(self):
+        previous = self.folder / "previous project"
+        config = previous / "local" / "mongod.cfg"
+        config.parent.mkdir(parents=True)
+        config.touch()
+        environment = self.project / "local" / "environment.json"
+        values = json.loads(environment.read_text(encoding="utf-8"))
+        values["databaseProjectRoot"] = str(previous)
+        environment.write_text(json.dumps(values), encoding="utf-8")
+        self.processes.mongo_project = previous
+        self.processes.mongo_running = False
+        self.controller.request_action("start")
+        self.wait_worker()
+        mongo, server = self.processes.starts
+        self.assertEqual(["--config", str(config)], mongo[1])
+        self.assertEqual(previous, mongo[2])
+        self.assertTrue((previous / "local" / "mongodb" / "data").is_dir())
+        self.assertEqual(self.project, server[2])
+
     def wait_worker(self):
         self.controller.worker.join(3)
         self.assertFalse(self.controller.worker.is_alive())
@@ -140,7 +160,7 @@ class PanelTests(unittest.TestCase):
         (self.folder / ".panel-state.json").write_text('{"pid":999,"token":"old"}', encoding="utf-8")
         result = self.controller.status()
         self.assertEqual("running", result["server"]["state"])
-        self.assertEqual("7.2.0", result["server"]["targetVersion"])
+        self.assertEqual("7.3.0", result["server"]["targetVersion"])
         self.assertEqual(38264, result["server"]["pid"])
         self.assertEqual(str(self.project / "grasscutter-friends-7.1.jar"), result["server"]["jar"])
         self.assertEqual(self.console.metrics, result["metrics"])
@@ -195,7 +215,7 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(1, len(self.processes.starts), "the already-running MongoDB must be reused")
         executable, arguments, cwd, stdout, stderr = self.processes.starts[0]
         self.assertEqual(self.java_home / "bin" / "java.exe", executable)
-        self.assertEqual(["-jar", str(self.project / "grasscutter-7.2.0.jar")], arguments[-2:])
+        self.assertEqual(["-jar", str(self.project / "grasscutter-7.3.0.jar")], arguments[-2:])
         self.assertEqual(self.project, cwd)
         self.assertEqual(self.project / "local" / "server-stdout.log", stdout)
         self.assertEqual("running", self.controller.status()["server"]["state"])

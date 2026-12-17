@@ -2466,6 +2466,24 @@
         "ruName": "Весна",
         "weaponType": "WEAPON_SWORD_ONE_HAND"
     },
+    "10000147": {
+        "CardImg": "UI_Gacha_AvatarIcon_Danica",
+        "GachaImg": "UI_Gacha_AvatarImg_Danica",
+        "ascensionStats": {
+            "ATK%": 28.8,
+            "atk": 337,
+            "def": 776,
+            "hp": 13042
+        },
+        "chsName": "达妮卡",
+        "element": "Electro",
+        "enName": "Danica",
+        "frName": "Danica",
+        "ptName": "Danica",
+        "qualityType": "QUALITY_ORANGE",
+        "ruName": "Даника",
+        "weaponType": "WEAPON_CLAYMORE"
+    },
     "10000148": {
         "CardImg": "UI_Gacha_AvatarIcon_Alyosha",
         "GachaImg": "UI_Gacha_AvatarImg_Alyosha",
@@ -2483,6 +2501,24 @@
         "qualityType": "QUALITY_PURPLE",
         "ruName": "Алёша",
         "weaponType": "WEAPON_POLE"
+    },
+    "10000149": {
+        "CardImg": "UI_Gacha_AvatarIcon_Anastasya",
+        "GachaImg": "UI_Gacha_AvatarImg_Anastasya",
+        "ascensionStats": {
+            "CRIT DMG%": 38.4,
+            "atk": 356,
+            "def": 779,
+            "hp": 12736
+        },
+        "chsName": "安娜丝塔夏",
+        "element": "Cryo",
+        "enName": "Anastasya",
+        "frName": "Anastasya",
+        "ptName": "Anastasya",
+        "qualityType": "QUALITY_ORANGE",
+        "ruName": "Анастасия",
+        "weaponType": "WEAPON_BOW"
     },
     "10000150": {
         "CardImg": "UI_Gacha_AvatarIcon_Odette",

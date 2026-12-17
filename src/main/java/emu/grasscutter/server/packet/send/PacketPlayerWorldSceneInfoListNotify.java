@@ -40,6 +40,7 @@ public class PacketPlayerWorldSceneInfoListNotify extends BasePacket {
 
             // Map layer information (Big world)
             if (scene == 3) {
+                var lockedLayers = player.getPlayerProgress().getLockedMapLayerIds();
                 worldInfoBuilder.setMapLayerInfo(
                         MapLayerInfo._MapLayerInfo.newBuilder()
                                 .addAllUnlockMapLayerList(
@@ -54,14 +55,8 @@ public class PacketPlayerWorldSceneInfoListNotify extends BasePacket {
             proto.addInfoList(worldInfoBuilder.build());
         }
 
-        // unlocked_area_id_list has never been populated, in 6.7 either - the field existed and was
-        // simply left empty. It is the world-area counterpart to SceneAreaUnlockNotify, and an empty
-        // list is what walls a region off: teleporting in gets you turned straight back around.
-        //
-        // The ids are the small parent-area numbers (WorldAreaConfigData.areaID1, 1..1000), the same
-        // space scene points use. NOT WorldAreaData.getId(), which is a Grasscutter-internal
-        // composite of (areaID2 << 16) + areaID1 and runs past 2^32, so it cannot be a wire value.
-        proto.addAllIIFJABJJJBF(emu.grasscutter.game.world.WorldRegions.allAreaIds());
+        // 世界区域列表使用生成的协议字段。
+        proto.addAllUnlockedAreaIdList(emu.grasscutter.game.world.WorldRegions.allAreaIds());
 
         this.setData(proto);
     }

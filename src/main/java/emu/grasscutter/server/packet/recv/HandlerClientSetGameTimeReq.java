@@ -10,7 +10,7 @@ import emu.grasscutter.server.game.GameSession;
 import emu.grasscutter.server.packet.send.PacketClientSetGameTimeRsp;
 import emu.grasscutter.server.packet.send.PacketPlayerGameTimeNotify;
 
-/** Handles the absolute world-minute request sent by the 7.1 Paimon clock. */
+/** Handles the absolute world-minute request sent by the Paimon clock. */
 @Opcodes(PacketOpcodes.ClientSetGameTimeReq)
 public final class HandlerClientSetGameTimeReq extends PacketHandler {
     @Override
@@ -39,12 +39,10 @@ public final class HandlerClientSetGameTimeReq extends PacketHandler {
         world.changeTime(newTime);
         world.getHost().updatePlayerGameTime(newTime);
         world.getPlayers()
-                .forEach(
-                        member -> {
-                            member.sendPacket(new PacketPlayerGameTimeNotify(member));
-                            member.getQuestManager()
-                                    .queueEvent(QuestContent.QUEST_CONTENT_GAME_TIME_TICK);
-                        });
+                .forEach(member -> {
+                    member.sendPacket(new PacketPlayerGameTimeNotify(member));
+                    member.getQuestManager().queueEvent(QuestContent.QUEST_CONTENT_GAME_TIME_TICK);
+                });
 
         session.send(new PacketClientSetGameTimeRsp(player, req.getClientGameTime(), sequence, 0));
         Grasscutter.getLogger()

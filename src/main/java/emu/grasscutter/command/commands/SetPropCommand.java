@@ -30,7 +30,10 @@ public final class SetPropCommand implements CommandHandler {
         }
 
         Prop worldlevel =
-                new Prop("World Level", PlayerProperty.PROP_PLAYER_WORLD_LEVEL, PseudoProp.WORLD_LEVEL);
+                new Prop(
+                        "World Level",
+                        PlayerProperty.PROP_PLAYER_WORLD_LEVEL,
+                        PseudoProp.WORLD_LEVEL);
         this.props.put("worldlevel", worldlevel);
         this.props.put("wl", worldlevel);
 
@@ -129,8 +132,8 @@ public final class SetPropCommand implements CommandHandler {
             if (requestedValue == null) {
                 String current = readProperty(targetPlayer, prop);
                 if (current == null) {
-                    CommandOutput.sendMessage(sender,
-                            "Property " + prop.name + " does not have a readable value.");
+                    CommandOutput.sendMessage(
+                            sender, "Property " + prop.name + " does not have a readable value.");
                 } else {
                     CommandOutput.sendMessage(sender, prop.name + " = " + current);
                 }
@@ -149,9 +152,10 @@ public final class SetPropCommand implements CommandHandler {
                         case GOD_MODE, UNLIMITED_STAMINA, UNLIMITED_ENERGY ->
                                 setBool(sender, targetPlayer, prop.pseudoProp, value);
                         case CAN_DIVE -> canDive(targetPlayer, value);
-                        default -> prop.prop == PlayerProperty.PROP_PLAYER_LEVEL
-                                ? targetPlayer.setLevel(value)
-                                : targetPlayer.setProperty(prop.prop, value);
+                        default ->
+                                prop.prop == PlayerProperty.PROP_PLAYER_LEVEL
+                                        ? targetPlayer.setLevel(value)
+                                        : targetPlayer.setProperty(prop.prop, value);
                     };
 
             if (success) {
@@ -185,12 +189,11 @@ public final class SetPropCommand implements CommandHandler {
 
             case GOD_MODE -> Boolean.toString(player.isInGodMode());
             case UNLIMITED_STAMINA -> Boolean.toString(player.isUnlimitedStamina());
-            case UNLIMITED_ENERGY ->
-                    Boolean.toString(!player.getEnergyManager().isEnergyUsage());
-            case IS_FLYABLE -> Boolean.toString(
-                    player.getProperty(PlayerProperty.PROP_IS_FLYABLE) != 0);
-            case CAN_DIVE -> Boolean.toString(
-                    player.getProperty(PlayerProperty.PROP_PLAYER_CAN_DIVE) != 0);
+            case UNLIMITED_ENERGY -> Boolean.toString(!player.getEnergyManager().isEnergyUsage());
+            case IS_FLYABLE ->
+                    Boolean.toString(player.getProperty(PlayerProperty.PROP_IS_FLYABLE) != 0);
+            case CAN_DIVE ->
+                    Boolean.toString(player.getProperty(PlayerProperty.PROP_PLAYER_CAN_DIVE) != 0);
             case NONE -> Integer.toString(player.getProperty(prop.prop));
         };
     }
@@ -235,8 +238,12 @@ public final class SetPropCommand implements CommandHandler {
             targetPlayer.setProperty(PlayerProperty.PROP_DIVE_CUR_STAMINA, 0);
         } else {
             targetPlayer.setProperty(PlayerProperty.PROP_PLAYER_CAN_DIVE, 1);
-            targetPlayer.setProperty(PlayerProperty.PROP_DIVE_MAX_STAMINA, 10000);
-            targetPlayer.setProperty(PlayerProperty.PROP_DIVE_CUR_STAMINA, 10000);
+            targetPlayer.setProperty(
+                    PlayerProperty.PROP_DIVE_MAX_STAMINA,
+                    PlayerProperty.PROP_DIVE_MAX_STAMINA.getMax());
+            targetPlayer.setProperty(
+                    PlayerProperty.PROP_DIVE_CUR_STAMINA,
+                    targetPlayer.getProperty(PlayerProperty.PROP_DIVE_MAX_STAMINA));
         }
         return true;
     }

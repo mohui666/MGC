@@ -17,7 +17,7 @@ public class HandlerGetDungeonEntryExploreConditionReq extends PacketHandler {
 
         var entry = GameData.getDungeonEntryDataMap().get(req.getDungeonEntryConfigId());
         if (entry == null || entry.getSceneId() != req.getSceneId()
-                || entry.getDungeonEntryId() != req.getDungeonEntryScenePointId()) {
+                || entry.getDungeonEntryId() != req.getPointId()) {
             session.send(new PacketGetDungeonEntryExploreConditionRsp(Retcode.RET_FAIL));
             return;
         }

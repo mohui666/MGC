@@ -14,8 +14,8 @@ import org.junit.jupiter.api.Test;
 final class PacketTakeAchievementGoalRewardRspTest {
     @Test
     void mapsTheResponseAndRequest() {
-        assertEquals(22054, new PacketTakeAchievementGoalRewardRsp().getOpcode());
-        assertEquals(28295, PacketOpcodes.TakeAchievementGoalRewardReq);
+        assertEquals(4600, new PacketTakeAchievementGoalRewardRsp().getOpcode());
+        assertEquals(22499, PacketOpcodes.TakeAchievementGoalRewardReq);
     }
 
     @Test
@@ -23,31 +23,33 @@ final class PacketTakeAchievementGoalRewardRspTest {
         var descriptor = TakeAchievementGoalRewardRsp.getDescriptor();
         assertEquals(3, descriptor.getFields().size());
         var retcode = descriptor.findFieldByName("retcode");
-        assertEquals(7, retcode.getNumber());
+        assertEquals(12, retcode.getNumber());
         assertEquals(FieldDescriptor.Type.INT32, retcode.getType());
         assertFalse(retcode.isRepeated());
         var ids = descriptor.findFieldByName("id_list");
-        assertEquals(8, ids.getNumber());
+        assertEquals(2, ids.getNumber());
         assertEquals(FieldDescriptor.Type.UINT32, ids.getType());
         assertTrue(ids.isRepeated());
         assertTrue(ids.isPacked());
         var items = descriptor.findFieldByName("item_list");
-        assertEquals(9, items.getNumber());
+        assertEquals(4, items.getNumber());
         assertEquals(FieldDescriptor.Type.MESSAGE, items.getType());
         assertTrue(items.isRepeated());
         assertEquals(ItemParam.getDescriptor(), items.getMessageType());
         assertEquals(1, items.getMessageType().findFieldByName("item_id").getNumber());
-        assertEquals(FieldDescriptor.Type.UINT32,
+        assertEquals(
+                FieldDescriptor.Type.UINT32,
                 items.getMessageType().findFieldByName("item_id").getType());
         assertEquals(2, items.getMessageType().findFieldByName("count").getNumber());
-        assertEquals(FieldDescriptor.Type.UINT32,
+        assertEquals(
+                FieldDescriptor.Type.UINT32,
                 items.getMessageType().findFieldByName("count").getType());
     }
 
     @Test
     void successPacketUsesPackedGoalIdsAndNestedItems() throws Exception {
         // Constructed from native tags, not a captured successful claim: goal 1, item 201 x5.
-        var fixture = HexFormat.of().parseHex("4201014a0508c9011005");
+        var fixture = HexFormat.of().parseHex("120101220508c9011005");
         var item = ItemParam.newBuilder().setItemId(201).setCount(5).build();
         var packet = new PacketTakeAchievementGoalRewardRsp(List.of(1), List.of(item));
         assertArrayEquals(fixture, packet.getData());
@@ -57,14 +59,14 @@ final class PacketTakeAchievementGoalRewardRspTest {
         assertEquals(List.of(item), decoded.getItemListList());
         assertEquals(
                 List.of(1),
-                TakeAchievementGoalRewardRsp.parseFrom(HexFormat.of().parseHex("4001"))
+                TakeAchievementGoalRewardRsp.parseFrom(HexFormat.of().parseHex("1001"))
                         .getIdListList());
     }
 
     @Test
-    void defaultErrorRetainsAlreadyTakenSemanticsOnFieldSeven() throws Exception {
-        // RET_REWARD_HAS_TAKEN = 629 -> ordinary varint f5 04, preceded by tag 38.
-        var fixture = HexFormat.of().parseHex("38f504");
+    void defaultErrorRetainsAlreadyTakenSemanticsOnFieldTen() throws Exception {
+        // RET_REWARD_HAS_TAKEN = 629 -> ordinary varint f5 04, preceded by tag 60.
+        var fixture = HexFormat.of().parseHex("60f504");
         assertEquals(629, Retcode.RET_REWARD_HAS_TAKEN_VALUE);
         assertArrayEquals(fixture, new PacketTakeAchievementGoalRewardRsp().getData());
         var decoded = TakeAchievementGoalRewardRsp.parseFrom(fixture);
@@ -73,7 +75,7 @@ final class PacketTakeAchievementGoalRewardRspTest {
         assertTrue(decoded.getItemListList().isEmpty());
         // Signed int32 uses a ten-byte negative varint, not ZigZag.
         assertArrayEquals(
-                HexFormat.of().parseHex("38ffffffffffffffffff01"),
+                HexFormat.of().parseHex("60ffffffffffffffffff01"),
                 TakeAchievementGoalRewardRsp.newBuilder().setRetcode(-1).build().toByteArray());
     }
 }

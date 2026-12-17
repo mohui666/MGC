@@ -66,14 +66,14 @@ final class QuestSceneOverridesTest {
     }
 
     @Test
-    void unhideNotificationUsesNativeWireEightWithoutUnlockingOrLocking() throws Exception {
+    void unhideNotificationUsesNativeWireFourWithoutUnlockingOrLocking() throws Exception {
         var packet = new PacketQuestScenePointVisibilityNotify(3, List.of(831), true);
         var proto = ScenePointUnlockNotify.parseFrom(packet.getData());
-        assertEquals(List.of(831), proto.getHBKHEKLMEKNList());
+        assertEquals(List.of(831), proto.getUnhidePointListList());
         assertTrue(proto.getPointListList().isEmpty());
-        assertTrue(proto.getUnhidePointListList().isEmpty());
+        assertTrue(proto.getLockedPointListList().isEmpty());
         assertTrue(proto.getHidePointListList().isEmpty());
-        assertEquals(8, ScenePointUnlockNotify.HBKHEKLMEKN_FIELD_NUMBER);
+        assertEquals(4, ScenePointUnlockNotify.UNHIDE_POINT_LIST_FIELD_NUMBER);
     }
 
     @Test
@@ -83,11 +83,11 @@ final class QuestSceneOverridesTest {
         owner.getQuestSceneOverrides().setPointVisibility(3, List.of(832), false);
         var proto = GetScenePointRsp.newBuilder();
         QuestSceneOverrideRuntime.addPointVisibilitySnapshot(owner, 3, proto);
-        assertEquals(List.of(831), proto.getHBKHEKLMEKNList());
+        assertEquals(List.of(831), proto.getUnhidePointListList());
         assertEquals(List.of(832), proto.getHidePointListList());
         assertTrue(proto.getUnlockedPointListList().isEmpty());
-        assertTrue(proto.getUnhidePointListList().isEmpty());
-        assertEquals(14, GetScenePointRsp.HBKHEKLMEKN_FIELD_NUMBER);
+        assertTrue(proto.getLockedPointListList().isEmpty());
+        assertEquals(7, GetScenePointRsp.UNHIDE_POINT_LIST_FIELD_NUMBER);
     }
 
     @Test

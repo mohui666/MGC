@@ -31,33 +31,37 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>.PlatformInfo platform = 12;</code>
+     * <code>.PlatformInfo platform = 11;</code>
      * @return Whether the platform field is set.
      */
     boolean hasPlatform();
     /**
-     * <code>.PlatformInfo platform = 12;</code>
+     * <code>.PlatformInfo platform = 11;</code>
      * @return The platform.
      */
     emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo getPlatform();
     /**
-     * <code>.PlatformInfo platform = 12;</code>
+     * <code>.PlatformInfo platform = 11;</code>
      */
     emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfoOrBuilder getPlatformOrBuilder();
 
     /**
-     * <code>uint32 entity_id = 5;</code>
-     * @return The entityId.
-     */
-    int getEntityId();
-
-    /**
-     * <code>uint32 scene_time = 14;</code>
+     * <code>uint32 scene_time = 13;</code>
      * @return The sceneTime.
      */
     int getSceneTime();
+
+    /**
+     * <code>uint32 entity_id = 15;</code>
+     * @return The entityId.
+     */
+    int getEntityId();
   }
   /**
+   * <pre>
+   * CmdId: 6522
+   * </pre>
+   *
    * Protobuf type {@code PlatformStopRouteNotify}
    */
   public static final class PlatformStopRouteNotify extends
@@ -100,10 +104,10 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
     }
 
     private int bitField0_;
-    public static final int PLATFORM_FIELD_NUMBER = 12;
+    public static final int PLATFORM_FIELD_NUMBER = 11;
     private emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo platform_;
     /**
-     * <code>.PlatformInfo platform = 12;</code>
+     * <code>.PlatformInfo platform = 11;</code>
      * @return Whether the platform field is set.
      */
     @java.lang.Override
@@ -111,7 +115,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
       return ((bitField0_ & 0x00000001) != 0);
     }
     /**
-     * <code>.PlatformInfo platform = 12;</code>
+     * <code>.PlatformInfo platform = 11;</code>
      * @return The platform.
      */
     @java.lang.Override
@@ -119,33 +123,33 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
       return platform_ == null ? emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo.getDefaultInstance() : platform_;
     }
     /**
-     * <code>.PlatformInfo platform = 12;</code>
+     * <code>.PlatformInfo platform = 11;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfoOrBuilder getPlatformOrBuilder() {
       return platform_ == null ? emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo.getDefaultInstance() : platform_;
     }
 
-    public static final int ENTITY_ID_FIELD_NUMBER = 5;
-    private int entityId_ = 0;
-    /**
-     * <code>uint32 entity_id = 5;</code>
-     * @return The entityId.
-     */
-    @java.lang.Override
-    public int getEntityId() {
-      return entityId_;
-    }
-
-    public static final int SCENE_TIME_FIELD_NUMBER = 14;
+    public static final int SCENE_TIME_FIELD_NUMBER = 13;
     private int sceneTime_ = 0;
     /**
-     * <code>uint32 scene_time = 14;</code>
+     * <code>uint32 scene_time = 13;</code>
      * @return The sceneTime.
      */
     @java.lang.Override
     public int getSceneTime() {
       return sceneTime_;
+    }
+
+    public static final int ENTITY_ID_FIELD_NUMBER = 15;
+    private int entityId_ = 0;
+    /**
+     * <code>uint32 entity_id = 15;</code>
+     * @return The entityId.
+     */
+    @java.lang.Override
+    public int getEntityId() {
+      return entityId_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -162,30 +166,30 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (entityId_ != 0) {
-        output.writeUInt32(5, entityId_);
-      }
       if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeMessage(12, getPlatform());
+        output.writeMessage(11, getPlatform());
       }
       if (sceneTime_ != 0) {
-        output.writeUInt32(14, sceneTime_);
+        output.writeUInt32(13, sceneTime_);
+      }
+      if (entityId_ != 0) {
+        output.writeUInt32(15, entityId_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
-      if (entityId_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(5, entityId_);
-      }
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(12, getPlatform());
+          .computeMessageSize(11, getPlatform());
       }
       if (sceneTime_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(14, sceneTime_);
+          .computeUInt32Size(13, sceneTime_);
+      }
+      if (entityId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(15, entityId_);
       }
       return size;
     }
@@ -216,10 +220,10 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         if (!getPlatform()
             .equals(other.getPlatform())) return false;
       }
-      if (getEntityId()
-          != other.getEntityId()) return false;
       if (getSceneTime()
           != other.getSceneTime()) return false;
+      if (getEntityId()
+          != other.getEntityId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -235,10 +239,10 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         hash = (37 * hash) + PLATFORM_FIELD_NUMBER;
         hash = (53 * hash) + getPlatform().hashCode();
       }
-      hash = (37 * hash) + ENTITY_ID_FIELD_NUMBER;
-      hash = (53 * hash) + getEntityId();
       hash = (37 * hash) + SCENE_TIME_FIELD_NUMBER;
       hash = (53 * hash) + getSceneTime();
+      hash = (37 * hash) + ENTITY_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getEntityId();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -337,6 +341,10 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 6522
+     * </pre>
+     *
      * Protobuf type {@code PlatformStopRouteNotify}
      */
     public static final class Builder extends
@@ -381,8 +389,8 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
           platformBuilder_.dispose();
           platformBuilder_ = null;
         }
-        entityId_ = 0;
         sceneTime_ = 0;
+        entityId_ = 0;
         return this;
       }
 
@@ -424,10 +432,10 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
           to_bitField0_ |= 0x00000001;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.entityId_ = entityId_;
+          result.sceneTime_ = sceneTime_;
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.sceneTime_ = sceneTime_;
+          result.entityId_ = entityId_;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -447,11 +455,11 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         if (other.hasPlatform()) {
           mergePlatform(other.getPlatform());
         }
-        if (other.getEntityId() != 0) {
-          setEntityId(other.getEntityId());
-        }
         if (other.getSceneTime() != 0) {
           setSceneTime(other.getSceneTime());
+        }
+        if (other.getEntityId() != 0) {
+          setEntityId(other.getEntityId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -477,23 +485,23 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
               case 0:
                 done = true;
                 break;
-              case 40: {
-                entityId_ = input.readUInt32();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 40
-              case 98: {
+              case 90: {
                 input.readMessage(
                     internalGetPlatformFieldBuilder().getBuilder(),
                     extensionRegistry);
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 98
-              case 112: {
+              } // case 90
+              case 104: {
                 sceneTime_ = input.readUInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 104
+              case 120: {
+                entityId_ = input.readUInt32();
                 bitField0_ |= 0x00000004;
                 break;
-              } // case 112
+              } // case 120
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -515,14 +523,14 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo, emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo.Builder, emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfoOrBuilder> platformBuilder_;
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        * @return Whether the platform field is set.
        */
       public boolean hasPlatform() {
         return ((bitField0_ & 0x00000001) != 0);
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        * @return The platform.
        */
       public emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo getPlatform() {
@@ -533,7 +541,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         }
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        */
       public Builder setPlatform(emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo value) {
         if (platformBuilder_ == null) {
@@ -547,7 +555,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         return this;
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        */
       public Builder setPlatform(
           emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo.Builder builderForValue) {
@@ -561,7 +569,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         return this;
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        */
       public Builder mergePlatform(emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo value) {
         if (platformBuilder_ == null) {
@@ -582,7 +590,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         return this;
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        */
       public Builder clearPlatform() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -595,7 +603,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         return this;
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        */
       public emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo.Builder getPlatformBuilder() {
         bitField0_ |= 0x00000001;
@@ -603,7 +611,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         return internalGetPlatformFieldBuilder().getBuilder();
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        */
       public emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfoOrBuilder getPlatformOrBuilder() {
         if (platformBuilder_ != null) {
@@ -614,7 +622,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         }
       }
       /**
-       * <code>.PlatformInfo platform = 12;</code>
+       * <code>.PlatformInfo platform = 11;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo, emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfo.Builder, emu.grasscutter.net.proto.PlatformInfoOuterClass.PlatformInfoOrBuilder> 
@@ -630,41 +638,9 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         return platformBuilder_;
       }
 
-      private int entityId_ ;
-      /**
-       * <code>uint32 entity_id = 5;</code>
-       * @return The entityId.
-       */
-      @java.lang.Override
-      public int getEntityId() {
-        return entityId_;
-      }
-      /**
-       * <code>uint32 entity_id = 5;</code>
-       * @param value The entityId to set.
-       * @return This builder for chaining.
-       */
-      public Builder setEntityId(int value) {
-
-        entityId_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 entity_id = 5;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearEntityId() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        entityId_ = 0;
-        onChanged();
-        return this;
-      }
-
       private int sceneTime_ ;
       /**
-       * <code>uint32 scene_time = 14;</code>
+       * <code>uint32 scene_time = 13;</code>
        * @return The sceneTime.
        */
       @java.lang.Override
@@ -672,24 +648,56 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
         return sceneTime_;
       }
       /**
-       * <code>uint32 scene_time = 14;</code>
+       * <code>uint32 scene_time = 13;</code>
        * @param value The sceneTime to set.
        * @return This builder for chaining.
        */
       public Builder setSceneTime(int value) {
 
         sceneTime_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 scene_time = 13;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSceneTime() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sceneTime_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int entityId_ ;
+      /**
+       * <code>uint32 entity_id = 15;</code>
+       * @return The entityId.
+       */
+      @java.lang.Override
+      public int getEntityId() {
+        return entityId_;
+      }
+      /**
+       * <code>uint32 entity_id = 15;</code>
+       * @param value The entityId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEntityId(int value) {
+
+        entityId_ = value;
         bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 scene_time = 14;</code>
+       * <code>uint32 entity_id = 15;</code>
        * @return This builder for chaining.
        */
-      public Builder clearSceneTime() {
+      public Builder clearEntityId() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        sceneTime_ = 0;
+        entityId_ = 0;
         onChanged();
         return this;
       }
@@ -761,8 +769,8 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
     java.lang.String[] descriptorData = {
       "\n\035PlatformStopRouteNotify.proto\032\022Platfor" +
       "mInfo.proto\"a\n\027PlatformStopRouteNotify\022\037" +
-      "\n\010platform\030\014 \001(\0132\r.PlatformInfo\022\021\n\tentit" +
-      "y_id\030\005 \001(\r\022\022\n\nscene_time\030\016 \001(\rB\033\n\031emu.gr" +
+      "\n\010platform\030\013 \001(\0132\r.PlatformInfo\022\022\n\nscene" +
+      "_time\030\r \001(\r\022\021\n\tentity_id\030\017 \001(\rB\033\n\031emu.gr" +
       "asscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
@@ -775,7 +783,7 @@ public final class PlatformStopRouteNotifyOuterClass extends com.google.protobuf
     internal_static_PlatformStopRouteNotify_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_PlatformStopRouteNotify_descriptor,
-        new java.lang.String[] { "Platform", "EntityId", "SceneTime", });
+        new java.lang.String[] { "Platform", "SceneTime", "EntityId", });
     descriptor.resolveAllFeaturesImmutable();
     emu.grasscutter.net.proto.PlatformInfoOuterClass.getDescriptor();
   }

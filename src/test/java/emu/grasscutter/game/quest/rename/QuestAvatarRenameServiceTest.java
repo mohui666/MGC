@@ -148,20 +148,20 @@ final class QuestAvatarRenameServiceTest {
         assertEquals("青岚", JsonUtils.decode(JsonUtils.encode(state), QuestAvatarRenameState.class).getName(1));
         var bytes = new ByteArrayOutputStream();
         var output = CodedOutputStream.newInstance(bytes);
-        output.writeString(6, "青岚");
+        output.writeString(4, "青岚");
         output.writeBool(10, true);
-        output.writeUInt32(12, 1);
+        output.writeUInt32(3, 1);
         output.flush();
         var request = QuestRenameAvatarReq.parseFrom(bytes.toByteArray());
         assertEquals("青岚", request.getAvatarName());
-        assertTrue(request.getIsCheckOnly());
+        assertTrue(request.getIsCheck());
         assertEquals(1, request.getRenameId());
-        assertEquals(3, QuestRenameAvatarRsp.RETCODE_FIELD_NUMBER);
-        assertEquals(6, QuestRenameAvatarRsp.IS_CHECK_ONLY_FIELD_NUMBER);
-        assertEquals(7, QuestRenameAvatarRsp.AVATAR_NAME_FIELD_NUMBER);
-        assertEquals(12, QuestRenameAvatarRsp.RENAME_ID_FIELD_NUMBER);
-        assertEquals(5, ItemRenameAvatarReq.AVATAR_NAME_FIELD_NUMBER);
-        assertEquals(7, ItemRenameAvatarReq.RENAME_ID_FIELD_NUMBER);
-        assertEquals(15, AvatarRenameInfoNotify.AVATAR_RENAME_LIST_FIELD_NUMBER);
+        assertEquals(1, QuestRenameAvatarRsp.RETCODE_FIELD_NUMBER);
+        assertEquals(3, QuestRenameAvatarRsp.IS_CHECK_FIELD_NUMBER);
+        assertEquals(12, QuestRenameAvatarRsp.AVATAR_NAME_FIELD_NUMBER);
+        assertEquals(5, QuestRenameAvatarRsp.RENAME_ID_FIELD_NUMBER);
+        assertEquals(15, ItemRenameAvatarReq.AVATAR_NAME_FIELD_NUMBER);
+        assertEquals(8, ItemRenameAvatarReq.RENAME_ID_FIELD_NUMBER);
+        assertEquals(1, AvatarRenameInfoNotify.AVATAR_RENAME_LIST_FIELD_NUMBER);
     }
 }

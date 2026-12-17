@@ -27,7 +27,7 @@ public class HandlerBuyGoodsReq extends PacketHandler {
                         buyGoodsReq.getGoods().getGoodsId(), buyGoodsReq.getBuyCount());
                 session.getPlayer().dropMessage(result.message());
                 session.send(result.accepted()
-                        ? new PacketBuyGoodsRsp(AssistantShop.SHOP_TYPE, 0, result.goods(), 0)
+                        ? new PacketBuyGoodsRsp(AssistantShop.SHOP_TYPE, buyGoodsReq.getBuyCount(), 0, result.goods(), 0)
                         : new PacketBuyGoodsRsp(result.bagFull() ? Retcode.RET_PACK_EXCEED_MAX_WEIGHT : Retcode.RET_SHOP_CONTENT_NOT_MATCH));
             } catch (IllegalArgumentException | ArithmeticException invalid) {
                 session.getPlayer().dropMessage(invalid instanceof ArithmeticException ? "领取数量超出物品可保存范围。" : invalid.getMessage());
@@ -184,6 +184,7 @@ public class HandlerBuyGoodsReq extends PacketHandler {
             session.send(
                     new PacketBuyGoodsRsp(
                             buyGoodsReq.getShopType(),
+                            buyGoodsReq.getBuyCount(),
                             limit.getHasBoughtInPeriod(),
                             sg,
                             refreshes ? limit.getNextRefreshTime() : 0));

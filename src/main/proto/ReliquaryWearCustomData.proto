@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "Uint32Pair.proto";
+
+message ReliquaryWearCustomData {
+  uint32 index = 1;
+  repeated uint32 reliquary_set_id_list = 5;
+  uint32 _avatar_element_type = 6;
+  repeated uint32 priority_append_prop_type_list = 8;
+  repeated uint32 sub_priority_append_prop_type_list = 9;
+  uint32 avatar_id = 11;
+  repeated Uint32Pair main_prop_type_map = 12;
+  bool is_all = 14;
+}

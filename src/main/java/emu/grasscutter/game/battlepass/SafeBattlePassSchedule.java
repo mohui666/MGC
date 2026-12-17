@@ -1,46 +1,56 @@
 package emu.grasscutter.game.battlepass;
 
-import emu.grasscutter.game.battlepass.BattlePassManager;
-import emu.grasscutter.game.battlepass.BattlePassReward;
 import emu.grasscutter.net.proto.BattlePassCycleOuterClass.BattlePassCycle;
 import emu.grasscutter.net.proto.BattlePassProductOuterClass.BattlePassProduct;
 import emu.grasscutter.net.proto.BattlePassRewardPlanOption._BattlePassRewardPlanOption;
 import emu.grasscutter.net.proto.BattlePassScheduleOuterClass.BattlePassSchedule;
 import emu.grasscutter.net.proto.BattlePassUnlockStatusOuterClass.BattlePassUnlockStatus;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.temporal.TemporalAdjusters;
+import emu.grasscutter.utils.GameDay;
+import java.time.Instant;
+import java.time.OffsetDateTime;
 
 /** Builds the compatibility schedule with generated protobuf classes only. */
 public final class SafeBattlePassSchedule {
-    public static final int SCHEDULE_ID = 6700;
-    public static final int BEGIN_TIME = 1785528000;
-    public static final int END_TIME = 1795982399;
+    public static final int SCHEDULE_ID = 7300;
+
+    // The 7.3 schedule has six 7-day cycles. Its Excel dates are 1998 placeholders.
+    // Align the local display window to the Shanghai reset in release week. This does
+    // not reset saved progress or grant a second set of rewards when the window rolls.
+    private static final long FIRST_WEEK =
+            OffsetDateTime.parse("2026-12-14T04:00:00+08:00").toEpochSecond();
+    private static final long WEEK = 7L * 24 * 3600;
+    private static final long PERIOD = 6 * WEEK;
+
+    record Window(int begin, int end, int cycle) {}
+
+    static Window window(long now) {
+        long elapsed = Math.floorMod(now - FIRST_WEEK, PERIOD);
+        long begin = now - elapsed;
+        return new Window((int) begin, (int) (begin + PERIOD - 1), (int) (elapsed / WEEK) + 1);
+    }
 
     private SafeBattlePassSchedule() {}
 
     public static BattlePassSchedule build(BattlePassManager battlePassManager) {
+        return build(battlePassManager, Instant.now().getEpochSecond());
+    }
+
+    static BattlePassSchedule build(BattlePassManager battlePassManager, long now) {
         int level = battlePassManager != null ? battlePassManager.getLevel() : 0;
         int point = battlePassManager != null ? battlePassManager.getPoint() : 0;
         int cyclePoints = battlePassManager != null ? battlePassManager.getCyclePoints() : 0;
         boolean paid = battlePassManager != null && battlePassManager.isPaid();
         int plan =
                 battlePassManager != null && battlePassManager.getPlayer() != null
-                        ? Math.max(1, BattlePassCompatHelper.getSelectedPlan(battlePassManager.getPlayer()))
+                        ? Math.max(
+                                1,
+                                BattlePassCompatHelper.getSelectedPlan(
+                                        battlePassManager.getPlayer()))
                         : 1;
 
-        LocalDate today = LocalDate.now();
-        LocalDate nextSunday =
-                today.getDayOfWeek() == DayOfWeek.SUNDAY
-                        ? today
-                        : today.with(TemporalAdjusters.next(DayOfWeek.SUNDAY));
-        int cycleEnd =
-                (int)
-                        LocalDateTime.of(nextSunday, java.time.LocalTime.of(23, 59, 59))
-                                .atZone(ZoneId.systemDefault())
-                                .toEpochSecond();
+        var window = window(now);
+        int cycleStart = (int) GameDay.weeklyResetTime(now);
+        int cycleEnd = (int) (GameDay.nextWeeklyResetTime(now) - 1);
 
         BattlePassProduct product =
                 BattlePassProduct.newBuilder()
@@ -48,9 +58,8 @@ public final class SafeBattlePassSchedule {
                         .setNormalProductId("201")
                         .setExtraProductId("202")
                         .setUpgradeProductId("203")
-                        // 7.1 checks all five SKUs before enabling its purchase controls.
-                        .setLJKGANJLFNJ("204")
-                        .setLGOGOFAFJBK("205")
+                        .setNormalDiscountProductId("204")
+                        .setExtraDiscountProductId("205")
                         .build();
 
         BattlePassSchedule.Builder builder =
@@ -59,17 +68,19 @@ public final class SafeBattlePassSchedule {
                         .setIsViewed(true)
                         .setUnlockStatus(
                                 paid
-                                        ? BattlePassUnlockStatus.BattlePassUnlockStatus_BATTLE_PASS_UNLOCK_PAID
-                                        : BattlePassUnlockStatus.BattlePassUnlockStatus_BATTLE_PASS_UNLOCK_FREE)
-                        .setEndTime(END_TIME)
+                                        ? BattlePassUnlockStatus
+                                                .BattlePassUnlockStatus_BATTLE_PASS_UNLOCK_PAID
+                                        : BattlePassUnlockStatus
+                                                .BattlePassUnlockStatus_BATTLE_PASS_UNLOCK_FREE)
+                        .setEndTime(window.end())
                         .setCurCycle(
                                 BattlePassCycle.newBuilder()
-                                        .setBeginTime(BEGIN_TIME)
+                                        .setBeginTime(cycleStart)
                                         .setEndTime(cycleEnd)
-                                        .setCycleIdx(1)
+                                        .setCycleIdx(window.cycle())
                                         .build())
                         .setScheduleId(SCHEDULE_ID)
-                        .setBeginTime(BEGIN_TIME)
+                        .setBeginTime(window.begin())
                         .setLevel(level)
                         .setPaidPlatformFlags(paid ? 3 : 0)
                         .setCurCyclePoints(cyclePoints)
@@ -79,8 +90,8 @@ public final class SafeBattlePassSchedule {
             builder.addRewardPlanOptionList(
                     _BattlePassRewardPlanOption.newBuilder()
                             .setBattlePassPlan(plan)
-                            .setFBHFDJJIDBD(i)
-                            .setENGHPDCKACD(false)
+                            .setTierId(i)
+                            .setIsPlanLocked(false)
                             .build());
         }
 

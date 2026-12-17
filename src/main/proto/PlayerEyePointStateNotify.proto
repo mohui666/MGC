@@ -1,17 +1,25 @@
-// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
 syntax = "proto3";
+
 option java_package = "emu.grasscutter.net.proto";
+
+import "CylinderRegionSize.proto";
+import "PolygonRegionSize.proto";
 import "Vector.proto";
 
+// CmdId: 23309
 message PlayerEyePointStateNotify {
-  bool is_use_eye_point = 1;
-  int32 fix_lod_level = 3;
-  bool is_filter_stream_pos = 4;
-  Vector eye_point_pos = 9;
-  uint32 region_shape = 13;
-  uint32 region_config_id = 14;
-  oneof region_size {
-    Vector cubic_size = 328;
-    float sphere_radius = 955;
+  Vector eye_point_pos = 1;
+  uint32 MAHIEALFAOP = 2;
+  uint32 LOEKLNFIOPG = 5;
+  uint32 ENBNJANLPKO = 6;
+  uint32 KPEGDMAHDHP = 9;
+  bool MLFJEJLNCOB = 11;
+  bool LKEOCLIKHHP = 13;
+  int32 fix_lod_level = 14;
+  oneof detail {
+    Vector cubic_size = 1327;
+    CylinderRegionSize cylinder_size = 1563;
+    PolygonRegionSize polygon_size = 1621;
+    float sphere_radius = 1793;
   }
 }

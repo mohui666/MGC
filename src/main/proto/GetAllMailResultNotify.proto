@@ -4,13 +4,12 @@ option java_package = "emu.grasscutter.net.proto";
 
 import "MailData.proto";
 
+// CmdId: 6091
 message GetAllMailResultNotify {
-  string transaction = 2;
-  repeated MailData mail_list = 6;
-  // 7.2 client: tag 0x20 -> offset 0x34, used to allocate the page bitmap.
+  uint32 page_index = 2;
+  bool is_collected = 3;
   uint32 total_page_count = 4;
-  bool is_collected = 12;
-  // Tag 0x70 -> offset 0x2c; the receiver subtracts one before indexing pages.
-  uint32 page_index = 14;
-  int32 retcode = 5;
+  repeated MailData mail_list = 5;
+  string transaction = 6;
+  int32 retcode = 11;
 }

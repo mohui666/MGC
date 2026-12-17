@@ -1,29 +1,35 @@
 package emu.grasscutter.server.packet.send;
 
 import emu.grasscutter.net.packet.*;
-import emu.grasscutter.net.proto.AvatarFetterLevelRewardRspOuterClass.AvatarFetterLevelRewardRsp;
+import emu.grasscutter.net.proto.AvatarFetterRewardGetNotifyOuterClass.AvatarFetterRewardGetNotify;
 
 public class PacketAvatarFetterLevelRewardRsp extends BasePacket {
 
     public PacketAvatarFetterLevelRewardRsp(long guid, int fetterLevel, int rewardId) {
-        super(PacketOpcodes.AvatarFetterLevelRewardRsp);
+        this(guid, fetterLevel, java.util.List.of(rewardId));
+    }
 
-        AvatarFetterLevelRewardRsp proto =
-                AvatarFetterLevelRewardRsp.newBuilder()
+    public PacketAvatarFetterLevelRewardRsp(
+            long guid, int fetterLevel, java.util.List<Integer> rewardIds) {
+        super(PacketOpcodes.AvatarFetterRewardGetNotify);
+
+        AvatarFetterRewardGetNotify proto =
+                AvatarFetterRewardGetNotify.newBuilder()
                         .setAvatarGuid(guid)
                         .setFetterLevel(fetterLevel)
                         .setRetcode(0)
-                        .setRewardId(rewardId)
+                        .setRewardId(rewardIds.size() == 1 ? rewardIds.get(0) : 0)
+                        .addAllRewardIdList(rewardIds)
                         .build();
 
         this.setData(proto);
     }
 
     public PacketAvatarFetterLevelRewardRsp(long guid, int fetterLevel) {
-        super(PacketOpcodes.AvatarFetterLevelRewardRsp);
+        super(PacketOpcodes.AvatarFetterRewardGetNotify);
 
-        AvatarFetterLevelRewardRsp proto =
-                AvatarFetterLevelRewardRsp.newBuilder()
+        AvatarFetterRewardGetNotify proto =
+                AvatarFetterRewardGetNotify.newBuilder()
                         .setAvatarGuid(guid)
                         .setFetterLevel(fetterLevel)
                         .setRetcode(1)

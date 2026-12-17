@@ -31,6 +31,12 @@ public final class AranaraCollectionSuiteOuterClass extends com.google.protobuf.
       com.google.protobuf.MessageOrBuilder {
 
     /**
+     * <code>uint32 collection_type = 3;</code>
+     * @return The collectionType.
+     */
+    int getCollectionType();
+
+    /**
      * <code>map&lt;uint32, .AranaraCollectionState&gt; collection_id_state_map = 4;</code>
      */
     int getCollectionIdStateMapCount();
@@ -85,12 +91,6 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
      */
     int getCollectionIdStateMapValueOrThrow(
         int key);
-
-    /**
-     * <code>uint32 collection_type = 7;</code>
-     * @return The collectionType.
-     */
-    int getCollectionType();
   }
   /**
    * Protobuf type {@code AranaraCollectionSuite}
@@ -146,6 +146,17 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
               emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.class, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder.class);
     }
 
+    public static final int COLLECTION_TYPE_FIELD_NUMBER = 3;
+    private int collectionType_ = 0;
+    /**
+     * <code>uint32 collection_type = 3;</code>
+     * @return The collectionType.
+     */
+    @java.lang.Override
+    public int getCollectionType() {
+      return collectionType_;
+    }
+
     public static final int COLLECTION_ID_STATE_MAP_FIELD_NUMBER = 4;
     private static final class CollectionIdStateMapDefaultEntryHolder {
       static final com.google.protobuf.MapEntry<
@@ -156,7 +167,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
                   com.google.protobuf.WireFormat.FieldType.UINT32,
                   0,
                   com.google.protobuf.WireFormat.FieldType.ENUM,
-                  emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.ARANARA_COLLECTION_STATE_NONE.getNumber());
+                  emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.AranaraCollectionState_NONE.getNumber());
     }
     @SuppressWarnings("serial")
     private com.google.protobuf.MapField<
@@ -285,17 +296,6 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
       return map.get(key);
     }
 
-    public static final int COLLECTION_TYPE_FIELD_NUMBER = 7;
-    private int collectionType_ = 0;
-    /**
-     * <code>uint32 collection_type = 7;</code>
-     * @return The collectionType.
-     */
-    @java.lang.Override
-    public int getCollectionType() {
-      return collectionType_;
-    }
-
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -310,19 +310,23 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (collectionType_ != 0) {
+        output.writeUInt32(3, collectionType_);
+      }
       com.google.protobuf.GeneratedMessage
         .serializeIntegerMapTo(
           output,
           internalGetCollectionIdStateMap(),
           CollectionIdStateMapDefaultEntryHolder.defaultEntry,
           4);
-      if (collectionType_ != 0) {
-        output.writeUInt32(7, collectionType_);
-      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
+      if (collectionType_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(3, collectionType_);
+      }
       for (java.util.Map.Entry<java.lang.Integer, java.lang.Integer> entry
            : internalGetCollectionIdStateMap().getMap().entrySet()) {
         com.google.protobuf.MapEntry<java.lang.Integer, java.lang.Integer>
@@ -332,10 +336,6 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
             .buildPartial();
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(4, collectionIdStateMap__);
-      }
-      if (collectionType_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(7, collectionType_);
       }
       return size;
     }
@@ -361,10 +361,10 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
       }
       emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite other = (emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite) obj;
 
-      if (!internalGetCollectionIdStateMap().equals(
-          other.internalGetCollectionIdStateMap())) return false;
       if (getCollectionType()
           != other.getCollectionType()) return false;
+      if (!internalGetCollectionIdStateMap().equals(
+          other.internalGetCollectionIdStateMap())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -376,12 +376,12 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COLLECTION_TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + getCollectionType();
       if (!internalGetCollectionIdStateMap().getMap().isEmpty()) {
         hash = (37 * hash) + COLLECTION_ID_STATE_MAP_FIELD_NUMBER;
         hash = (53 * hash) + internalGetCollectionIdStateMap().hashCode();
       }
-      hash = (37 * hash) + COLLECTION_TYPE_FIELD_NUMBER;
-      hash = (53 * hash) + getCollectionType();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -535,8 +535,8 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        internalGetMutableCollectionIdStateMap().clear();
         collectionType_ = 0;
+        internalGetMutableCollectionIdStateMap().clear();
         return this;
       }
 
@@ -571,11 +571,11 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
       private void buildPartial0(emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.collectionIdStateMap_ = internalGetCollectionIdStateMap();
-          result.collectionIdStateMap_.makeImmutable();
+          result.collectionType_ = collectionType_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.collectionType_ = collectionType_;
+          result.collectionIdStateMap_ = internalGetCollectionIdStateMap();
+          result.collectionIdStateMap_.makeImmutable();
         }
       }
 
@@ -591,12 +591,12 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
 
       public Builder mergeFrom(emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite other) {
         if (other == emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.getDefaultInstance()) return this;
-        internalGetMutableCollectionIdStateMap().mergeFrom(
-            other.internalGetCollectionIdStateMap());
-        bitField0_ |= 0x00000001;
         if (other.getCollectionType() != 0) {
           setCollectionType(other.getCollectionType());
         }
+        internalGetMutableCollectionIdStateMap().mergeFrom(
+            other.internalGetCollectionIdStateMap());
+        bitField0_ |= 0x00000002;
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -621,20 +621,20 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
               case 0:
                 done = true;
                 break;
+              case 24: {
+                collectionType_ = input.readUInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 24
               case 34: {
                 com.google.protobuf.MapEntry<java.lang.Integer, java.lang.Integer>
                 collectionIdStateMap__ = input.readMessage(
                     CollectionIdStateMapDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
                 internalGetMutableCollectionIdStateMap().getMutableMap().put(
                     collectionIdStateMap__.getKey(), collectionIdStateMap__.getValue());
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 34
-              case 56: {
-                collectionType_ = input.readUInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 56
+              } // case 34
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -651,6 +651,38 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
         return this;
       }
       private int bitField0_;
+
+      private int collectionType_ ;
+      /**
+       * <code>uint32 collection_type = 3;</code>
+       * @return The collectionType.
+       */
+      @java.lang.Override
+      public int getCollectionType() {
+        return collectionType_;
+      }
+      /**
+       * <code>uint32 collection_type = 3;</code>
+       * @param value The collectionType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCollectionType(int value) {
+
+        collectionType_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 collection_type = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCollectionType() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        collectionType_ = 0;
+        onChanged();
+        return this;
+      }
 
       private com.google.protobuf.MapField<
           java.lang.Integer, java.lang.Integer> collectionIdStateMap_;
@@ -671,7 +703,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
         if (!collectionIdStateMap_.isMutable()) {
           collectionIdStateMap_ = collectionIdStateMap_.copy();
         }
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return collectionIdStateMap_;
       }
@@ -778,7 +810,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
         return map.get(key);
       }
       public Builder clearCollectionIdStateMap() {
-        bitField0_ = (bitField0_ & ~0x00000001);
+        bitField0_ = (bitField0_ & ~0x00000002);
         internalGetMutableCollectionIdStateMap().getMutableMap()
             .clear();
         return this;
@@ -799,7 +831,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
       @java.lang.Deprecated
       public java.util.Map<java.lang.Integer, emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState>
           getMutableCollectionIdStateMap() {
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         return internalGetAdaptedCollectionIdStateMapMap(
              internalGetMutableCollectionIdStateMap().getMutableMap());
       }
@@ -813,7 +845,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
 
         internalGetMutableCollectionIdStateMap().getMutableMap()
             .put(key, collectionIdStateMapValueConverter.doBackward(value));
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         return this;
       }
       /**
@@ -824,7 +856,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
         internalGetAdaptedCollectionIdStateMapMap(
             internalGetMutableCollectionIdStateMap().getMutableMap())
                 .putAll(values);
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         return this;
       }
       /**
@@ -833,7 +865,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
       @java.lang.Deprecated
       public java.util.Map<java.lang.Integer, java.lang.Integer>
       getMutableCollectionIdStateMapValue() {
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         return internalGetMutableCollectionIdStateMap().getMutableMap();
       }
       /**
@@ -846,7 +878,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
 
         internalGetMutableCollectionIdStateMap().getMutableMap()
             .put(key, value);
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         return this;
       }
       /**
@@ -856,39 +888,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
           java.util.Map<java.lang.Integer, java.lang.Integer> values) {
         internalGetMutableCollectionIdStateMap().getMutableMap()
             .putAll(values);
-        bitField0_ |= 0x00000001;
-        return this;
-      }
-
-      private int collectionType_ ;
-      /**
-       * <code>uint32 collection_type = 7;</code>
-       * @return The collectionType.
-       */
-      @java.lang.Override
-      public int getCollectionType() {
-        return collectionType_;
-      }
-      /**
-       * <code>uint32 collection_type = 7;</code>
-       * @param value The collectionType to set.
-       * @return This builder for chaining.
-       */
-      public Builder setCollectionType(int value) {
-
-        collectionType_ = value;
         bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 collection_type = 7;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearCollectionType() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        collectionType_ = 0;
-        onChanged();
         return this;
       }
 
@@ -964,9 +964,9 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
     java.lang.String[] descriptorData = {
       "\n\034AranaraCollectionSuite.proto\032\034AranaraC" +
       "ollectionState.proto\"\333\001\n\026AranaraCollecti" +
-      "onSuite\022R\n\027collection_id_state_map\030\004 \003(\013" +
-      "21.AranaraCollectionSuite.CollectionIdSt" +
-      "ateMapEntry\022\027\n\017collection_type\030\007 \001(\r\032T\n\031" +
+      "onSuite\022\027\n\017collection_type\030\003 \001(\r\022R\n\027coll" +
+      "ection_id_state_map\030\004 \003(\01321.AranaraColle" +
+      "ctionSuite.CollectionIdStateMapEntry\032T\n\031" +
       "CollectionIdStateMapEntry\022\013\n\003key\030\001 \001(\r\022&" +
       "\n\005value\030\002 \001(\0162\027.AranaraCollectionState:\002" +
       "8\001B\033\n\031emu.grasscutter.net.protob\006proto3"
@@ -981,7 +981,7 @@ emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionStat
     internal_static_AranaraCollectionSuite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_AranaraCollectionSuite_descriptor,
-        new java.lang.String[] { "CollectionIdStateMap", "CollectionType", });
+        new java.lang.String[] { "CollectionType", "CollectionIdStateMap", });
     internal_static_AranaraCollectionSuite_CollectionIdStateMapEntry_descriptor =
       internal_static_AranaraCollectionSuite_descriptor.getNestedType(0);
     internal_static_AranaraCollectionSuite_CollectionIdStateMapEntry_fieldAccessorTable = new

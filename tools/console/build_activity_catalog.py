@@ -30,7 +30,7 @@ def main():
         })
     target = ROOT / "src/main/resources/activities/catalog.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps({"resourceVersion": "7.1.0", "activities": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    target.write_text(json.dumps({"resourceVersion": "7.3.0", "activities": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Archived {len(rows)} definitions into {target} ({target.stat().st_size} bytes)")
 
 

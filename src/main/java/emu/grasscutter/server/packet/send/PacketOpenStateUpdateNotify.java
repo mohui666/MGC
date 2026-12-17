@@ -7,9 +7,9 @@ import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.OpenStateUpdateNotifyOuterClass.OpenStateUpdateNotify;
 
 /*
-    Must be sent on login for openStates to work
-    Tells the client to update its openStateMap for the keys sent. value is irrelevant
- */
+   Must be sent on login for openStates to work
+   Tells the client to update its openStateMap for the keys sent. value is irrelevant
+*/
 public class PacketOpenStateUpdateNotify extends BasePacket {
 
     public PacketOpenStateUpdateNotify(Player player) {

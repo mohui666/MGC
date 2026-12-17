@@ -25,7 +25,7 @@ public final class CoopProgression {
         Selector(Scene scene,Position position,int uid,int point,Choice choice) {
             super(scene,GADGET,position,new Position(),null,0,0,false);
             playerUid=uid; pointId=point; this.choice=choice;
-            setContent(new GadgetWorktop(this));
+            replaceContent(new GadgetWorktop(this));
             ((GadgetWorktop)getContent()).addWorktopOptions(new int[]{OPTION});
         }
     }

@@ -109,7 +109,7 @@ final class QuestTpsAvatarUnlockTest {
             assertEquals(id, wire.getAvatar().getAvatarId());
             assertEquals(1, wire.getAvatar().getAvatarType());
             assertEquals(20, wire.getAvatar().getPropMapOrThrow(4001).getVal());
-            assertEquals(224001, wire.getAvatar().getTpsWeaponList(0).getItemId());
+            assertEquals(224001, wire.getAvatar().getWeaponList(0).getItemId());
         }
     }
 
@@ -209,7 +209,7 @@ final class QuestTpsAvatarUnlockTest {
                 .map(p -> { try { return TpsEquipChangeNotify.parseFrom(p.getData()); }
                     catch (Exception e) { throw new AssertionError(e); } })
                 .filter(p -> p.getAvatarGuid() == runtime.getGuid()).findFirst().orElseThrow();
-        assertEquals(224002, runtimePacket.getTpsWeaponList(0).getItemId());
+        assertEquals(224002, runtimePacket.getWeaponList(0).getItemId());
 
         var first = TpsWeaponSystem.findOwnedWeapon(player, 224001);
         assertEquals(Retcode.RET_SUCC_VALUE,

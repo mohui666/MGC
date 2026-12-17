@@ -1,9 +1,10 @@
-// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
 syntax = "proto3";
+
 option java_package = "emu.grasscutter.net.proto";
 
+// CmdId: 23078
 message SaveMainCoopRsp {
-  int32 retcode = 4;
-  repeated uint32 save_point_id_list = 6 [packed = true];
+  int32 retcode = 1;
+  repeated uint32 save_point_id_list = 7;
   uint32 id = 8;
 }

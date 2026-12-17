@@ -6,17 +6,20 @@ import emu.grasscutter.net.proto.PersonalSceneJumpRspOuterClass.PersonalSceneJum
 import emu.grasscutter.net.proto.RetcodeOuterClass.Retcode;
 
 public class PacketPersonalSceneJumpRsp extends BasePacket {
-
-    public PacketPersonalSceneJumpRsp(Retcode error) {
+    public PacketPersonalSceneJumpRsp(Retcode retcode) {
         super(PacketOpcodes.PersonalSceneJumpRsp);
-        this.setData(PersonalSceneJumpRsp.newBuilder().setRetcode(error.getNumber()).build());
+        this.setData(PersonalSceneJumpRsp.newBuilder().setRetcode(retcode.getNumber()).build());
     }
+
 
     public PacketPersonalSceneJumpRsp(int sceneId, Position pos) {
         super(PacketOpcodes.PersonalSceneJumpRsp);
 
         PersonalSceneJumpRsp proto =
-                PersonalSceneJumpRsp.newBuilder().setDestSceneId(sceneId).setDestPos(pos.toProto()).build();
+                PersonalSceneJumpRsp.newBuilder()
+                        .setDestSceneId(sceneId)
+                        .setDestPos(pos.toProto())
+                        .build();
 
         this.setData(proto);
     }

@@ -24,7 +24,8 @@ public class HandlerHomeSceneInitFinishReq extends PacketHandler {
                         .sendPacket(
                                 new PacketOtherPlayerEnterOrLeaveHomeNotify(
                                         session.getPlayer(),
-                                        OtherPlayerEnterHomeNotifyOuterClass.OtherPlayerEnterHomeNotify.Reason.Reason_ENTER));
+                                        OtherPlayerEnterHomeNotifyOuterClass
+                                                .OtherPlayerEnterHomeNotify.Reason.Reason_ENTER));
             }
         }
 
@@ -36,6 +37,9 @@ public class HandlerHomeSceneInitFinishReq extends PacketHandler {
                 });
         session.send(new PacketHomeMarkPointNotify(session.getPlayer()));
 
-        session.send(new PacketHomeSceneInitFinishRsp());
+        // The 7.3 client requests a home snapshot. No matching response ID has been verified.
+        if (PacketOpcodes.HomeSceneInitFinishRsp > 0) {
+            session.send(new PacketHomeSceneInitFinishRsp());
+        }
     }
 }

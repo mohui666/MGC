@@ -36,7 +36,7 @@ final class QuestFreeMoonLifecycleTest {
         assertEquals(2f, player.team.getEntity().getGlobalAbilityValues().get("SGV_MoonPhaseLevel"));
         var notice = _TeamMoonPhaseChangeNotify.parseFrom(player.notifications().getFirst().getData());
         assertEquals(20000, notice.getMoonPhaseType());
-        assertEquals(2, notice.getLIAGEGINEPH());
+        assertEquals(2, notice.getMoonPhaseLevel());
         assertTrue(notice.getIsActivateDamseletteFreeMoonPhase());
         assertEquals(7600601, player.state.getQuestId());
         assertEquals(1, player.saves);
@@ -53,7 +53,7 @@ final class QuestFreeMoonLifecycleTest {
         assertEquals(0, after.saves);
         var notice = _TeamMoonPhaseChangeNotify.parseFrom(after.notifications().getFirst().getData());
         assertEquals(20000, notice.getMoonPhaseType());
-        assertEquals(2, notice.getLIAGEGINEPH());
+        assertEquals(2, notice.getMoonPhaseLevel());
         assertFalse(notice.getIsActivateDamseletteFreeMoonPhase());
     }
 
@@ -69,7 +69,7 @@ final class QuestFreeMoonLifecycleTest {
         assertEquals(2, player.saves);
         var notice = _TeamMoonPhaseChangeNotify.parseFrom(player.notifications().getFirst().getData());
         assertEquals(10000, notice.getMoonPhaseType());
-        assertEquals(0, notice.getLIAGEGINEPH());
+        assertEquals(0, notice.getMoonPhaseLevel());
         assertFalse(notice.getIsActivateDamseletteFreeMoonPhase());
         QuestFreeMoonPhase.expire(player, at(4, 1));
         assertEquals(2, player.saves);

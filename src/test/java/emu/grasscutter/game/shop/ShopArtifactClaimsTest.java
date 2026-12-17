@@ -72,9 +72,9 @@ class ShopArtifactClaimsTest {
         restore.add(() -> { try { serverField.set(null, previousServer); } catch (IllegalAccessException e) { throw new AssertionError(e); } });
         token = ShopSearch.issue(owner);
         app = Javalin.create();
-        new ShopSearch().applyRoutes(app);
+        new ShopSearch().applyRoutes(app.unsafe.routes);
         // A second installation on the same handle must only keep the existing routes.
-        new ShopSearch().applyRoutes(app);
+        new ShopSearch().applyRoutes(app.unsafe.routes);
         app.start("127.0.0.1", 0);
     }
 

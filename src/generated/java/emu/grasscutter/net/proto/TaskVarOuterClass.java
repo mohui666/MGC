@@ -31,27 +31,27 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>repeated int32 value_list = 3 [packed = true];</code>
+     * <code>uint32 key = 8;</code>
+     * @return The key.
+     */
+    int getKey();
+
+    /**
+     * <code>repeated int32 value_list = 14;</code>
      * @return A list containing the valueList.
      */
     java.util.List<java.lang.Integer> getValueListList();
     /**
-     * <code>repeated int32 value_list = 3 [packed = true];</code>
+     * <code>repeated int32 value_list = 14;</code>
      * @return The count of valueList.
      */
     int getValueListCount();
     /**
-     * <code>repeated int32 value_list = 3 [packed = true];</code>
+     * <code>repeated int32 value_list = 14;</code>
      * @param index The index of the element to return.
      * @return The valueList at the given index.
      */
     int getValueList(int index);
-
-    /**
-     * <code>uint32 key = 14;</code>
-     * @return The key.
-     */
-    int getKey();
   }
   /**
    * Protobuf type {@code TaskVar}
@@ -96,12 +96,23 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
               emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.class, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder.class);
     }
 
-    public static final int VALUE_LIST_FIELD_NUMBER = 3;
+    public static final int KEY_FIELD_NUMBER = 8;
+    private int key_ = 0;
+    /**
+     * <code>uint32 key = 8;</code>
+     * @return The key.
+     */
+    @java.lang.Override
+    public int getKey() {
+      return key_;
+    }
+
+    public static final int VALUE_LIST_FIELD_NUMBER = 14;
     @SuppressWarnings("serial")
     private com.google.protobuf.Internal.IntList valueList_ =
         emptyIntList();
     /**
-     * <code>repeated int32 value_list = 3 [packed = true];</code>
+     * <code>repeated int32 value_list = 14;</code>
      * @return A list containing the valueList.
      */
     @java.lang.Override
@@ -110,14 +121,14 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       return valueList_;
     }
     /**
-     * <code>repeated int32 value_list = 3 [packed = true];</code>
+     * <code>repeated int32 value_list = 14;</code>
      * @return The count of valueList.
      */
     public int getValueListCount() {
       return valueList_.size();
     }
     /**
-     * <code>repeated int32 value_list = 3 [packed = true];</code>
+     * <code>repeated int32 value_list = 14;</code>
      * @param index The index of the element to return.
      * @return The valueList at the given index.
      */
@@ -125,17 +136,6 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       return valueList_.getInt(index);
     }
     private int valueListMemoizedSerializedSize = -1;
-
-    public static final int KEY_FIELD_NUMBER = 14;
-    private int key_ = 0;
-    /**
-     * <code>uint32 key = 14;</code>
-     * @return The key.
-     */
-    @java.lang.Override
-    public int getKey() {
-      return key_;
-    }
 
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
@@ -152,20 +152,24 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       getSerializedSize();
+      if (key_ != 0) {
+        output.writeUInt32(8, key_);
+      }
       if (getValueListList().size() > 0) {
-        output.writeUInt32NoTag(26);
+        output.writeUInt32NoTag(114);
         output.writeUInt32NoTag(valueListMemoizedSerializedSize);
       }
       for (int i = 0; i < valueList_.size(); i++) {
         output.writeInt32NoTag(valueList_.getInt(i));
       }
-      if (key_ != 0) {
-        output.writeUInt32(14, key_);
-      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
+      if (key_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(8, key_);
+      }
       {
         int dataSize = 0;
         for (int i = 0; i < valueList_.size(); i++) {
@@ -179,10 +183,6 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
               .computeInt32SizeNoTag(dataSize);
         }
         valueListMemoizedSerializedSize = dataSize;
-      }
-      if (key_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(14, key_);
       }
       return size;
     }
@@ -208,10 +208,10 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       }
       emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar other = (emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar) obj;
 
-      if (!getValueListList()
-          .equals(other.getValueListList())) return false;
       if (getKey()
           != other.getKey()) return false;
+      if (!getValueListList()
+          .equals(other.getValueListList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -223,12 +223,12 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + KEY_FIELD_NUMBER;
+      hash = (53 * hash) + getKey();
       if (getValueListCount() > 0) {
         hash = (37 * hash) + VALUE_LIST_FIELD_NUMBER;
         hash = (53 * hash) + getValueListList().hashCode();
       }
-      hash = (37 * hash) + KEY_FIELD_NUMBER;
-      hash = (53 * hash) + getKey();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -360,8 +360,8 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        valueList_ = emptyIntList();
         key_ = 0;
+        valueList_ = emptyIntList();
         return this;
       }
 
@@ -396,11 +396,11 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       private void buildPartial0(emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          valueList_.makeImmutable();
-          result.valueList_ = valueList_;
+          result.key_ = key_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.key_ = key_;
+          valueList_.makeImmutable();
+          result.valueList_ = valueList_;
         }
       }
 
@@ -416,19 +416,19 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
 
       public Builder mergeFrom(emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar other) {
         if (other == emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.getDefaultInstance()) return this;
+        if (other.getKey() != 0) {
+          setKey(other.getKey());
+        }
         if (!other.valueList_.isEmpty()) {
           if (valueList_.isEmpty()) {
             valueList_ = other.valueList_;
             valueList_.makeImmutable();
-            bitField0_ |= 0x00000001;
+            bitField0_ |= 0x00000002;
           } else {
             ensureValueListIsMutable();
             valueList_.addAll(other.valueList_);
           }
           onChanged();
-        }
-        if (other.getKey() != 0) {
-          setKey(other.getKey());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -454,13 +454,18 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
               case 0:
                 done = true;
                 break;
-              case 24: {
+              case 64: {
+                key_ = input.readUInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 64
+              case 112: {
                 int v = input.readInt32();
                 ensureValueListIsMutable();
                 valueList_.addInt(v);
                 break;
-              } // case 24
-              case 26: {
+              } // case 112
+              case 114: {
                 int length = input.readRawVarint32();
                 int limit = input.pushLimit(length);
                 ensureValueListIsMutable();
@@ -469,12 +474,7 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
                 }
                 input.popLimit(limit);
                 break;
-              } // case 26
-              case 112: {
-                key_ = input.readUInt32();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 112
+              } // case 114
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -492,15 +492,47 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       }
       private int bitField0_;
 
+      private int key_ ;
+      /**
+       * <code>uint32 key = 8;</code>
+       * @return The key.
+       */
+      @java.lang.Override
+      public int getKey() {
+        return key_;
+      }
+      /**
+       * <code>uint32 key = 8;</code>
+       * @param value The key to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKey(int value) {
+
+        key_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 key = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKey() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        key_ = 0;
+        onChanged();
+        return this;
+      }
+
       private com.google.protobuf.Internal.IntList valueList_ = emptyIntList();
       private void ensureValueListIsMutable() {
         if (!valueList_.isModifiable()) {
           valueList_ = makeMutableCopy(valueList_);
         }
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
       }
       /**
-       * <code>repeated int32 value_list = 3 [packed = true];</code>
+       * <code>repeated int32 value_list = 14;</code>
        * @return A list containing the valueList.
        */
       public java.util.List<java.lang.Integer>
@@ -509,14 +541,14 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
         return valueList_;
       }
       /**
-       * <code>repeated int32 value_list = 3 [packed = true];</code>
+       * <code>repeated int32 value_list = 14;</code>
        * @return The count of valueList.
        */
       public int getValueListCount() {
         return valueList_.size();
       }
       /**
-       * <code>repeated int32 value_list = 3 [packed = true];</code>
+       * <code>repeated int32 value_list = 14;</code>
        * @param index The index of the element to return.
        * @return The valueList at the given index.
        */
@@ -524,7 +556,7 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
         return valueList_.getInt(index);
       }
       /**
-       * <code>repeated int32 value_list = 3 [packed = true];</code>
+       * <code>repeated int32 value_list = 14;</code>
        * @param index The index to set the value at.
        * @param value The valueList to set.
        * @return This builder for chaining.
@@ -534,12 +566,12 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
 
         ensureValueListIsMutable();
         valueList_.setInt(index, value);
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 value_list = 3 [packed = true];</code>
+       * <code>repeated int32 value_list = 14;</code>
        * @param value The valueList to add.
        * @return This builder for chaining.
        */
@@ -547,12 +579,12 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
 
         ensureValueListIsMutable();
         valueList_.addInt(value);
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 value_list = 3 [packed = true];</code>
+       * <code>repeated int32 value_list = 14;</code>
        * @param values The valueList to add.
        * @return This builder for chaining.
        */
@@ -561,49 +593,17 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
         ensureValueListIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
             values, valueList_);
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>repeated int32 value_list = 3 [packed = true];</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearValueList() {
-        valueList_ = emptyIntList();
-        bitField0_ = (bitField0_ & ~0x00000001);
-        onChanged();
-        return this;
-      }
-
-      private int key_ ;
-      /**
-       * <code>uint32 key = 14;</code>
-       * @return The key.
-       */
-      @java.lang.Override
-      public int getKey() {
-        return key_;
-      }
-      /**
-       * <code>uint32 key = 14;</code>
-       * @param value The key to set.
-       * @return This builder for chaining.
-       */
-      public Builder setKey(int value) {
-
-        key_ = value;
         bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 key = 14;</code>
+       * <code>repeated int32 value_list = 14;</code>
        * @return This builder for chaining.
        */
-      public Builder clearKey() {
+      public Builder clearValueList() {
+        valueList_ = emptyIntList();
         bitField0_ = (bitField0_ & ~0x00000002);
-        key_ = 0;
         onChanged();
         return this;
       }
@@ -673,9 +673,9 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\rTaskVar.proto\".\n\007TaskVar\022\026\n\nvalue_list" +
-      "\030\003 \003(\005B\002\020\001\022\013\n\003key\030\016 \001(\rB\033\n\031emu.grasscutt" +
-      "er.net.protob\006proto3"
+      "\n\rTaskVar.proto\"*\n\007TaskVar\022\013\n\003key\030\010 \001(\r\022" +
+      "\022\n\nvalue_list\030\016 \003(\005B\033\n\031emu.grasscutter.n" +
+      "et.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -686,7 +686,7 @@ public final class TaskVarOuterClass extends com.google.protobuf.GeneratedFile {
     internal_static_TaskVar_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_TaskVar_descriptor,
-        new java.lang.String[] { "ValueList", "Key", });
+        new java.lang.String[] { "Key", "ValueList", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

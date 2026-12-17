@@ -18,7 +18,16 @@ class ActivityArchiveTest {
     Path file;
     List<ActivityConfigItem> bundled;
 
+    private final java.util.Map<Integer, ActivityData> savedActivities = new java.util.HashMap<>();
+
+    @AfterEach void restore() {
+        ActivityManager.applyArchiveConfig(5244, null);
+        GameData.getActivityDataMap().clear();
+        GameData.getActivityDataMap().putAll(savedActivities);
+    }
+
     @BeforeEach void load() throws Exception {
+        savedActivities.putAll(GameData.getActivityDataMap());
         var stream = FileUtils.readResourceAsStream("/activities/catalog.json");
         var catalog = JsonParser.parseString(new String(stream.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
         stream.close();

@@ -9,7 +9,7 @@ import java.util.*;
 
 /** Local original-file event packages. Filesystem I/O is kept off the game logic thread. */
 final class WebConsoleActivityAssets {
-    private static final Path ROOT = Path.of("local/activity-assets/7.2.0").toAbsolutePath().normalize();
+    private static final Path ROOT = Path.of("local/activity-assets/7.3.0").toAbsolutePath().normalize();
     private static final Map<Integer, String> RESTORES = new java.util.concurrent.ConcurrentHashMap<>();
 
     static Path inside(Path root, String relative) {
@@ -29,7 +29,7 @@ final class WebConsoleActivityAssets {
         if (!Files.isRegularFile(path)) throw new IllegalArgumentException("此活动尚未保存资源包。");
         var pack = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
         if (pack.get("formatVersion").getAsInt() != 1 || pack.get("activityId").getAsInt() != id
-                || !pack.get("resourceVersion").getAsString().equals("7.2.0"))
+                || !pack.get("resourceVersion").getAsString().equals("7.3.0"))
             throw new IllegalArgumentException("活动包版本或 ID 不匹配。");
         return pack;
     }
@@ -58,7 +58,7 @@ final class WebConsoleActivityAssets {
         result.put("unmappedRoots", pack.getAsJsonArray("unmappedRoots").size());
         result.put("matchedAssetCount", pack.get("matchedAssetCount").getAsInt());
         result.put("directory", packagePath(id).getParent().toString());
-        result.put("resourceVersion", "7.2.0");
+        result.put("resourceVersion", "7.3.0");
         var job = RESTORES.get(id);
         if (job != null) {
             var path = ROOT.resolve("restore-" + job + ".json");
@@ -73,15 +73,15 @@ final class WebConsoleActivityAssets {
         if (Files.exists(packagePath(id))) pack = read(id);
         else {
             pack = new JsonObject();
-            pack.addProperty("formatVersion", 1); pack.addProperty("activityId", id); pack.addProperty("resourceVersion", "7.2.0");
+            pack.addProperty("formatVersion", 1); pack.addProperty("activityId", id); pack.addProperty("resourceVersion", "7.3.0");
             pack.addProperty("name", snapshot.get("name").getAsString()); pack.addProperty("coverage", "metadata-only");
             pack.addProperty("matchedAssetCount", 0);
             for (var key : List.of("files", "unresolvedDependencies", "unmappedRoots")) pack.add(key, new JsonArray());
         }
         var environment = JsonParser.parseString(Files.readString(Path.of("local/environment.json"))).getAsJsonObject();
         var game = Path.of(environment.get("gameDirectory").getAsString()).toAbsolutePath().normalize();
-        if (!Files.readString(game.resolve("config.ini")).matches("(?s).*game_version\\s*=\\s*7\\.2\\.0(?:\\s|$).*"))
-            throw new IllegalArgumentException("保存活动包需要相同的 7.2.0 客户端。");
+        if (!Files.readString(game.resolve("config.ini")).matches("(?s).*game_version\\s*=\\s*7\\.3\\.0(?:\\s|$).*"))
+            throw new IllegalArgumentException("保存活动包需要相同的 7.3.0 客户端。");
         for (var element : pack.getAsJsonArray("files")) {
             var row = element.getAsJsonObject();
             String kind = row.get("kind").getAsString();
@@ -107,7 +107,7 @@ final class WebConsoleActivityAssets {
     static void loadSettings(int id) throws IOException {
         var pack = read(id);
         var input = new JsonObject();
-        input.addProperty("formatVersion", 1); input.addProperty("resourceVersion", "7.2.0");
+        input.addProperty("formatVersion", 1); input.addProperty("resourceVersion", "7.3.0");
         var rows = new JsonArray(); rows.add(pack.get("settings")); input.add("activities", rows);
         ActivityArchive.importPack(input.toString());
     }

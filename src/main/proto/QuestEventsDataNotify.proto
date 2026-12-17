@@ -1,4 +1,4 @@
-// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
+// MGC local API only. No confirmed 7.3 wire mapping or active command.
 syntax = "proto3";
 option java_package = "emu.grasscutter.net.proto";
 import "QuestEventsData.proto";

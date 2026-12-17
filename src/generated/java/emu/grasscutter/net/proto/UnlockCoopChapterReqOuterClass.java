@@ -31,12 +31,16 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>uint32 chapter_id = 15;</code>
+     * <code>uint32 chapter_id = 1;</code>
      * @return The chapterId.
      */
     int getChapterId();
   }
   /**
+   * <pre>
+   * CmdId: 24378
+   * </pre>
+   *
    * Protobuf type {@code UnlockCoopChapterReq}
    */
   public static final class UnlockCoopChapterReq extends
@@ -78,10 +82,10 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
               emu.grasscutter.net.proto.UnlockCoopChapterReqOuterClass.UnlockCoopChapterReq.class, emu.grasscutter.net.proto.UnlockCoopChapterReqOuterClass.UnlockCoopChapterReq.Builder.class);
     }
 
-    public static final int CHAPTER_ID_FIELD_NUMBER = 15;
+    public static final int CHAPTER_ID_FIELD_NUMBER = 1;
     private int chapterId_ = 0;
     /**
-     * <code>uint32 chapter_id = 15;</code>
+     * <code>uint32 chapter_id = 1;</code>
      * @return The chapterId.
      */
     @java.lang.Override
@@ -104,7 +108,7 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       if (chapterId_ != 0) {
-        output.writeUInt32(15, chapterId_);
+        output.writeUInt32(1, chapterId_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -112,7 +116,7 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
       int size = 0;
       if (chapterId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(15, chapterId_);
+          .computeUInt32Size(1, chapterId_);
       }
       return size;
     }
@@ -251,6 +255,10 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 24378
+     * </pre>
+     *
      * Protobuf type {@code UnlockCoopChapterReq}
      */
     public static final class Builder extends
@@ -362,11 +370,11 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
               case 0:
                 done = true;
                 break;
-              case 120: {
+              case 8: {
                 chapterId_ = input.readUInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 120
+              } // case 8
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -386,7 +394,7 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
 
       private int chapterId_ ;
       /**
-       * <code>uint32 chapter_id = 15;</code>
+       * <code>uint32 chapter_id = 1;</code>
        * @return The chapterId.
        */
       @java.lang.Override
@@ -394,7 +402,7 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
         return chapterId_;
       }
       /**
-       * <code>uint32 chapter_id = 15;</code>
+       * <code>uint32 chapter_id = 1;</code>
        * @param value The chapterId to set.
        * @return This builder for chaining.
        */
@@ -406,7 +414,7 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
         return this;
       }
       /**
-       * <code>uint32 chapter_id = 15;</code>
+       * <code>uint32 chapter_id = 1;</code>
        * @return This builder for chaining.
        */
       public Builder clearChapterId() {
@@ -482,7 +490,7 @@ public final class UnlockCoopChapterReqOuterClass extends com.google.protobuf.Ge
   static {
     java.lang.String[] descriptorData = {
       "\n\032UnlockCoopChapterReq.proto\"*\n\024UnlockCo" +
-      "opChapterReq\022\022\n\nchapter_id\030\017 \001(\rB\033\n\031emu." +
+      "opChapterReq\022\022\n\nchapter_id\030\001 \001(\rB\033\n\031emu." +
       "grasscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor

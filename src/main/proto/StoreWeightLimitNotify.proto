@@ -4,13 +4,14 @@ option java_package = "emu.grasscutter.net.proto";
 
 import "StoreType.proto";
 
+// CmdId: 8714
 message StoreWeightLimitNotify {
-  uint32 CDHAIJGOKFC = 20000;
-  uint32 DKIEKFJMMIH = 20001;
-  uint32 OAJHCKBKFPP = 20002;
-  uint32 reliquary_count_limit = 20003;
-  uint32 KADABCKKMGA = 20004;
-  StoreType store_type = 6;
-  uint32 _beyond_hall_facility_count_limit = 20005;
+  uint32 weapon_count_limit = 1;
   uint32 weight_limit = 2;
+  uint32 _beyond_hall_facility_count_limit = 3;
+  uint32 material_count_limit = 8;
+  uint32 furniture_count_limit = 9;
+  uint32 reliquary_count_limit = 11;
+  StoreType store_type = 12;
+  uint32 item_count_limit = 14;
 }

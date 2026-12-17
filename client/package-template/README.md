@@ -1,5 +1,7 @@
 # MGC 7.2 一键连接包模板
 
+> 此模板仅适用于旧版 7.2。新版 7.3 尚未验证连接兼容性，请勿套用旧版文件。
+
 配合完整的国服 Windows 7.2.0 客户端使用。此目录保留连接器源码；DLL 按 [客户端说明](../README.md) 编译。
 
 1. 将本目录复制为分发文件夹，把编译生成的 `ext.dll`、`client/tools/patch_game.ps1`、`client/tools/game_path.ps1` 放入同一文件夹。

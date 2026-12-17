@@ -15,7 +15,7 @@ import emu.grasscutter.server.http.Router;
 import emu.grasscutter.server.game.GameSessionManager;
 import emu.grasscutter.utils.FileUtils;
 import emu.grasscutter.utils.JsonUtils;
-import io.javalin.Javalin;
+import io.javalin.config.RoutesConfig;
 import io.javalin.http.Context;
 import io.javalin.http.ForbiddenResponse;
 import java.net.InetAddress;
@@ -28,8 +28,8 @@ import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
 /**
- * The browser console at /console: live log, online players and console commands. Requires
- * explicit opt-in and a non-blank {@code server.http.webConsole.password}.
+ * The browser console at /console: live log, online players and console commands. Requires explicit
+ * opt-in and a non-blank {@code server.http.webConsole.password}.
  *
  * <p>Server metrics come from the existing public /api/status endpoint; everything here needs a
  * session token.
@@ -41,7 +41,7 @@ public final class WebConsoleHandler implements Router {
     private final WebConsoleAuth auth = new WebConsoleAuth(options);
 
     @Override
-    public void applyRoutes(Javalin javalin) {
+    public void applyRoutes(RoutesConfig routes) {
         if (!options.enabled) return;
 
         if (options.effectivePassword() == null) {
@@ -55,40 +55,40 @@ public final class WebConsoleHandler implements Router {
         WebConsoleLog.install();
 
         if (options.localOnly) {
-            javalin.before("/console", WebConsoleHandler::requireLoopback);
-            javalin.before("/console/*", WebConsoleHandler::requireLoopback);
+            routes.before("/console", WebConsoleHandler::requireLoopback);
+            routes.before("/console/*", WebConsoleHandler::requireLoopback);
         }
 
-        javalin.get("/console", this::page);
-        javalin.get("/console/assets/gacha-placeholder.png", ctx -> {
+        routes.get("/console", this::page);
+        routes.get("/console/assets/gacha-placeholder.png", ctx -> {
             try (var stream = FileUtils.readResourceAsStream("/html/gacha-placeholder.png")) {
                 ctx.contentType("image/png");
                 ctx.result(stream.readAllBytes());
             }
         });
-        javalin.post("/console/api/login", this::login);
-        javalin.post("/console/api/logout", this::logout);
-        javalin.get("/console/api/logs", this::logs);
-        javalin.get("/console/api/players", this::players);
-        javalin.get("/console/api/items", this::items);
-        javalin.post("/console/api/items/give", this::giveItem);
-        javalin.get("/console/api/monsters", this::monsters);
-        javalin.post("/console/api/monsters/spawn", this::spawnMonster);
-        javalin.get("/console/api/entities", this::entities);
-        javalin.post("/console/api/entities/spawn", this::spawnEntity);
-        javalin.get("/console/api/artifacts", this::artifacts);
-        javalin.post("/console/api/artifacts/preview", ctx -> artifactAction(ctx, false));
-        javalin.post("/console/api/artifacts/give", ctx -> artifactAction(ctx, true));
-        javalin.get("/console/api/gacha", this::gacha);
-        javalin.post("/console/api/gacha/select", this::selectGacha);
-        javalin.get("/console/api/player-tools", this::playerTools);
-        javalin.post("/console/api/player-tools/action", this::playerAction);
-        javalin.get("/console/api/recharge", ctx -> {
+        routes.post("/console/api/login", this::login);
+        routes.post("/console/api/logout", this::logout);
+        routes.get("/console/api/logs", this::logs);
+        routes.get("/console/api/players", this::players);
+        routes.get("/console/api/items", this::items);
+        routes.post("/console/api/items/give", this::giveItem);
+        routes.get("/console/api/monsters", this::monsters);
+        routes.post("/console/api/monsters/spawn", this::spawnMonster);
+        routes.get("/console/api/entities", this::entities);
+        routes.post("/console/api/entities/spawn", this::spawnEntity);
+        routes.get("/console/api/artifacts", this::artifacts);
+        routes.post("/console/api/artifacts/preview", ctx -> artifactAction(ctx, false));
+        routes.post("/console/api/artifacts/give", ctx -> artifactAction(ctx, true));
+        routes.get("/console/api/gacha", this::gacha);
+        routes.post("/console/api/gacha/select", this::selectGacha);
+        routes.get("/console/api/player-tools", this::playerTools);
+        routes.post("/console/api/player-tools/action", this::playerAction);
+        routes.get("/console/api/recharge", ctx -> {
             if (!authorized(ctx)) return;
             json(ctx,200,Map.of("enabled",emu.grasscutter.config.Configuration.GAME_OPTIONS.localRecharge,
                     "products",emu.grasscutter.game.shop.LocalRecharge.products()));
         });
-        javalin.post("/console/api/recharge", ctx -> {
+        routes.post("/console/api/recharge", ctx -> {
             if (!authorized(ctx)) return;
             final com.google.gson.JsonObject request;
             try { request = JsonParser.parseString(ctx.body()).getAsJsonObject(); }
@@ -100,14 +100,14 @@ public final class WebConsoleHandler implements Router {
                 return emu.grasscutter.game.shop.LocalRecharge.purchase(WebConsolePlayerTools.player(uid),product,order);
             });
         });
-        javalin.get("/console/api/activities", this::activities);
-        javalin.get("/console/api/activities/detail", this::activityDetail);
-        javalin.get("/console/api/activities/export", this::exportActivities);
-        javalin.post("/console/api/activities/import", this::importActivities);
-        javalin.post("/console/api/activities/action", this::activityAction);
-        javalin.get("/console/api/activities/assets", this::activityAssets);
-        javalin.post("/console/api/activities/assets/action", this::activityAssetAction);
-        javalin.post("/console/api/command", this::command);
+        routes.get("/console/api/activities", this::activities);
+        routes.get("/console/api/activities/detail", this::activityDetail);
+        routes.get("/console/api/activities/export", this::exportActivities);
+        routes.post("/console/api/activities/import", this::importActivities);
+        routes.post("/console/api/activities/action", this::activityAction);
+        routes.get("/console/api/activities/assets", this::activityAssets);
+        routes.post("/console/api/activities/assets/action", this::activityAssetAction);
+        routes.post("/console/api/command", this::command);
     }
 
     private static void requireLoopback(Context ctx) throws java.net.UnknownHostException {
@@ -194,16 +194,15 @@ public final class WebConsoleHandler implements Router {
                         ? List.of()
                         : gameServer.getPlayers().values().stream()
                                 .sorted(Comparator.comparingInt(p -> p.getUid()))
-                                .map(
-                                        p -> {
-                                            Map<String, Object> row = new LinkedHashMap<>();
-                                            row.put("uid", p.getUid());
-                                            row.put("nickname", p.getNickname());
-                                            row.put("level", p.getLevel());
-                                            row.put("worldLevel", p.getWorldLevel());
-                                            row.put("sceneId", p.getSceneId());
-                                            return row;
-                                        })
+                                .map(p -> {
+                                    Map<String, Object> row = new LinkedHashMap<>();
+                                    row.put("uid", p.getUid());
+                                    row.put("nickname", p.getNickname());
+                                    row.put("level", p.getLevel());
+                                    row.put("worldLevel", p.getWorldLevel());
+                                    row.put("sceneId", p.getSceneId());
+                                    return row;
+                                })
                                 .toList();
         json(ctx, 200, Map.of("players", players));
     }
@@ -427,7 +426,7 @@ public final class WebConsoleHandler implements Router {
 
     private void exportActivities(Context ctx) {
         if (!authorized(ctx)) return;
-        ctx.header("Content-Disposition", "attachment; filename=astaps-activities-7.2.json");
+        ctx.header("Content-Disposition", "attachment; filename=astaps-activities-7.3.json");
         logicAction(ctx, "导出活动档案", ActivityArchive::exportPack);
     }
 

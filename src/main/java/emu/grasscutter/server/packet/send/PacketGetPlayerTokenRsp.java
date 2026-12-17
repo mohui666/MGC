@@ -9,14 +9,7 @@ import emu.grasscutter.net.proto.StopServerInfoOuterClass.StopServerInfo;
 import emu.grasscutter.server.game.GameSession;
 import emu.grasscutter.utils.Crypto;
 
-/**
- * GetPlayerTokenRsp for 7.0 (CmdId 6000).
- *
- * <p>Built from the regenerated proto rather than hand-packed. It was hand-packed for a while
- * because the tree had no 7.0 protos and the 6.7 generated class would have silently serialised 6.7
- * field numbers - `token` at 496, which is really `birthday`, and `sign` at 1477, which is really
- * `client_ip_str`. That is why the client received neither and the handshake never completed.
- */
+/** Build login replies using the generated GetPlayerTokenRsp schema. */
 public class PacketGetPlayerTokenRsp extends BasePacket {
 
     /** No key exchange: the seed travels in the clear, the old pre-RSA way. */
@@ -34,18 +27,18 @@ public class PacketGetPlayerTokenRsp extends BasePacket {
         this.setUseDispatchKey(true);
 
         var packet =
-            GetPlayerTokenRsp.newBuilder()
-                .setUid(session.getPlayer() != null ? session.getPlayer().getUid() : 0)
-                .setRetcode(Retcode.RET_STOP_SERVER_VALUE)
-                .setMsg(message)
-                .setStopServer(
-                    StopServerInfo.newBuilder()
-                        .setContentMsg(message)
-                        .setStopBeginTime(0)
-                        .setStopEndTime(Integer.MAX_VALUE)
-                        .build())
-                .setCountryCode("US")
-                .build();
+                GetPlayerTokenRsp.newBuilder()
+                        .setUid(session.getPlayer() != null ? session.getPlayer().getUid() : 0)
+                        .setRetcode(Retcode.RET_STOP_SERVER_VALUE)
+                        .setMsg(message)
+                        .setStopServer(
+                                StopServerInfo.newBuilder()
+                                        .setContentMsg(message)
+                                        .setStopBeginTime(0)
+                                        .setStopEndTime(Integer.MAX_VALUE)
+                                        .build())
+                        .setCountryCode("US")
+                        .build();
 
         this.setData(packet.toByteArray());
     }
@@ -56,11 +49,11 @@ public class PacketGetPlayerTokenRsp extends BasePacket {
         this.setUseDispatchKey(true);
 
         var packet =
-            GetPlayerTokenRsp.newBuilder()
-                .setUid(session.getPlayer() != null ? session.getPlayer().getUid() : 0)
-                .setRetcode(retcode.getNumber())
-                .setCountryCode("US")
-                .build();
+                GetPlayerTokenRsp.newBuilder()
+                        .setUid(session.getPlayer() != null ? session.getPlayer().getUid() : 0)
+                        .setRetcode(retcode.getNumber())
+                        .setCountryCode("US")
+                        .build();
 
         this.setData(packet.toByteArray());
     }
@@ -101,7 +94,8 @@ public class PacketGetPlayerTokenRsp extends BasePacket {
         if (blackEndTime > 0) {
             p.setBlackUidEndTime(blackEndTime);
         } else if (retcode == 21) {
-            // For a permanent ban use a far-future timestamp (2035) so the client does not hit a parse
+            // For a permanent ban use a far-future timestamp (2035) so the client does not hit a
+            // parse
             // error on an empty one.
             p.setBlackUidEndTime(2051193600);
         }
@@ -115,7 +109,8 @@ public class PacketGetPlayerTokenRsp extends BasePacket {
         var player = session.getPlayer();
         if (player != null) {
             p.setUid(player.getUid());
-            p.setIsProficientPlayer(player.getNickname() != null && !player.getNickname().isEmpty());
+            p.setIsProficientPlayer(
+                    player.getNickname() != null && !player.getNickname().isEmpty());
         }
 
         p.setAccountType(1)

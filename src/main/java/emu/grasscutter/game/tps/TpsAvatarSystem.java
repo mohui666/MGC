@@ -36,6 +36,8 @@ public final class TpsAvatarSystem {
 
     private TpsAvatarSystem() {}
 
+    public static final int BASE_STAMINA = 20_000;
+
     public static boolean isTpsAvatar(int avatarId) {
         return avatarId == TPS_AVATAR_MALE || avatarId == TPS_AVATAR_FEMALE;
     }
@@ -112,7 +114,8 @@ public final class TpsAvatarSystem {
         int trialAvatarId = getTrialAvatarId(player);
         if (trialAvatarId == 0) return null;
         return new DungeonTrialTeam(
-                new ArrayList<>(List.of(trialAvatarId)), GrantReason.GRANT_REASON_BY_TRIAL_AVATAR_ACTIVITY);
+                new ArrayList<>(List.of(trialAvatarId)),
+                GrantReason.GRANT_REASON_BY_TRIAL_AVATAR_ACTIVITY);
     }
 
     /**

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+// CmdId: 23804
+message GetReliquaryPurchaseReq {
+  uint32 config_id = 3;
+  repeated uint32 append_prop_type_list = 4;
+  uint32 reliquary_type = 12;
+  uint32 schedule_id = 14;
+  uint32 main_prop_type = 15;
+}

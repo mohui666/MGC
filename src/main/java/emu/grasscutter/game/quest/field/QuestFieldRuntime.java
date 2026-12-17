@@ -25,7 +25,7 @@ public final class QuestFieldRuntime {
         Controller(Scene scene,Position position,int uid,Kind kind,int binding) {
             super(scene,WORKTOP,position,new Position(),null,0,0,false);
             this.uid=uid;this.kind=kind;this.binding=binding;
-            setContent(new GadgetWorktop(this));((GadgetWorktop)getContent()).addWorktopOptions(new int[]{OPTION});
+            replaceContent(new GadgetWorktop(this));((GadgetWorktop)getContent()).addWorktopOptions(new int[]{OPTION});
         }
     }
     private static final class Compass extends EntityGadget {

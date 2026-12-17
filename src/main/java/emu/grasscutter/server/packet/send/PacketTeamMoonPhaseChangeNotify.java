@@ -35,7 +35,7 @@ public final class PacketTeamMoonPhaseChangeNotify extends BasePacket {
                         .setMoonPhaseType(moonPhaseType)
                         // Native BONCOMALOOM.BCGFNPJMKPH at RVA 0x9477D00 copies field 4
                         // into currentLevel; the descriptor's field-1 name is incorrect.
-                        .setLIAGEGINEPH(moonsignLevel)
+                        .setMoonPhaseLevel(moonsignLevel)
                         .setIsActivateDamseletteFreeMoonPhase(activatedFreeMoonPhase));
     }
 }

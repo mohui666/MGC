@@ -31,30 +31,34 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     java.util.List<emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar> 
         getTaskVarListList();
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar getTaskVarList(int index);
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     int getTaskVarListCount();
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     java.util.List<? extends emu.grasscutter.net.proto.TaskVarOuterClass.TaskVarOrBuilder> 
         getTaskVarListOrBuilderList();
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     emu.grasscutter.net.proto.TaskVarOuterClass.TaskVarOrBuilder getTaskVarListOrBuilder(
         int index);
   }
   /**
+   * <pre>
+   * CmdId: 24575
+   * </pre>
+   *
    * Protobuf type {@code TaskVarNotify}
    */
   public static final class TaskVarNotify extends
@@ -97,18 +101,18 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
               emu.grasscutter.net.proto.TaskVarNotifyOuterClass.TaskVarNotify.class, emu.grasscutter.net.proto.TaskVarNotifyOuterClass.TaskVarNotify.Builder.class);
     }
 
-    public static final int TASK_VAR_LIST_FIELD_NUMBER = 6;
+    public static final int TASK_VAR_LIST_FIELD_NUMBER = 15;
     @SuppressWarnings("serial")
     private java.util.List<emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar> taskVarList_;
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     @java.lang.Override
     public java.util.List<emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar> getTaskVarListList() {
       return taskVarList_;
     }
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     @java.lang.Override
     public java.util.List<? extends emu.grasscutter.net.proto.TaskVarOuterClass.TaskVarOrBuilder> 
@@ -116,21 +120,21 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
       return taskVarList_;
     }
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     @java.lang.Override
     public int getTaskVarListCount() {
       return taskVarList_.size();
     }
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar getTaskVarList(int index) {
       return taskVarList_.get(index);
     }
     /**
-     * <code>repeated .TaskVar task_var_list = 6;</code>
+     * <code>repeated .TaskVar task_var_list = 15;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.TaskVarOuterClass.TaskVarOrBuilder getTaskVarListOrBuilder(
@@ -153,7 +157,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       for (int i = 0; i < taskVarList_.size(); i++) {
-        output.writeMessage(6, taskVarList_.get(i));
+        output.writeMessage(15, taskVarList_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -307,6 +311,10 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 24575
+     * </pre>
+     *
      * Protobuf type {@code TaskVarNotify}
      */
     public static final class Builder extends
@@ -457,7 +465,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
               case 0:
                 done = true;
                 break;
-              case 50: {
+              case 122: {
                 emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar m =
                     input.readMessage(
                         emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.parser(),
@@ -469,7 +477,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
                   taskVarListBuilder_.addMessage(m);
                 }
                 break;
-              } // case 50
+              } // case 122
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -500,7 +508,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
           emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVarOrBuilder> taskVarListBuilder_;
 
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public java.util.List<emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar> getTaskVarListList() {
         if (taskVarListBuilder_ == null) {
@@ -510,7 +518,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         }
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public int getTaskVarListCount() {
         if (taskVarListBuilder_ == null) {
@@ -520,7 +528,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         }
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar getTaskVarList(int index) {
         if (taskVarListBuilder_ == null) {
@@ -530,7 +538,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         }
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder setTaskVarList(
           int index, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar value) {
@@ -545,7 +553,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder setTaskVarList(
           int index, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder builderForValue) {
@@ -559,7 +567,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder addTaskVarList(emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar value) {
         if (taskVarListBuilder_ == null) {
@@ -573,7 +581,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder addTaskVarList(
           int index, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar value) {
@@ -588,7 +596,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder addTaskVarList(
           emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder builderForValue) {
@@ -602,7 +610,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder addTaskVarList(
           int index, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder builderForValue) {
@@ -616,7 +624,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder addAllTaskVarList(
           java.lang.Iterable<? extends emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar> values) {
@@ -631,7 +639,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder clearTaskVarList() {
         if (taskVarListBuilder_ == null) {
@@ -644,7 +652,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public Builder removeTaskVarList(int index) {
         if (taskVarListBuilder_ == null) {
@@ -657,14 +665,14 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         return this;
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder getTaskVarListBuilder(
           int index) {
         return internalGetTaskVarListFieldBuilder().getBuilder(index);
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public emu.grasscutter.net.proto.TaskVarOuterClass.TaskVarOrBuilder getTaskVarListOrBuilder(
           int index) {
@@ -674,7 +682,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         }
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public java.util.List<? extends emu.grasscutter.net.proto.TaskVarOuterClass.TaskVarOrBuilder> 
            getTaskVarListOrBuilderList() {
@@ -685,14 +693,14 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
         }
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder addTaskVarListBuilder() {
         return internalGetTaskVarListFieldBuilder().addBuilder(
             emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.getDefaultInstance());
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder addTaskVarListBuilder(
           int index) {
@@ -700,7 +708,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
             index, emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.getDefaultInstance());
       }
       /**
-       * <code>repeated .TaskVar task_var_list = 6;</code>
+       * <code>repeated .TaskVar task_var_list = 15;</code>
        */
       public java.util.List<emu.grasscutter.net.proto.TaskVarOuterClass.TaskVar.Builder> 
            getTaskVarListBuilderList() {
@@ -787,7 +795,7 @@ public final class TaskVarNotifyOuterClass extends com.google.protobuf.Generated
   static {
     java.lang.String[] descriptorData = {
       "\n\023TaskVarNotify.proto\032\rTaskVar.proto\"0\n\r" +
-      "TaskVarNotify\022\037\n\rtask_var_list\030\006 \003(\0132\010.T" +
+      "TaskVarNotify\022\037\n\rtask_var_list\030\017 \003(\0132\010.T" +
       "askVarB\033\n\031emu.grasscutter.net.protob\006pro" +
       "to3"
     };

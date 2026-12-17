@@ -1,11 +1,10 @@
-// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
 syntax = "proto3";
+
 option java_package = "emu.grasscutter.net.proto";
 
-// Native 7.1 collection receiver MFLAOJHCCAH; shared with the native Lua states.
 enum AranaraCollectionState {
-  ARANARA_COLLECTION_STATE_NONE = 0;
-  ARANARA_COLLECTION_STATE_COLLECTABLE = 1;
-  ARANARA_COLLECTION_STATE_COLLECTED = 2;
-  ARANARA_COLLECTION_STATE_FINISHED = 3;
+  AranaraCollectionState_NONE = 0;
+  AranaraCollectionState_COLLECTABLE = 1;
+  AranaraCollectionState_COLLECTED = 2;
+  AranaraCollectionState_FINISHED = 3;
 }

@@ -2,6 +2,7 @@ syntax = "proto3";
 
 option java_package = "emu.grasscutter.net.proto";
 
+// CmdId: 25739
 message HomeModuleUnlockNotify {
-  uint32 module_id = 8;
+  uint32 module_id = 6;
 }

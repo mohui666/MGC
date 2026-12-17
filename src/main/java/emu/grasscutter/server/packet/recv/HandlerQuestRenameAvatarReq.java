@@ -12,10 +12,10 @@ public final class HandlerQuestRenameAvatarReq extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         var request = QuestRenameAvatarReq.parseFrom(payload);
         int result = QuestAvatarRenameService.questRename(session.getPlayer(), request.getRenameId(),
-                request.getAvatarName(), request.getIsCheckOnly());
+                request.getAvatarName(), request.getIsCheck());
         var response = new BasePacket(PacketOpcodes.QuestRenameAvatarRsp);
         response.setData(QuestRenameAvatarRsp.newBuilder().setRenameId(request.getRenameId())
-                .setAvatarName(request.getAvatarName()).setIsCheckOnly(request.getIsCheckOnly()).setRetcode(result));
+                .setAvatarName(request.getAvatarName()).setIsCheck(request.getIsCheck()).setRetcode(result));
         session.send(response);
     }
 }

@@ -7,8 +7,8 @@ import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.quest.*;
 import emu.grasscutter.game.quest.enums.*;
 import emu.grasscutter.game.world.*;
-import emu.grasscutter.net.proto.QuestSceneryOuterClass.QuestScenery;
-import emu.grasscutter.net.proto.QuestSceneryInfoOuterClass.QuestSceneryInfo;
+import emu.grasscutter.net.proto.QuestScenery._QuestScenery;
+import emu.grasscutter.net.proto.QuestSceneryInfo._QuestSceneryInfo;
 import emu.grasscutter.net.proto.VisionTypeOuterClass.VisionType;
 import emu.grasscutter.server.packet.send.*;
 import java.util.*;
@@ -22,7 +22,7 @@ public final class QuestSceneryRuntime {
         Selector(Scene scene,Position position,int uid,int primary,int target) {
             super(scene,GADGET,position,new Position(),null,0,0,false);
             this.uid=uid; this.primary=primary; this.target=target;
-            setContent(new GadgetWorktop(this));
+            replaceContent(new GadgetWorktop(this));
             ((GadgetWorktop)getContent()).addWorktopOptions(new int[]{OPTION});
         }
     }
@@ -175,15 +175,15 @@ public final class QuestSceneryRuntime {
             }
         }
     }
-    public static QuestSceneryInfo toProto(Player player) {
-        var result=QuestSceneryInfo.newBuilder();
+    public static _QuestSceneryInfo toProto(Player player) {
+        var result=_QuestSceneryInfo.newBuilder();
         for(var primary:catalog().primaries()) {
             var saved=player.getScenery().getEntries().get(primary.id()); if(saved==null)continue;
             if(saved.getState()<NONE||saved.getState()>FINISH)throw new IllegalStateException("Invalid saved scenery state");
             var sub=catalog().sub(saved.getSubSceneryId());
             if(sub==null||sub.primary()!=primary.id())throw new IllegalStateException("Invalid saved scenery variant");
-            result.addSceneryList(QuestScenery.newBuilder().setPrimarySceneryId(primary.id())
-                    .setSubSceneryId(saved.getSubSceneryId()).setState(saved.getState()));
+            result.addQuestSceneryList(_QuestScenery.newBuilder().setQuestSceneryId(primary.id())
+                    .setQuestSubSceneryId(saved.getSubSceneryId()).setStateValue(saved.getState()));
         }
         return result.build();
     }

@@ -11,17 +11,12 @@ public final class PacketBeginCameraSceneLookNotify extends BasePacket {
     public PacketBeginCameraSceneLookNotify(CameraSceneLookNotify parameters) {
         super(PacketOpcodes.BeginCameraSceneLookNotify);
 
+        // The 7.3 schema gives no reliable ordering for the two position fields or camera flags.
         this.setData(BeginCameraSceneLookNotify.newBuilder()
-                .setLookPos(parameters.lookPos.toProto()).setFollowPos(parameters.followPos.toProto())
-                .setDuration(parameters.duration).setIsAllowInput(parameters.isAllowInput)
-                .setIsSetFollowPos(parameters.setFollowPos).setIsSetScreenXy(parameters.isScreenXY)
-                .setIsRecoverKeepCurrent(parameters.recoverKeepCurrent).setIsChangePlayMode(parameters.isChangePlayMode)
-                .setScreenY(parameters.screenY).setScreenX(parameters.screenX)
-                .setIsForce(parameters.isForce).setIsForceWalk(parameters.isForceWalk)
-                .setEntityId(parameters.entityId).addAllOtherParams(parameters.otherParams)
-                .setKeepRotType(parameters.keepRotType).setCustomRadius(parameters.customRadius)
-                .setDisableProtect(parameters.disableProtect).setBlendType(parameters.blendType)
-                .setBlendDuration(parameters.blendDuration).setIsAbsFollowPos(parameters.absFollowPos));
+                .setDuration(parameters.duration)
+                .setEntityId(parameters.entityId)
+                .addAllOtherParams(parameters.otherParams)
+                .setKeepRotTypeValue(parameters.keepRotType));
     }
 
     @Data

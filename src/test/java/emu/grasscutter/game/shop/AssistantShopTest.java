@@ -59,9 +59,9 @@ class AssistantShopTest {
         assertEquals(10000133,AssistantShop.avatarId(GameData.getItemDataMap().get(4133)));
         assertEquals(card,goods.getFirst());
         var wire=ShopGoodsBuilder.fromShopInfo(card,Integer.MAX_VALUE,0).build();
-        assertEquals(0,wire.getOCFMGIPGLDK());
+        assertEquals(0,wire.getBuyLimit());
         assertEquals(0,wire.getSingleLimit());
-        assertEquals(0,wire.getELPGDNACFOA());
+        assertEquals(0,wire.getDisableType());
         assertEquals(0,wire.getNextRefreshTime());
         assertEquals(0,wire.getCostItemListCount());
         assertEquals(0,wire.getScoin()+wire.getHcoin()+wire.getMcoin());

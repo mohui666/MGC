@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_BeyondCostumeSetInfo.proto";
+
+// CmdId: 24193
+message BeyondAvatarAppearanceNotify {
+  _BeyondCostumeSetInfo costume_set = 3;
+  uint32 OICAGJBJBDA = 11;
+  uint32 OMNALEIEJCD = 13;
+  uint64 avatar_guid = 15;
+}

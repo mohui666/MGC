@@ -31,30 +31,73 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>uint32 config_id = 1;</code>
+     * <code>uint32 config_id = 3;</code>
      * @return The configId.
      */
     int getConfigId();
 
     /**
-     * <code>int32 retcode = 7;</code>
-     * @return The retcode.
-     */
-    int getRetcode();
-
-    /**
-     * <code>uint32 level_id = 10;</code>
+     * <code>uint32 level_id = 8;</code>
      * @return The levelId.
      */
     int getLevelId();
 
     /**
-     * <code>uint32 level_type = 13;</code>
+     * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+     * @return A list containing the fBNGBNEGKDL.
+     */
+    java.util.List<java.lang.Integer> getFBNGBNEGKDLList();
+    /**
+     * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+     * @return The count of fBNGBNEGKDL.
+     */
+    int getFBNGBNEGKDLCount();
+    /**
+     * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+     * @param index The index of the element to return.
+     * @return The fBNGBNEGKDL at the given index.
+     */
+    int getFBNGBNEGKDL(int index);
+
+    /**
+     * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+     * @return A list containing the bMOJCJKAAFE.
+     */
+    java.util.List<java.lang.Integer> getBMOJCJKAAFEList();
+    /**
+     * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+     * @return The count of bMOJCJKAAFE.
+     */
+    int getBMOJCJKAAFECount();
+    /**
+     * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+     * @param index The index of the element to return.
+     * @return The bMOJCJKAAFE at the given index.
+     */
+    int getBMOJCJKAAFE(int index);
+
+    /**
+     * <code>.GCGLevelType level_type = 13;</code>
+     * @return The enum numeric value on the wire for levelType.
+     */
+    int getLevelTypeValue();
+    /**
+     * <code>.GCGLevelType level_type = 13;</code>
      * @return The levelType.
      */
-    int getLevelType();
+    emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType getLevelType();
+
+    /**
+     * <code>int32 retcode = 15;</code>
+     * @return The retcode.
+     */
+    int getRetcode();
   }
   /**
+   * <pre>
+   * CmdId: 25286
+   * </pre>
+   *
    * Protobuf type {@code GCGStartChallengeByCheckRewardRsp}
    */
   public static final class GCGStartChallengeByCheckRewardRsp extends
@@ -76,6 +119,9 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
       super(builder);
     }
     private GCGStartChallengeByCheckRewardRsp() {
+      fBNGBNEGKDL_ = emptyIntList();
+      bMOJCJKAAFE_ = emptyIntList();
+      levelType_ = 0;
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -96,10 +142,10 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
               emu.grasscutter.net.proto.GCGStartChallengeByCheckRewardRspOuterClass.GCGStartChallengeByCheckRewardRsp.class, emu.grasscutter.net.proto.GCGStartChallengeByCheckRewardRspOuterClass.GCGStartChallengeByCheckRewardRsp.Builder.class);
     }
 
-    public static final int CONFIG_ID_FIELD_NUMBER = 1;
+    public static final int CONFIG_ID_FIELD_NUMBER = 3;
     private int configId_ = 0;
     /**
-     * <code>uint32 config_id = 1;</code>
+     * <code>uint32 config_id = 3;</code>
      * @return The configId.
      */
     @java.lang.Override
@@ -107,21 +153,10 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
       return configId_;
     }
 
-    public static final int RETCODE_FIELD_NUMBER = 7;
-    private int retcode_ = 0;
-    /**
-     * <code>int32 retcode = 7;</code>
-     * @return The retcode.
-     */
-    @java.lang.Override
-    public int getRetcode() {
-      return retcode_;
-    }
-
-    public static final int LEVEL_ID_FIELD_NUMBER = 10;
+    public static final int LEVEL_ID_FIELD_NUMBER = 8;
     private int levelId_ = 0;
     /**
-     * <code>uint32 level_id = 10;</code>
+     * <code>uint32 level_id = 8;</code>
      * @return The levelId.
      */
     @java.lang.Override
@@ -129,15 +164,93 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
       return levelId_;
     }
 
+    public static final int FBNGBNEGKDL_FIELD_NUMBER = 9;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.Internal.IntList fBNGBNEGKDL_ =
+        emptyIntList();
+    /**
+     * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+     * @return A list containing the fBNGBNEGKDL.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Integer>
+        getFBNGBNEGKDLList() {
+      return fBNGBNEGKDL_;
+    }
+    /**
+     * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+     * @return The count of fBNGBNEGKDL.
+     */
+    public int getFBNGBNEGKDLCount() {
+      return fBNGBNEGKDL_.size();
+    }
+    /**
+     * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+     * @param index The index of the element to return.
+     * @return The fBNGBNEGKDL at the given index.
+     */
+    public int getFBNGBNEGKDL(int index) {
+      return fBNGBNEGKDL_.getInt(index);
+    }
+    private int fBNGBNEGKDLMemoizedSerializedSize = -1;
+
+    public static final int BMOJCJKAAFE_FIELD_NUMBER = 11;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.Internal.IntList bMOJCJKAAFE_ =
+        emptyIntList();
+    /**
+     * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+     * @return A list containing the bMOJCJKAAFE.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Integer>
+        getBMOJCJKAAFEList() {
+      return bMOJCJKAAFE_;
+    }
+    /**
+     * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+     * @return The count of bMOJCJKAAFE.
+     */
+    public int getBMOJCJKAAFECount() {
+      return bMOJCJKAAFE_.size();
+    }
+    /**
+     * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+     * @param index The index of the element to return.
+     * @return The bMOJCJKAAFE at the given index.
+     */
+    public int getBMOJCJKAAFE(int index) {
+      return bMOJCJKAAFE_.getInt(index);
+    }
+    private int bMOJCJKAAFEMemoizedSerializedSize = -1;
+
     public static final int LEVEL_TYPE_FIELD_NUMBER = 13;
     private int levelType_ = 0;
     /**
-     * <code>uint32 level_type = 13;</code>
+     * <code>.GCGLevelType level_type = 13;</code>
+     * @return The enum numeric value on the wire for levelType.
+     */
+    @java.lang.Override public int getLevelTypeValue() {
+      return levelType_;
+    }
+    /**
+     * <code>.GCGLevelType level_type = 13;</code>
      * @return The levelType.
      */
+    @java.lang.Override public emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType getLevelType() {
+      emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType result = emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.forNumber(levelType_);
+      return result == null ? emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.UNRECOGNIZED : result;
+    }
+
+    public static final int RETCODE_FIELD_NUMBER = 15;
+    private int retcode_ = 0;
+    /**
+     * <code>int32 retcode = 15;</code>
+     * @return The retcode.
+     */
     @java.lang.Override
-    public int getLevelType() {
-      return levelType_;
+    public int getRetcode() {
+      return retcode_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -154,17 +267,32 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      getSerializedSize();
       if (configId_ != 0) {
-        output.writeUInt32(1, configId_);
-      }
-      if (retcode_ != 0) {
-        output.writeInt32(7, retcode_);
+        output.writeUInt32(3, configId_);
       }
       if (levelId_ != 0) {
-        output.writeUInt32(10, levelId_);
+        output.writeUInt32(8, levelId_);
       }
-      if (levelType_ != 0) {
-        output.writeUInt32(13, levelType_);
+      if (getFBNGBNEGKDLList().size() > 0) {
+        output.writeUInt32NoTag(74);
+        output.writeUInt32NoTag(fBNGBNEGKDLMemoizedSerializedSize);
+      }
+      for (int i = 0; i < fBNGBNEGKDL_.size(); i++) {
+        output.writeUInt32NoTag(fBNGBNEGKDL_.getInt(i));
+      }
+      if (getBMOJCJKAAFEList().size() > 0) {
+        output.writeUInt32NoTag(90);
+        output.writeUInt32NoTag(bMOJCJKAAFEMemoizedSerializedSize);
+      }
+      for (int i = 0; i < bMOJCJKAAFE_.size(); i++) {
+        output.writeUInt32NoTag(bMOJCJKAAFE_.getInt(i));
+      }
+      if (levelType_ != emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.GCGLevelType_GCG_LEVEL_NONE.getNumber()) {
+        output.writeEnum(13, levelType_);
+      }
+      if (retcode_ != 0) {
+        output.writeInt32(15, retcode_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -172,19 +300,47 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
       int size = 0;
       if (configId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(1, configId_);
-      }
-      if (retcode_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(7, retcode_);
+          .computeUInt32Size(3, configId_);
       }
       if (levelId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(10, levelId_);
+          .computeUInt32Size(8, levelId_);
       }
-      if (levelType_ != 0) {
+      {
+        int dataSize = 0;
+        for (int i = 0; i < fBNGBNEGKDL_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeUInt32SizeNoTag(fBNGBNEGKDL_.getInt(i));
+        }
+        size += dataSize;
+        if (!getFBNGBNEGKDLList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream
+              .computeInt32SizeNoTag(dataSize);
+        }
+        fBNGBNEGKDLMemoizedSerializedSize = dataSize;
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < bMOJCJKAAFE_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeUInt32SizeNoTag(bMOJCJKAAFE_.getInt(i));
+        }
+        size += dataSize;
+        if (!getBMOJCJKAAFEList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream
+              .computeInt32SizeNoTag(dataSize);
+        }
+        bMOJCJKAAFEMemoizedSerializedSize = dataSize;
+      }
+      if (levelType_ != emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.GCGLevelType_GCG_LEVEL_NONE.getNumber()) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(13, levelType_);
+          .computeEnumSize(13, levelType_);
+      }
+      if (retcode_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(15, retcode_);
       }
       return size;
     }
@@ -212,12 +368,15 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
 
       if (getConfigId()
           != other.getConfigId()) return false;
-      if (getRetcode()
-          != other.getRetcode()) return false;
       if (getLevelId()
           != other.getLevelId()) return false;
-      if (getLevelType()
-          != other.getLevelType()) return false;
+      if (!getFBNGBNEGKDLList()
+          .equals(other.getFBNGBNEGKDLList())) return false;
+      if (!getBMOJCJKAAFEList()
+          .equals(other.getBMOJCJKAAFEList())) return false;
+      if (levelType_ != other.levelType_) return false;
+      if (getRetcode()
+          != other.getRetcode()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -231,12 +390,20 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + CONFIG_ID_FIELD_NUMBER;
       hash = (53 * hash) + getConfigId();
-      hash = (37 * hash) + RETCODE_FIELD_NUMBER;
-      hash = (53 * hash) + getRetcode();
       hash = (37 * hash) + LEVEL_ID_FIELD_NUMBER;
       hash = (53 * hash) + getLevelId();
+      if (getFBNGBNEGKDLCount() > 0) {
+        hash = (37 * hash) + FBNGBNEGKDL_FIELD_NUMBER;
+        hash = (53 * hash) + getFBNGBNEGKDLList().hashCode();
+      }
+      if (getBMOJCJKAAFECount() > 0) {
+        hash = (37 * hash) + BMOJCJKAAFE_FIELD_NUMBER;
+        hash = (53 * hash) + getBMOJCJKAAFEList().hashCode();
+      }
       hash = (37 * hash) + LEVEL_TYPE_FIELD_NUMBER;
-      hash = (53 * hash) + getLevelType();
+      hash = (53 * hash) + levelType_;
+      hash = (37 * hash) + RETCODE_FIELD_NUMBER;
+      hash = (53 * hash) + getRetcode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -335,6 +502,10 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 25286
+     * </pre>
+     *
      * Protobuf type {@code GCGStartChallengeByCheckRewardRsp}
      */
     public static final class Builder extends
@@ -369,9 +540,11 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
         super.clear();
         bitField0_ = 0;
         configId_ = 0;
-        retcode_ = 0;
         levelId_ = 0;
+        fBNGBNEGKDL_ = emptyIntList();
+        bMOJCJKAAFE_ = emptyIntList();
         levelType_ = 0;
+        retcode_ = 0;
         return this;
       }
 
@@ -409,13 +582,21 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
           result.configId_ = configId_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.retcode_ = retcode_;
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.levelId_ = levelId_;
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          fBNGBNEGKDL_.makeImmutable();
+          result.fBNGBNEGKDL_ = fBNGBNEGKDL_;
+        }
         if (((from_bitField0_ & 0x00000008) != 0)) {
+          bMOJCJKAAFE_.makeImmutable();
+          result.bMOJCJKAAFE_ = bMOJCJKAAFE_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
           result.levelType_ = levelType_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.retcode_ = retcode_;
         }
       }
 
@@ -434,14 +615,36 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
         if (other.getConfigId() != 0) {
           setConfigId(other.getConfigId());
         }
-        if (other.getRetcode() != 0) {
-          setRetcode(other.getRetcode());
-        }
         if (other.getLevelId() != 0) {
           setLevelId(other.getLevelId());
         }
-        if (other.getLevelType() != 0) {
-          setLevelType(other.getLevelType());
+        if (!other.fBNGBNEGKDL_.isEmpty()) {
+          if (fBNGBNEGKDL_.isEmpty()) {
+            fBNGBNEGKDL_ = other.fBNGBNEGKDL_;
+            fBNGBNEGKDL_.makeImmutable();
+            bitField0_ |= 0x00000004;
+          } else {
+            ensureFBNGBNEGKDLIsMutable();
+            fBNGBNEGKDL_.addAll(other.fBNGBNEGKDL_);
+          }
+          onChanged();
+        }
+        if (!other.bMOJCJKAAFE_.isEmpty()) {
+          if (bMOJCJKAAFE_.isEmpty()) {
+            bMOJCJKAAFE_ = other.bMOJCJKAAFE_;
+            bMOJCJKAAFE_.makeImmutable();
+            bitField0_ |= 0x00000008;
+          } else {
+            ensureBMOJCJKAAFEIsMutable();
+            bMOJCJKAAFE_.addAll(other.bMOJCJKAAFE_);
+          }
+          onChanged();
+        }
+        if (other.levelType_ != 0) {
+          setLevelTypeValue(other.getLevelTypeValue());
+        }
+        if (other.getRetcode() != 0) {
+          setRetcode(other.getRetcode());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -467,26 +670,58 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
               case 0:
                 done = true;
                 break;
-              case 8: {
+              case 24: {
                 configId_ = input.readUInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 8
-              case 56: {
-                retcode_ = input.readInt32();
+              } // case 24
+              case 64: {
+                levelId_ = input.readUInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 56
-              case 80: {
-                levelId_ = input.readUInt32();
-                bitField0_ |= 0x00000004;
+              } // case 64
+              case 72: {
+                int v = input.readUInt32();
+                ensureFBNGBNEGKDLIsMutable();
+                fBNGBNEGKDL_.addInt(v);
                 break;
-              } // case 80
+              } // case 72
+              case 74: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureFBNGBNEGKDLIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  fBNGBNEGKDL_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 74
+              case 88: {
+                int v = input.readUInt32();
+                ensureBMOJCJKAAFEIsMutable();
+                bMOJCJKAAFE_.addInt(v);
+                break;
+              } // case 88
+              case 90: {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureBMOJCJKAAFEIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  bMOJCJKAAFE_.addInt(input.readUInt32());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 90
               case 104: {
-                levelType_ = input.readUInt32();
-                bitField0_ |= 0x00000008;
+                levelType_ = input.readEnum();
+                bitField0_ |= 0x00000010;
                 break;
               } // case 104
+              case 120: {
+                retcode_ = input.readInt32();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 120
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -506,7 +741,7 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
 
       private int configId_ ;
       /**
-       * <code>uint32 config_id = 1;</code>
+       * <code>uint32 config_id = 3;</code>
        * @return The configId.
        */
       @java.lang.Override
@@ -514,7 +749,7 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
         return configId_;
       }
       /**
-       * <code>uint32 config_id = 1;</code>
+       * <code>uint32 config_id = 3;</code>
        * @param value The configId to set.
        * @return This builder for chaining.
        */
@@ -526,7 +761,7 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
         return this;
       }
       /**
-       * <code>uint32 config_id = 1;</code>
+       * <code>uint32 config_id = 3;</code>
        * @return This builder for chaining.
        */
       public Builder clearConfigId() {
@@ -536,41 +771,9 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
         return this;
       }
 
-      private int retcode_ ;
-      /**
-       * <code>int32 retcode = 7;</code>
-       * @return The retcode.
-       */
-      @java.lang.Override
-      public int getRetcode() {
-        return retcode_;
-      }
-      /**
-       * <code>int32 retcode = 7;</code>
-       * @param value The retcode to set.
-       * @return This builder for chaining.
-       */
-      public Builder setRetcode(int value) {
-
-        retcode_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 retcode = 7;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearRetcode() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        retcode_ = 0;
-        onChanged();
-        return this;
-      }
-
       private int levelId_ ;
       /**
-       * <code>uint32 level_id = 10;</code>
+       * <code>uint32 level_id = 8;</code>
        * @return The levelId.
        */
       @java.lang.Override
@@ -578,56 +781,276 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
         return levelId_;
       }
       /**
-       * <code>uint32 level_id = 10;</code>
+       * <code>uint32 level_id = 8;</code>
        * @param value The levelId to set.
        * @return This builder for chaining.
        */
       public Builder setLevelId(int value) {
 
         levelId_ = value;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 level_id = 10;</code>
+       * <code>uint32 level_id = 8;</code>
        * @return This builder for chaining.
        */
       public Builder clearLevelId() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000002);
         levelId_ = 0;
         onChanged();
         return this;
       }
 
-      private int levelType_ ;
-      /**
-       * <code>uint32 level_type = 13;</code>
-       * @return The levelType.
-       */
-      @java.lang.Override
-      public int getLevelType() {
-        return levelType_;
+      private com.google.protobuf.Internal.IntList fBNGBNEGKDL_ = emptyIntList();
+      private void ensureFBNGBNEGKDLIsMutable() {
+        if (!fBNGBNEGKDL_.isModifiable()) {
+          fBNGBNEGKDL_ = makeMutableCopy(fBNGBNEGKDL_);
+        }
+        bitField0_ |= 0x00000004;
       }
       /**
-       * <code>uint32 level_type = 13;</code>
-       * @param value The levelType to set.
+       * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+       * @return A list containing the fBNGBNEGKDL.
+       */
+      public java.util.List<java.lang.Integer>
+          getFBNGBNEGKDLList() {
+        fBNGBNEGKDL_.makeImmutable();
+        return fBNGBNEGKDL_;
+      }
+      /**
+       * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+       * @return The count of fBNGBNEGKDL.
+       */
+      public int getFBNGBNEGKDLCount() {
+        return fBNGBNEGKDL_.size();
+      }
+      /**
+       * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+       * @param index The index of the element to return.
+       * @return The fBNGBNEGKDL at the given index.
+       */
+      public int getFBNGBNEGKDL(int index) {
+        return fBNGBNEGKDL_.getInt(index);
+      }
+      /**
+       * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+       * @param index The index to set the value at.
+       * @param value The fBNGBNEGKDL to set.
        * @return This builder for chaining.
        */
-      public Builder setLevelType(int value) {
+      public Builder setFBNGBNEGKDL(
+          int index, int value) {
 
-        levelType_ = value;
+        ensureFBNGBNEGKDLIsMutable();
+        fBNGBNEGKDL_.setInt(index, value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+       * @param value The fBNGBNEGKDL to add.
+       * @return This builder for chaining.
+       */
+      public Builder addFBNGBNEGKDL(int value) {
+
+        ensureFBNGBNEGKDLIsMutable();
+        fBNGBNEGKDL_.addInt(value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+       * @param values The fBNGBNEGKDL to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllFBNGBNEGKDL(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureFBNGBNEGKDLIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, fBNGBNEGKDL_);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 FBNGBNEGKDL = 9;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFBNGBNEGKDL() {
+        fBNGBNEGKDL_ = emptyIntList();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.Internal.IntList bMOJCJKAAFE_ = emptyIntList();
+      private void ensureBMOJCJKAAFEIsMutable() {
+        if (!bMOJCJKAAFE_.isModifiable()) {
+          bMOJCJKAAFE_ = makeMutableCopy(bMOJCJKAAFE_);
+        }
+        bitField0_ |= 0x00000008;
+      }
+      /**
+       * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+       * @return A list containing the bMOJCJKAAFE.
+       */
+      public java.util.List<java.lang.Integer>
+          getBMOJCJKAAFEList() {
+        bMOJCJKAAFE_.makeImmutable();
+        return bMOJCJKAAFE_;
+      }
+      /**
+       * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+       * @return The count of bMOJCJKAAFE.
+       */
+      public int getBMOJCJKAAFECount() {
+        return bMOJCJKAAFE_.size();
+      }
+      /**
+       * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+       * @param index The index of the element to return.
+       * @return The bMOJCJKAAFE at the given index.
+       */
+      public int getBMOJCJKAAFE(int index) {
+        return bMOJCJKAAFE_.getInt(index);
+      }
+      /**
+       * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+       * @param index The index to set the value at.
+       * @param value The bMOJCJKAAFE to set.
+       * @return This builder for chaining.
+       */
+      public Builder setBMOJCJKAAFE(
+          int index, int value) {
+
+        ensureBMOJCJKAAFEIsMutable();
+        bMOJCJKAAFE_.setInt(index, value);
         bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 level_type = 13;</code>
+       * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+       * @param value The bMOJCJKAAFE to add.
+       * @return This builder for chaining.
+       */
+      public Builder addBMOJCJKAAFE(int value) {
+
+        ensureBMOJCJKAAFEIsMutable();
+        bMOJCJKAAFE_.addInt(value);
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+       * @param values The bMOJCJKAAFE to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllBMOJCJKAAFE(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureBMOJCJKAAFEIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, bMOJCJKAAFE_);
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 BMOJCJKAAFE = 11;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearBMOJCJKAAFE() {
+        bMOJCJKAAFE_ = emptyIntList();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+
+      private int levelType_ = 0;
+      /**
+       * <code>.GCGLevelType level_type = 13;</code>
+       * @return The enum numeric value on the wire for levelType.
+       */
+      @java.lang.Override public int getLevelTypeValue() {
+        return levelType_;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 13;</code>
+       * @param value The enum numeric value on the wire for levelType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLevelTypeValue(int value) {
+        levelType_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 13;</code>
+       * @return The levelType.
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType getLevelType() {
+        emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType result = emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.forNumber(levelType_);
+        return result == null ? emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 13;</code>
+       * @param value The levelType to set.
+       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+       * @return This builder for chaining.
+       */
+      public Builder setLevelType(emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType value) {
+        java.util.Objects.requireNonNull(value);
+        bitField0_ |= 0x00000010;
+        levelType_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 13;</code>
        * @return This builder for chaining.
        */
       public Builder clearLevelType() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000010);
         levelType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int retcode_ ;
+      /**
+       * <code>int32 retcode = 15;</code>
+       * @return The retcode.
+       */
+      @java.lang.Override
+      public int getRetcode() {
+        return retcode_;
+      }
+      /**
+       * <code>int32 retcode = 15;</code>
+       * @param value The retcode to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRetcode(int value) {
+
+        retcode_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 retcode = 15;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRetcode() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        retcode_ = 0;
         onChanged();
         return this;
       }
@@ -698,22 +1121,26 @@ public final class GCGStartChallengeByCheckRewardRspOuterClass extends com.googl
   static {
     java.lang.String[] descriptorData = {
       "\n\'GCGStartChallengeByCheckRewardRsp.prot" +
-      "o\"m\n!GCGStartChallengeByCheckRewardRsp\022\021" +
-      "\n\tconfig_id\030\001 \001(\r\022\017\n\007retcode\030\007 \001(\005\022\020\n\010le" +
-      "vel_id\030\n \001(\r\022\022\n\nlevel_type\030\r \001(\rB\033\n\031emu." +
-      "grasscutter.net.protob\006proto3"
+      "o\032\022GCGLevelType.proto\"\246\001\n!GCGStartChalle" +
+      "ngeByCheckRewardRsp\022\021\n\tconfig_id\030\003 \001(\r\022\020" +
+      "\n\010level_id\030\010 \001(\r\022\023\n\013FBNGBNEGKDL\030\t \003(\r\022\023\n" +
+      "\013BMOJCJKAAFE\030\013 \003(\r\022!\n\nlevel_type\030\r \001(\0162\r" +
+      ".GCGLevelType\022\017\n\007retcode\030\017 \001(\005B\033\n\031emu.gr" +
+      "asscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
+          emu.grasscutter.net.proto.GCGLevelTypeOuterClass.getDescriptor(),
         });
     internal_static_GCGStartChallengeByCheckRewardRsp_descriptor =
       getDescriptor().getMessageType(0);
     internal_static_GCGStartChallengeByCheckRewardRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_GCGStartChallengeByCheckRewardRsp_descriptor,
-        new java.lang.String[] { "ConfigId", "Retcode", "LevelId", "LevelType", });
+        new java.lang.String[] { "ConfigId", "LevelId", "FBNGBNEGKDL", "BMOJCJKAAFE", "LevelType", "Retcode", });
     descriptor.resolveAllFeaturesImmutable();
+    emu.grasscutter.net.proto.GCGLevelTypeOuterClass.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

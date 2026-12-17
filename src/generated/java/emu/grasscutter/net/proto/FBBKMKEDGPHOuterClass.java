@@ -43,10 +43,6 @@ public final class FBBKMKEDGPHOuterClass extends com.google.protobuf.GeneratedFi
     int getKHNCOKFKFFL();
   }
   /**
-   * <pre>
-   * Optional native rename audit data; semantics remain opaque. 7.1 parser A264F50.
-   * </pre>
-   *
    * Protobuf type {@code FBBKMKEDGPH}
    */
   public static final class FBBKMKEDGPH extends
@@ -283,10 +279,6 @@ public final class FBBKMKEDGPHOuterClass extends com.google.protobuf.GeneratedFi
       return builder;
     }
     /**
-     * <pre>
-     * Optional native rename audit data; semantics remain opaque. 7.1 parser A264F50.
-     * </pre>
-     *
      * Protobuf type {@code FBBKMKEDGPH}
      */
     public static final class Builder extends

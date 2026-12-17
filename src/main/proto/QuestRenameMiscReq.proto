@@ -1,9 +1,0 @@
-// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
-syntax = "proto3";
-option java_package = "emu.grasscutter.net.proto";
-import "MiscRenameInfo.proto";
-
-message QuestRenameMiscReq {
-  MiscRenameInfo rename_info = 8;
-  bool is_check_only = 15;
-}

@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+enum _GameplayRecommendationWeaponUsageRate {
+  _GameplayRecommendationWeaponUsageRate_NONE = 0;
+  _GameplayRecommendationWeaponUsageRate_LOW = 1;
+  _GameplayRecommendationWeaponUsageRate_MID = 2;
+  _GameplayRecommendationWeaponUsageRate_HIGH = 3;
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+// CmdId: 28979
+message SetBeyondProfilePictureRsp {
+  uint32 custom_profile_picture_index = 6;
+  uint32 profile_picture_id = 12;
+  bool is_custom_profile_picture = 13;
+  int32 retcode = 15;
+}

@@ -27,9 +27,9 @@ import emu.grasscutter.net.proto.AddQuestContentProgressReqOuterClass.AddQuestCo
 import emu.grasscutter.net.proto.AddQuestContentProgressBatchReq._AddQuestContentProgressBatchReq;
 import emu.grasscutter.net.proto.QuestProgressInfo._QuestProgressInfo;
 import emu.grasscutter.net.proto.SelectWorktopOptionReqOuterClass.SelectWorktopOptionReq;
-import emu.grasscutter.net.proto.QuestRenameMiscRspOuterClass.QuestRenameMiscRsp;
+import emu.grasscutter.net.proto.QuestRenameMiscRsp._QuestRenameMiscRsp;
 import emu.grasscutter.net.proto.ItemRenameMiscRspOuterClass.ItemRenameMiscRsp;
-import emu.grasscutter.net.proto.MiscRenameDataNotifyOuterClass.MiscRenameDataNotify;
+import emu.grasscutter.net.proto.MiscRenameDataNotify._MiscRenameDataNotify;
 import emu.grasscutter.scripts.ScriptLoader;
 import emu.grasscutter.server.game.*;
 import emu.grasscutter.server.packet.recv.*;
@@ -155,21 +155,21 @@ final class ImportantWorldQuestGapsTest {
     }
 
     private static byte[] renameRequest(String name,boolean check,int field) throws Exception {
-        var inner=new ByteArrayOutputStream();var info=CodedOutputStream.newInstance(inner);info.writeString(4,name);info.writeUInt32(8,2);info.flush();
-        var outer=new ByteArrayOutputStream();var wire=CodedOutputStream.newInstance(outer);wire.writeByteArray(field,inner.toByteArray());if(check)wire.writeBool(15,true);wire.flush();return outer.toByteArray();
+        var inner=new ByteArrayOutputStream();var info=CodedOutputStream.newInstance(inner);info.writeString(field == 7 ? 13 : 4,name);info.writeUInt32(field == 7 ? 7 : 8,2);info.flush();
+        var outer=new ByteArrayOutputStream();var wire=CodedOutputStream.newInstance(outer);wire.writeByteArray(field,inner.toByteArray());if(check)wire.writeBool(9,true);wire.flush();return outer.toByteArray();
     }
     @Test void nativeMiscRenameCheckThenConfirmationStoresRealNameAndCompletes179OnlyOnce() throws Exception {
         var player=player(7500007);var session=new Session(player);var condition=player.goal().getQuestData().getFinishCond().getFirst();
         assertEquals(2,QuestMiscRenameCatalog.byId(2).id());assertTrue(condition.getType().isServerStatePredicate());
-        new HandlerQuestRenameMiscReq().handle(session,new byte[0],renameRequest("赤团",true,8));
-        assertEquals(0,QuestRenameMiscRsp.parseFrom(session.sent.getLast().getData()).getRetcode());assertFalse(player.misc.hasName(2));assertEquals(0,player.saves);
-        new HandlerQuestRenameMiscReq().handle(session,new byte[0],renameRequest("赤团",false,8));drain();
-        var reply=QuestRenameMiscRsp.parseFrom(session.sent.getLast().getData());assertEquals(26749,session.sent.getLast().getOpcode());
+        new HandlerQuestRenameMiscReq().handle(session,new byte[0],renameRequest("赤团",true,7));
+        assertEquals(0,_QuestRenameMiscRsp.parseFrom(session.sent.getLast().getData()).getRetcode());assertFalse(player.misc.hasName(2));assertEquals(0,player.saves);
+        new HandlerQuestRenameMiscReq().handle(session,new byte[0],renameRequest("赤团",false,7));drain();
+        var reply=_QuestRenameMiscRsp.parseFrom(session.sent.getLast().getData());assertEquals(21329,session.sent.getLast().getOpcode());
         assertEquals("赤团",reply.getName());assertEquals(2,reply.getRenameId());assertEquals("赤团",player.misc.getName(2));
         assertEquals(1,player.goal().finishes);assertTrue(ContentServerState.matchesCurrent(player.goal(),condition));
-        new HandlerQuestRenameMiscReq().handle(session,new byte[0],renameRequest("赤团",false,8));drain();assertEquals(1,player.goal().finishes);assertEquals(1,player.saves);
-        var data=MiscRenameDataNotify.parseFrom(player.sent.stream().filter(packet->packet.getOpcode()==7064).findFirst().orElseThrow().getData());
-        assertEquals(2,data.getData().getRenameList(0).getRenameId());assertEquals("赤团",data.getData().getRenameList(0).getName());
+        new HandlerQuestRenameMiscReq().handle(session,new byte[0],renameRequest("赤团",false,7));drain();assertEquals(1,player.goal().finishes);assertEquals(1,player.saves);
+        var data=_MiscRenameDataNotify.parseFrom(player.sent.stream().filter(packet->packet.getOpcode()==6891).findFirst().orElseThrow().getData());
+        assertEquals(2,data.getMiscRenameData().getMiscRenameInfoList(0).getRenameId());assertEquals("赤团",data.getMiscRenameData().getMiscRenameInfoList(0).getName());
     }
     @Test void miscRenameRejectsInvalidNameAndNoncurrentQuestAndOriginalItemConfirmationPaysOnce() throws Exception {
         var player=player(7500007);
@@ -182,7 +182,7 @@ final class ImportantWorldQuestGapsTest {
         player.main.getChildQuestById(7500008).setState(QuestState.QUEST_STATE_FINISHED);
         assertTrue(QuestMiscRenameService.canOpenRenameDialog(player,1302));var session=new Session(player);
         new HandlerItemRenameMiscReq().handle(session,new byte[0],renameRequest("火团",false,12));drain();
-        assertEquals(22894,session.sent.getLast().getOpcode());assertEquals(0,ItemRenameMiscRsp.parseFrom(session.sent.getLast().getData()).getRetcode());
+        assertEquals(0,session.sent.getLast().getOpcode(), "Unmapped item rename stays local in 7.3");assertEquals(0,ItemRenameMiscRsp.parseFrom(session.sent.getLast().getData()).getRetcode());
         assertEquals("火团",player.misc.getName(2));assertEquals(0,player.inventory.getItemCountById(1302));
         new HandlerItemRenameMiscReq().handle(session,new byte[0],renameRequest("火团",false,12));assertEquals(0,ItemRenameMiscRsp.parseFrom(session.sent.getLast().getData()).getRetcode());
         assertNotEquals(0,QuestMiscRenameService.itemRename(player,2,"新团"));assertEquals("火团",player.misc.getName(2));

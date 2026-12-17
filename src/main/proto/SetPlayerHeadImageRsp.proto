@@ -4,7 +4,8 @@ option java_package = "emu.grasscutter.net.proto";
 
 import "ProfilePicture.proto";
 
+// CmdId: 26005
 message SetPlayerHeadImageRsp {
-  ProfilePicture profile_picture = 14;
-  int32 retcode = 6;
+  ProfilePicture profile_picture = 1;
+  int32 retcode = 2;
 }

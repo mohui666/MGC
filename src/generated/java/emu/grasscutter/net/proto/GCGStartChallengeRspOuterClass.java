@@ -31,30 +31,39 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>uint32 config_id = 8;</code>
+     * <code>.GCGLevelType level_type = 2;</code>
+     * @return The enum numeric value on the wire for levelType.
+     */
+    int getLevelTypeValue();
+    /**
+     * <code>.GCGLevelType level_type = 2;</code>
+     * @return The levelType.
+     */
+    emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType getLevelType();
+
+    /**
+     * <code>uint32 config_id = 3;</code>
      * @return The configId.
      */
     int getConfigId();
 
     /**
-     * <code>int32 retcode = 9;</code>
+     * <code>int32 retcode = 6;</code>
      * @return The retcode.
      */
     int getRetcode();
 
     /**
-     * <code>uint32 level_type = 10;</code>
-     * @return The levelType.
-     */
-    int getLevelType();
-
-    /**
-     * <code>uint32 level_id = 14;</code>
+     * <code>uint32 level_id = 8;</code>
      * @return The levelId.
      */
     int getLevelId();
   }
   /**
+   * <pre>
+   * CmdId: 3235
+   * </pre>
+   *
    * Protobuf type {@code GCGStartChallengeRsp}
    */
   public static final class GCGStartChallengeRsp extends
@@ -76,6 +85,7 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       super(builder);
     }
     private GCGStartChallengeRsp() {
+      levelType_ = 0;
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -96,10 +106,28 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
               emu.grasscutter.net.proto.GCGStartChallengeRspOuterClass.GCGStartChallengeRsp.class, emu.grasscutter.net.proto.GCGStartChallengeRspOuterClass.GCGStartChallengeRsp.Builder.class);
     }
 
-    public static final int CONFIG_ID_FIELD_NUMBER = 8;
+    public static final int LEVEL_TYPE_FIELD_NUMBER = 2;
+    private int levelType_ = 0;
+    /**
+     * <code>.GCGLevelType level_type = 2;</code>
+     * @return The enum numeric value on the wire for levelType.
+     */
+    @java.lang.Override public int getLevelTypeValue() {
+      return levelType_;
+    }
+    /**
+     * <code>.GCGLevelType level_type = 2;</code>
+     * @return The levelType.
+     */
+    @java.lang.Override public emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType getLevelType() {
+      emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType result = emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.forNumber(levelType_);
+      return result == null ? emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.UNRECOGNIZED : result;
+    }
+
+    public static final int CONFIG_ID_FIELD_NUMBER = 3;
     private int configId_ = 0;
     /**
-     * <code>uint32 config_id = 8;</code>
+     * <code>uint32 config_id = 3;</code>
      * @return The configId.
      */
     @java.lang.Override
@@ -107,10 +135,10 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       return configId_;
     }
 
-    public static final int RETCODE_FIELD_NUMBER = 9;
+    public static final int RETCODE_FIELD_NUMBER = 6;
     private int retcode_ = 0;
     /**
-     * <code>int32 retcode = 9;</code>
+     * <code>int32 retcode = 6;</code>
      * @return The retcode.
      */
     @java.lang.Override
@@ -118,21 +146,10 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       return retcode_;
     }
 
-    public static final int LEVEL_TYPE_FIELD_NUMBER = 10;
-    private int levelType_ = 0;
-    /**
-     * <code>uint32 level_type = 10;</code>
-     * @return The levelType.
-     */
-    @java.lang.Override
-    public int getLevelType() {
-      return levelType_;
-    }
-
-    public static final int LEVEL_ID_FIELD_NUMBER = 14;
+    public static final int LEVEL_ID_FIELD_NUMBER = 8;
     private int levelId_ = 0;
     /**
-     * <code>uint32 level_id = 14;</code>
+     * <code>uint32 level_id = 8;</code>
      * @return The levelId.
      */
     @java.lang.Override
@@ -154,37 +171,37 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (levelType_ != emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.GCGLevelType_GCG_LEVEL_NONE.getNumber()) {
+        output.writeEnum(2, levelType_);
+      }
       if (configId_ != 0) {
-        output.writeUInt32(8, configId_);
+        output.writeUInt32(3, configId_);
       }
       if (retcode_ != 0) {
-        output.writeInt32(9, retcode_);
-      }
-      if (levelType_ != 0) {
-        output.writeUInt32(10, levelType_);
+        output.writeInt32(6, retcode_);
       }
       if (levelId_ != 0) {
-        output.writeUInt32(14, levelId_);
+        output.writeUInt32(8, levelId_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
+      if (levelType_ != emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.GCGLevelType_GCG_LEVEL_NONE.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, levelType_);
+      }
       if (configId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(8, configId_);
+          .computeUInt32Size(3, configId_);
       }
       if (retcode_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(9, retcode_);
-      }
-      if (levelType_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(10, levelType_);
+          .computeInt32Size(6, retcode_);
       }
       if (levelId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(14, levelId_);
+          .computeUInt32Size(8, levelId_);
       }
       return size;
     }
@@ -210,12 +227,11 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       }
       emu.grasscutter.net.proto.GCGStartChallengeRspOuterClass.GCGStartChallengeRsp other = (emu.grasscutter.net.proto.GCGStartChallengeRspOuterClass.GCGStartChallengeRsp) obj;
 
+      if (levelType_ != other.levelType_) return false;
       if (getConfigId()
           != other.getConfigId()) return false;
       if (getRetcode()
           != other.getRetcode()) return false;
-      if (getLevelType()
-          != other.getLevelType()) return false;
       if (getLevelId()
           != other.getLevelId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
@@ -229,12 +245,12 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + LEVEL_TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + levelType_;
       hash = (37 * hash) + CONFIG_ID_FIELD_NUMBER;
       hash = (53 * hash) + getConfigId();
       hash = (37 * hash) + RETCODE_FIELD_NUMBER;
       hash = (53 * hash) + getRetcode();
-      hash = (37 * hash) + LEVEL_TYPE_FIELD_NUMBER;
-      hash = (53 * hash) + getLevelType();
       hash = (37 * hash) + LEVEL_ID_FIELD_NUMBER;
       hash = (53 * hash) + getLevelId();
       hash = (29 * hash) + getUnknownFields().hashCode();
@@ -335,6 +351,10 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 3235
+     * </pre>
+     *
      * Protobuf type {@code GCGStartChallengeRsp}
      */
     public static final class Builder extends
@@ -368,9 +388,9 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
+        levelType_ = 0;
         configId_ = 0;
         retcode_ = 0;
-        levelType_ = 0;
         levelId_ = 0;
         return this;
       }
@@ -406,13 +426,13 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       private void buildPartial0(emu.grasscutter.net.proto.GCGStartChallengeRspOuterClass.GCGStartChallengeRsp result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.configId_ = configId_;
+          result.levelType_ = levelType_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.retcode_ = retcode_;
+          result.configId_ = configId_;
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.levelType_ = levelType_;
+          result.retcode_ = retcode_;
         }
         if (((from_bitField0_ & 0x00000008) != 0)) {
           result.levelId_ = levelId_;
@@ -431,14 +451,14 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
 
       public Builder mergeFrom(emu.grasscutter.net.proto.GCGStartChallengeRspOuterClass.GCGStartChallengeRsp other) {
         if (other == emu.grasscutter.net.proto.GCGStartChallengeRspOuterClass.GCGStartChallengeRsp.getDefaultInstance()) return this;
+        if (other.levelType_ != 0) {
+          setLevelTypeValue(other.getLevelTypeValue());
+        }
         if (other.getConfigId() != 0) {
           setConfigId(other.getConfigId());
         }
         if (other.getRetcode() != 0) {
           setRetcode(other.getRetcode());
-        }
-        if (other.getLevelType() != 0) {
-          setLevelType(other.getLevelType());
         }
         if (other.getLevelId() != 0) {
           setLevelId(other.getLevelId());
@@ -467,26 +487,26 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
               case 0:
                 done = true;
                 break;
-              case 64: {
-                configId_ = input.readUInt32();
+              case 16: {
+                levelType_ = input.readEnum();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 64
-              case 72: {
-                retcode_ = input.readInt32();
+              } // case 16
+              case 24: {
+                configId_ = input.readUInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 72
-              case 80: {
-                levelType_ = input.readUInt32();
+              } // case 24
+              case 48: {
+                retcode_ = input.readInt32();
                 bitField0_ |= 0x00000004;
                 break;
-              } // case 80
-              case 112: {
+              } // case 48
+              case 64: {
                 levelId_ = input.readUInt32();
                 bitField0_ |= 0x00000008;
                 break;
-              } // case 112
+              } // case 64
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -504,9 +524,61 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       }
       private int bitField0_;
 
+      private int levelType_ = 0;
+      /**
+       * <code>.GCGLevelType level_type = 2;</code>
+       * @return The enum numeric value on the wire for levelType.
+       */
+      @java.lang.Override public int getLevelTypeValue() {
+        return levelType_;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 2;</code>
+       * @param value The enum numeric value on the wire for levelType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLevelTypeValue(int value) {
+        levelType_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 2;</code>
+       * @return The levelType.
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType getLevelType() {
+        emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType result = emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.forNumber(levelType_);
+        return result == null ? emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 2;</code>
+       * @param value The levelType to set.
+       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+       * @return This builder for chaining.
+       */
+      public Builder setLevelType(emu.grasscutter.net.proto.GCGLevelTypeOuterClass.GCGLevelType value) {
+        java.util.Objects.requireNonNull(value);
+        bitField0_ |= 0x00000001;
+        levelType_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.GCGLevelType level_type = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLevelType() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        levelType_ = 0;
+        onChanged();
+        return this;
+      }
+
       private int configId_ ;
       /**
-       * <code>uint32 config_id = 8;</code>
+       * <code>uint32 config_id = 3;</code>
        * @return The configId.
        */
       @java.lang.Override
@@ -514,23 +586,23 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
         return configId_;
       }
       /**
-       * <code>uint32 config_id = 8;</code>
+       * <code>uint32 config_id = 3;</code>
        * @param value The configId to set.
        * @return This builder for chaining.
        */
       public Builder setConfigId(int value) {
 
         configId_ = value;
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 config_id = 8;</code>
+       * <code>uint32 config_id = 3;</code>
        * @return This builder for chaining.
        */
       public Builder clearConfigId() {
-        bitField0_ = (bitField0_ & ~0x00000001);
+        bitField0_ = (bitField0_ & ~0x00000002);
         configId_ = 0;
         onChanged();
         return this;
@@ -538,7 +610,7 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
 
       private int retcode_ ;
       /**
-       * <code>int32 retcode = 9;</code>
+       * <code>int32 retcode = 6;</code>
        * @return The retcode.
        */
       @java.lang.Override
@@ -546,63 +618,31 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
         return retcode_;
       }
       /**
-       * <code>int32 retcode = 9;</code>
+       * <code>int32 retcode = 6;</code>
        * @param value The retcode to set.
        * @return This builder for chaining.
        */
       public Builder setRetcode(int value) {
 
         retcode_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 retcode = 9;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearRetcode() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        retcode_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int levelType_ ;
-      /**
-       * <code>uint32 level_type = 10;</code>
-       * @return The levelType.
-       */
-      @java.lang.Override
-      public int getLevelType() {
-        return levelType_;
-      }
-      /**
-       * <code>uint32 level_type = 10;</code>
-       * @param value The levelType to set.
-       * @return This builder for chaining.
-       */
-      public Builder setLevelType(int value) {
-
-        levelType_ = value;
         bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 level_type = 10;</code>
+       * <code>int32 retcode = 6;</code>
        * @return This builder for chaining.
        */
-      public Builder clearLevelType() {
+      public Builder clearRetcode() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        levelType_ = 0;
+        retcode_ = 0;
         onChanged();
         return this;
       }
 
       private int levelId_ ;
       /**
-       * <code>uint32 level_id = 14;</code>
+       * <code>uint32 level_id = 8;</code>
        * @return The levelId.
        */
       @java.lang.Override
@@ -610,7 +650,7 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
         return levelId_;
       }
       /**
-       * <code>uint32 level_id = 14;</code>
+       * <code>uint32 level_id = 8;</code>
        * @param value The levelId to set.
        * @return This builder for chaining.
        */
@@ -622,7 +662,7 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
         return this;
       }
       /**
-       * <code>uint32 level_id = 14;</code>
+       * <code>uint32 level_id = 8;</code>
        * @return This builder for chaining.
        */
       public Builder clearLevelId() {
@@ -697,23 +737,25 @@ public final class GCGStartChallengeRspOuterClass extends com.google.protobuf.Ge
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\032GCGStartChallengeRsp.proto\"`\n\024GCGStart" +
-      "ChallengeRsp\022\021\n\tconfig_id\030\010 \001(\r\022\017\n\007retco" +
-      "de\030\t \001(\005\022\022\n\nlevel_type\030\n \001(\r\022\020\n\010level_id" +
-      "\030\016 \001(\rB\033\n\031emu.grasscutter.net.protob\006pro" +
-      "to3"
+      "\n\032GCGStartChallengeRsp.proto\032\022GCGLevelTy" +
+      "pe.proto\"o\n\024GCGStartChallengeRsp\022!\n\nleve" +
+      "l_type\030\002 \001(\0162\r.GCGLevelType\022\021\n\tconfig_id" +
+      "\030\003 \001(\r\022\017\n\007retcode\030\006 \001(\005\022\020\n\010level_id\030\010 \001(" +
+      "\rB\033\n\031emu.grasscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
+          emu.grasscutter.net.proto.GCGLevelTypeOuterClass.getDescriptor(),
         });
     internal_static_GCGStartChallengeRsp_descriptor =
       getDescriptor().getMessageType(0);
     internal_static_GCGStartChallengeRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_GCGStartChallengeRsp_descriptor,
-        new java.lang.String[] { "ConfigId", "Retcode", "LevelType", "LevelId", });
+        new java.lang.String[] { "LevelType", "ConfigId", "Retcode", "LevelId", });
     descriptor.resolveAllFeaturesImmutable();
+    emu.grasscutter.net.proto.GCGLevelTypeOuterClass.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

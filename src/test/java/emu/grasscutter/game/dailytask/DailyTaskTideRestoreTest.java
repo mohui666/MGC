@@ -2,7 +2,6 @@ package emu.grasscutter.game.dailytask;
 
 import static emu.grasscutter.game.dailytask.DailyTaskGroupLifecycleTest.alloc;
 import static emu.grasscutter.game.dailytask.DailyTaskGroupLifecycleTest.set;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.google.gson.Gson;
@@ -16,10 +15,8 @@ import emu.grasscutter.scripts.constants.EventType;
 import emu.grasscutter.scripts.data.*;
 import emu.grasscutter.scripts.service.ScriptMonsterSpawnService;
 import emu.grasscutter.scripts.service.ScriptMonsterTideService;
-
-import org.junit.jupiter.api.*;
-
 import java.util.*;
+import org.junit.jupiter.api.*;
 
 /** A suspended commission's pending monster-tide waves must survive leave/re-entry and restarts. */
 final class DailyTaskTideRestoreTest {
@@ -165,21 +162,19 @@ final class DailyTaskTideRestoreTest {
         var scripts = scripts();
         try (var executor = java.util.concurrent.Executors.newFixedThreadPool(2)) {
             var writer =
-                    executor.submit(
-                            () -> {
-                                for (int i = 0; i < 2000; i++) {
-                                    scripts.startMonsterTideInGroup(
-                                            "concurrent", group, new Integer[] {1}, 0, 0);
-                                    scripts.unloadCurrentMonsterTide();
-                                }
-                            });
+                    executor.submit(() -> {
+                        for (int i = 0; i < 2000; i++) {
+                            scripts.startMonsterTideInGroup(
+                                    "concurrent", group, new Integer[] {1}, 0, 0);
+                            scripts.unloadCurrentMonsterTide();
+                        }
+                    });
             var reader =
-                    executor.submit(
-                            () -> {
-                                for (int i = 0; i < 2000; i++)
-                                    for (var tide : scripts.getMonsterTides(GROUP))
-                                        assertEquals("concurrent", tide.snapshot().source);
-                            });
+                    executor.submit(() -> {
+                        for (int i = 0; i < 2000; i++)
+                            for (var tide : scripts.getMonsterTides(GROUP))
+                                assertEquals("concurrent", tide.snapshot().source);
+                    });
             writer.get(10, java.util.concurrent.TimeUnit.SECONDS);
             reader.get(10, java.util.concurrent.TimeUnit.SECONDS);
         }
@@ -197,10 +192,9 @@ final class DailyTaskTideRestoreTest {
             java.util.concurrent.Future<?> startup;
             synchronized (scripts.scene) {
                 startup =
-                        executor.submit(
-                                () ->
-                                        scripts.startMonsterTideInGroup(
-                                                "departure", group, new Integer[] {1, 2}, 2, 1));
+                        executor.submit(() ->
+                                scripts.startMonsterTideInGroup(
+                                        "departure", group, new Integer[] {1, 2}, 2, 1));
                 assertTrue(scripts.beforeFirstTurn.await(5, java.util.concurrent.TimeUnit.SECONDS));
                 assertFalse(startup.isDone(), "spawning must wait for the scene monitor");
                 // Scene.removePlayer/onDestroy use scene -> scripts. This must not block on a
@@ -224,10 +218,9 @@ final class DailyTaskTideRestoreTest {
             java.util.concurrent.Future<?> startup;
             synchronized (scripts.scene) {
                 startup =
-                        executor.submit(
-                                () ->
-                                        scripts.startMonsterTideInGroup(
-                                                "departure", group, new Integer[] {1, 2}, 2, 1));
+                        executor.submit(() ->
+                                scripts.startMonsterTideInGroup(
+                                        "departure", group, new Integer[] {1, 2}, 2, 1));
                 assertTrue(scripts.beforeFirstTurn.await(5, java.util.concurrent.TimeUnit.SECONDS));
                 synchronized (scripts) {
                     set(SceneScriptManager.class, scripts, "destroyed", true);

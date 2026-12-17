@@ -119,7 +119,7 @@ public final class QuestPartyAvatar extends Avatar {
         var proto = super.toProto().toBuilder();
         if (getTrialAvatarId() > 0) proto.setTrialAvatarInfo(toTrialInfo());
         if (mirror) proto.setMirrorAvatarInfo(MirrorAvatarInfo.newBuilder()
-                .setCopyFromAvatarType(copyFromType).setLEEHFFLICIK(copyFromId));
+                .setCopyFromAvatarType(copyFromType).setOOOENDFCHJA(copyFromId));
         return proto.build();
     }
 }

@@ -31,27 +31,31 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>.ProfilePicture profile_picture = 14;</code>
+     * <code>.ProfilePicture profile_picture = 1;</code>
      * @return Whether the profilePicture field is set.
      */
     boolean hasProfilePicture();
     /**
-     * <code>.ProfilePicture profile_picture = 14;</code>
+     * <code>.ProfilePicture profile_picture = 1;</code>
      * @return The profilePicture.
      */
     emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture getProfilePicture();
     /**
-     * <code>.ProfilePicture profile_picture = 14;</code>
+     * <code>.ProfilePicture profile_picture = 1;</code>
      */
     emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePictureOrBuilder getProfilePictureOrBuilder();
 
     /**
-     * <code>int32 retcode = 6;</code>
+     * <code>int32 retcode = 2;</code>
      * @return The retcode.
      */
     int getRetcode();
   }
   /**
+   * <pre>
+   * CmdId: 26005
+   * </pre>
+   *
    * Protobuf type {@code SetPlayerHeadImageRsp}
    */
   public static final class SetPlayerHeadImageRsp extends
@@ -94,10 +98,10 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
     }
 
     private int bitField0_;
-    public static final int PROFILE_PICTURE_FIELD_NUMBER = 14;
+    public static final int PROFILE_PICTURE_FIELD_NUMBER = 1;
     private emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture profilePicture_;
     /**
-     * <code>.ProfilePicture profile_picture = 14;</code>
+     * <code>.ProfilePicture profile_picture = 1;</code>
      * @return Whether the profilePicture field is set.
      */
     @java.lang.Override
@@ -105,7 +109,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
       return ((bitField0_ & 0x00000001) != 0);
     }
     /**
-     * <code>.ProfilePicture profile_picture = 14;</code>
+     * <code>.ProfilePicture profile_picture = 1;</code>
      * @return The profilePicture.
      */
     @java.lang.Override
@@ -113,17 +117,17 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
       return profilePicture_ == null ? emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture.getDefaultInstance() : profilePicture_;
     }
     /**
-     * <code>.ProfilePicture profile_picture = 14;</code>
+     * <code>.ProfilePicture profile_picture = 1;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePictureOrBuilder getProfilePictureOrBuilder() {
       return profilePicture_ == null ? emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture.getDefaultInstance() : profilePicture_;
     }
 
-    public static final int RETCODE_FIELD_NUMBER = 6;
+    public static final int RETCODE_FIELD_NUMBER = 2;
     private int retcode_ = 0;
     /**
-     * <code>int32 retcode = 6;</code>
+     * <code>int32 retcode = 2;</code>
      * @return The retcode.
      */
     @java.lang.Override
@@ -145,23 +149,23 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (retcode_ != 0) {
-        output.writeInt32(6, retcode_);
-      }
       if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeMessage(14, getProfilePicture());
+        output.writeMessage(1, getProfilePicture());
+      }
+      if (retcode_ != 0) {
+        output.writeInt32(2, retcode_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
-      if (retcode_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(6, retcode_);
-      }
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(14, getProfilePicture());
+          .computeMessageSize(1, getProfilePicture());
+      }
+      if (retcode_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, retcode_);
       }
       return size;
     }
@@ -309,6 +313,10 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 26005
+     * </pre>
+     *
      * Protobuf type {@code SetPlayerHeadImageRsp}
      */
     public static final class Builder extends
@@ -442,18 +450,18 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
               case 0:
                 done = true;
                 break;
-              case 48: {
-                retcode_ = input.readInt32();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 48
-              case 114: {
+              case 10: {
                 input.readMessage(
                     internalGetProfilePictureFieldBuilder().getBuilder(),
                     extensionRegistry);
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 114
+              } // case 10
+              case 16: {
+                retcode_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -475,14 +483,14 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture, emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture.Builder, emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePictureOrBuilder> profilePictureBuilder_;
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        * @return Whether the profilePicture field is set.
        */
       public boolean hasProfilePicture() {
         return ((bitField0_ & 0x00000001) != 0);
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        * @return The profilePicture.
        */
       public emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture getProfilePicture() {
@@ -493,7 +501,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         }
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        */
       public Builder setProfilePicture(emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture value) {
         if (profilePictureBuilder_ == null) {
@@ -507,7 +515,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         return this;
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        */
       public Builder setProfilePicture(
           emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture.Builder builderForValue) {
@@ -521,7 +529,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         return this;
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        */
       public Builder mergeProfilePicture(emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture value) {
         if (profilePictureBuilder_ == null) {
@@ -542,7 +550,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         return this;
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        */
       public Builder clearProfilePicture() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -555,7 +563,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         return this;
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        */
       public emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture.Builder getProfilePictureBuilder() {
         bitField0_ |= 0x00000001;
@@ -563,7 +571,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         return internalGetProfilePictureFieldBuilder().getBuilder();
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        */
       public emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePictureOrBuilder getProfilePictureOrBuilder() {
         if (profilePictureBuilder_ != null) {
@@ -574,7 +582,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         }
       }
       /**
-       * <code>.ProfilePicture profile_picture = 14;</code>
+       * <code>.ProfilePicture profile_picture = 1;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture, emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture.Builder, emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePictureOrBuilder> 
@@ -592,7 +600,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
 
       private int retcode_ ;
       /**
-       * <code>int32 retcode = 6;</code>
+       * <code>int32 retcode = 2;</code>
        * @return The retcode.
        */
       @java.lang.Override
@@ -600,7 +608,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         return retcode_;
       }
       /**
-       * <code>int32 retcode = 6;</code>
+       * <code>int32 retcode = 2;</code>
        * @param value The retcode to set.
        * @return This builder for chaining.
        */
@@ -612,7 +620,7 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
         return this;
       }
       /**
-       * <code>int32 retcode = 6;</code>
+       * <code>int32 retcode = 2;</code>
        * @return This builder for chaining.
        */
       public Builder clearRetcode() {
@@ -689,8 +697,8 @@ public final class SetPlayerHeadImageRspOuterClass extends com.google.protobuf.G
     java.lang.String[] descriptorData = {
       "\n\033SetPlayerHeadImageRsp.proto\032\024ProfilePi" +
       "cture.proto\"R\n\025SetPlayerHeadImageRsp\022(\n\017" +
-      "profile_picture\030\016 \001(\0132\017.ProfilePicture\022\017" +
-      "\n\007retcode\030\006 \001(\005B\033\n\031emu.grasscutter.net.p" +
+      "profile_picture\030\001 \001(\0132\017.ProfilePicture\022\017" +
+      "\n\007retcode\030\002 \001(\005B\033\n\031emu.grasscutter.net.p" +
       "rotob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor

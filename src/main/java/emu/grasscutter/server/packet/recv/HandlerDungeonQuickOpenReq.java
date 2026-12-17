@@ -9,13 +9,14 @@ import emu.grasscutter.net.packet.BasePacket;
 import emu.grasscutter.net.packet.Opcodes;
 import emu.grasscutter.net.packet.PacketHandler;
 import emu.grasscutter.net.packet.PacketOpcodes;
+import emu.grasscutter.net.proto.DungeonQuickOpenReq;
 import emu.grasscutter.server.game.GameSession;
 
 /**
  * Handbook preparation "quick open" path. The field number follows the generated 7.1 request;
  * malformed or rejected requests receive a failure response rather than an empty success.
  */
-@Opcodes(PacketOpcodes.DungeonQuickOpenReq)
+@Opcodes(PacketOpcodes._DungeonQuickOpenReq)
 public class HandlerDungeonQuickOpenReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
@@ -26,7 +27,9 @@ public class HandlerDungeonQuickOpenReq extends PacketHandler {
                 while (!input.isAtEnd()) {
                     int tag = input.readTag();
                     int field = tag >>> 3;
-                    if (field == DungeonQuickOpenReq._DungeonQuickOpenReq.DUNGEON_ENTRY_CONFIG_ID_FIELD_NUMBER) {
+                    if (field
+                            == DungeonQuickOpenReq._DungeonQuickOpenReq
+                                    .DUNGEON_ENTRY_CONFIG_ID_FIELD_NUMBER) {
                         entryConfigId = input.readUInt32();
                         break;
                     }

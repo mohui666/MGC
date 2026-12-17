@@ -31,39 +31,43 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>uint32 rename_id = 2;</code>
-     * @return The renameId.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+     * @return Whether the kNDIBGJFDEC field is set.
      */
-    int getRenameId();
+    boolean hasKNDIBGJFDEC();
+    /**
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+     * @return The kNDIBGJFDEC.
+     */
+    emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo getKNDIBGJFDEC();
+    /**
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+     */
+    emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder getKNDIBGJFDECOrBuilder();
 
     /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-     * @return Whether the pLDMEKAFKCJ field is set.
-     */
-    boolean hasPLDMEKAFKCJ();
-    /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-     * @return The pLDMEKAFKCJ.
-     */
-    emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH getPLDMEKAFKCJ();
-    /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-     */
-    emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder getPLDMEKAFKCJOrBuilder();
-
-    /**
-     * <code>int32 retcode = 8;</code>
+     * <code>int32 retcode = 2;</code>
      * @return The retcode.
      */
     int getRetcode();
 
     /**
-     * <code>uint32 KHNCOKFKFFL = 15;</code>
-     * @return The kHNCOKFKFFL.
+     * <code>uint32 cd_time = 9;</code>
+     * @return The cdTime.
      */
-    int getKHNCOKFKFFL();
+    int getCdTime();
+
+    /**
+     * <code>uint32 rename_id = 14;</code>
+     * @return The renameId.
+     */
+    int getRenameId();
   }
   /**
+   * <pre>
+   * CmdId: 7232
+   * </pre>
+   *
    * Protobuf type {@code ItemRenameAvatarRsp}
    */
   public static final class ItemRenameAvatarRsp extends
@@ -106,47 +110,36 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
     }
 
     private int bitField0_;
-    public static final int RENAME_ID_FIELD_NUMBER = 2;
-    private int renameId_ = 0;
+    public static final int KNDIBGJFDEC_FIELD_NUMBER = 1;
+    private emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo kNDIBGJFDEC_;
     /**
-     * <code>uint32 rename_id = 2;</code>
-     * @return The renameId.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+     * @return Whether the kNDIBGJFDEC field is set.
      */
     @java.lang.Override
-    public int getRenameId() {
-      return renameId_;
-    }
-
-    public static final int PLDMEKAFKCJ_FIELD_NUMBER = 3;
-    private emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH pLDMEKAFKCJ_;
-    /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-     * @return Whether the pLDMEKAFKCJ field is set.
-     */
-    @java.lang.Override
-    public boolean hasPLDMEKAFKCJ() {
+    public boolean hasKNDIBGJFDEC() {
       return ((bitField0_ & 0x00000001) != 0);
     }
     /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-     * @return The pLDMEKAFKCJ.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+     * @return The kNDIBGJFDEC.
      */
     @java.lang.Override
-    public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH getPLDMEKAFKCJ() {
-      return pLDMEKAFKCJ_ == null ? emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+    public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo getKNDIBGJFDEC() {
+      return kNDIBGJFDEC_ == null ? emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
     }
     /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
      */
     @java.lang.Override
-    public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder getPLDMEKAFKCJOrBuilder() {
-      return pLDMEKAFKCJ_ == null ? emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+    public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder getKNDIBGJFDECOrBuilder() {
+      return kNDIBGJFDEC_ == null ? emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
     }
 
-    public static final int RETCODE_FIELD_NUMBER = 8;
+    public static final int RETCODE_FIELD_NUMBER = 2;
     private int retcode_ = 0;
     /**
-     * <code>int32 retcode = 8;</code>
+     * <code>int32 retcode = 2;</code>
      * @return The retcode.
      */
     @java.lang.Override
@@ -154,15 +147,26 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       return retcode_;
     }
 
-    public static final int KHNCOKFKFFL_FIELD_NUMBER = 15;
-    private int kHNCOKFKFFL_ = 0;
+    public static final int CD_TIME_FIELD_NUMBER = 9;
+    private int cdTime_ = 0;
     /**
-     * <code>uint32 KHNCOKFKFFL = 15;</code>
-     * @return The kHNCOKFKFFL.
+     * <code>uint32 cd_time = 9;</code>
+     * @return The cdTime.
      */
     @java.lang.Override
-    public int getKHNCOKFKFFL() {
-      return kHNCOKFKFFL_;
+    public int getCdTime() {
+      return cdTime_;
+    }
+
+    public static final int RENAME_ID_FIELD_NUMBER = 14;
+    private int renameId_ = 0;
+    /**
+     * <code>uint32 rename_id = 14;</code>
+     * @return The renameId.
+     */
+    @java.lang.Override
+    public int getRenameId() {
+      return renameId_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -179,37 +183,37 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (renameId_ != 0) {
-        output.writeUInt32(2, renameId_);
-      }
       if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeMessage(3, getPLDMEKAFKCJ());
+        output.writeMessage(1, getKNDIBGJFDEC());
       }
       if (retcode_ != 0) {
-        output.writeInt32(8, retcode_);
+        output.writeInt32(2, retcode_);
       }
-      if (kHNCOKFKFFL_ != 0) {
-        output.writeUInt32(15, kHNCOKFKFFL_);
+      if (cdTime_ != 0) {
+        output.writeUInt32(9, cdTime_);
+      }
+      if (renameId_ != 0) {
+        output.writeUInt32(14, renameId_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
-      if (renameId_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(2, renameId_);
-      }
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, getPLDMEKAFKCJ());
+          .computeMessageSize(1, getKNDIBGJFDEC());
       }
       if (retcode_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(8, retcode_);
+          .computeInt32Size(2, retcode_);
       }
-      if (kHNCOKFKFFL_ != 0) {
+      if (cdTime_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(15, kHNCOKFKFFL_);
+          .computeUInt32Size(9, cdTime_);
+      }
+      if (renameId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(14, renameId_);
       }
       return size;
     }
@@ -235,17 +239,17 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       }
       emu.grasscutter.net.proto.ItemRenameAvatarRspOuterClass.ItemRenameAvatarRsp other = (emu.grasscutter.net.proto.ItemRenameAvatarRspOuterClass.ItemRenameAvatarRsp) obj;
 
-      if (getRenameId()
-          != other.getRenameId()) return false;
-      if (hasPLDMEKAFKCJ() != other.hasPLDMEKAFKCJ()) return false;
-      if (hasPLDMEKAFKCJ()) {
-        if (!getPLDMEKAFKCJ()
-            .equals(other.getPLDMEKAFKCJ())) return false;
+      if (hasKNDIBGJFDEC() != other.hasKNDIBGJFDEC()) return false;
+      if (hasKNDIBGJFDEC()) {
+        if (!getKNDIBGJFDEC()
+            .equals(other.getKNDIBGJFDEC())) return false;
       }
       if (getRetcode()
           != other.getRetcode()) return false;
-      if (getKHNCOKFKFFL()
-          != other.getKHNCOKFKFFL()) return false;
+      if (getCdTime()
+          != other.getCdTime()) return false;
+      if (getRenameId()
+          != other.getRenameId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -257,16 +261,16 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + RENAME_ID_FIELD_NUMBER;
-      hash = (53 * hash) + getRenameId();
-      if (hasPLDMEKAFKCJ()) {
-        hash = (37 * hash) + PLDMEKAFKCJ_FIELD_NUMBER;
-        hash = (53 * hash) + getPLDMEKAFKCJ().hashCode();
+      if (hasKNDIBGJFDEC()) {
+        hash = (37 * hash) + KNDIBGJFDEC_FIELD_NUMBER;
+        hash = (53 * hash) + getKNDIBGJFDEC().hashCode();
       }
       hash = (37 * hash) + RETCODE_FIELD_NUMBER;
       hash = (53 * hash) + getRetcode();
-      hash = (37 * hash) + KHNCOKFKFFL_FIELD_NUMBER;
-      hash = (53 * hash) + getKHNCOKFKFFL();
+      hash = (37 * hash) + CD_TIME_FIELD_NUMBER;
+      hash = (53 * hash) + getCdTime();
+      hash = (37 * hash) + RENAME_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getRenameId();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -365,6 +369,10 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 7232
+     * </pre>
+     *
      * Protobuf type {@code ItemRenameAvatarRsp}
      */
     public static final class Builder extends
@@ -397,21 +405,21 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage
                 .alwaysUseFieldBuilders) {
-          internalGetPLDMEKAFKCJFieldBuilder();
+          internalGetKNDIBGJFDECFieldBuilder();
         }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        renameId_ = 0;
-        pLDMEKAFKCJ_ = null;
-        if (pLDMEKAFKCJBuilder_ != null) {
-          pLDMEKAFKCJBuilder_.dispose();
-          pLDMEKAFKCJBuilder_ = null;
+        kNDIBGJFDEC_ = null;
+        if (kNDIBGJFDECBuilder_ != null) {
+          kNDIBGJFDECBuilder_.dispose();
+          kNDIBGJFDECBuilder_ = null;
         }
         retcode_ = 0;
-        kHNCOKFKFFL_ = 0;
+        cdTime_ = 0;
+        renameId_ = 0;
         return this;
       }
 
@@ -445,21 +453,21 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
 
       private void buildPartial0(emu.grasscutter.net.proto.ItemRenameAvatarRspOuterClass.ItemRenameAvatarRsp result) {
         int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.renameId_ = renameId_;
-        }
         int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.pLDMEKAFKCJ_ = pLDMEKAFKCJBuilder_ == null
-              ? pLDMEKAFKCJ_
-              : pLDMEKAFKCJBuilder_.build();
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.kNDIBGJFDEC_ = kNDIBGJFDECBuilder_ == null
+              ? kNDIBGJFDEC_
+              : kNDIBGJFDECBuilder_.build();
           to_bitField0_ |= 0x00000001;
         }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
+        if (((from_bitField0_ & 0x00000002) != 0)) {
           result.retcode_ = retcode_;
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.cdTime_ = cdTime_;
+        }
         if (((from_bitField0_ & 0x00000008) != 0)) {
-          result.kHNCOKFKFFL_ = kHNCOKFKFFL_;
+          result.renameId_ = renameId_;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -476,17 +484,17 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
 
       public Builder mergeFrom(emu.grasscutter.net.proto.ItemRenameAvatarRspOuterClass.ItemRenameAvatarRsp other) {
         if (other == emu.grasscutter.net.proto.ItemRenameAvatarRspOuterClass.ItemRenameAvatarRsp.getDefaultInstance()) return this;
-        if (other.getRenameId() != 0) {
-          setRenameId(other.getRenameId());
-        }
-        if (other.hasPLDMEKAFKCJ()) {
-          mergePLDMEKAFKCJ(other.getPLDMEKAFKCJ());
+        if (other.hasKNDIBGJFDEC()) {
+          mergeKNDIBGJFDEC(other.getKNDIBGJFDEC());
         }
         if (other.getRetcode() != 0) {
           setRetcode(other.getRetcode());
         }
-        if (other.getKHNCOKFKFFL() != 0) {
-          setKHNCOKFKFFL(other.getKHNCOKFKFFL());
+        if (other.getCdTime() != 0) {
+          setCdTime(other.getCdTime());
+        }
+        if (other.getRenameId() != 0) {
+          setRenameId(other.getRenameId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -512,28 +520,28 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
               case 0:
                 done = true;
                 break;
-              case 16: {
-                renameId_ = input.readUInt32();
+              case 10: {
+                input.readMessage(
+                    internalGetKNDIBGJFDECFieldBuilder().getBuilder(),
+                    extensionRegistry);
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 16
-              case 26: {
-                input.readMessage(
-                    internalGetPLDMEKAFKCJFieldBuilder().getBuilder(),
-                    extensionRegistry);
+              } // case 10
+              case 16: {
+                retcode_ = input.readInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 26
-              case 64: {
-                retcode_ = input.readInt32();
+              } // case 16
+              case 72: {
+                cdTime_ = input.readUInt32();
                 bitField0_ |= 0x00000004;
                 break;
-              } // case 64
-              case 120: {
-                kHNCOKFKFFL_ = input.readUInt32();
+              } // case 72
+              case 112: {
+                renameId_ = input.readUInt32();
                 bitField0_ |= 0x00000008;
                 break;
-              } // case 120
+              } // case 112
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -551,160 +559,128 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       }
       private int bitField0_;
 
-      private int renameId_ ;
+      private emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo kNDIBGJFDEC_;
+      private com.google.protobuf.SingleFieldBuilder<
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder> kNDIBGJFDECBuilder_;
       /**
-       * <code>uint32 rename_id = 2;</code>
-       * @return The renameId.
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+       * @return Whether the kNDIBGJFDEC field is set.
        */
-      @java.lang.Override
-      public int getRenameId() {
-        return renameId_;
+      public boolean hasKNDIBGJFDEC() {
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
-       * <code>uint32 rename_id = 2;</code>
-       * @param value The renameId to set.
-       * @return This builder for chaining.
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+       * @return The kNDIBGJFDEC.
        */
-      public Builder setRenameId(int value) {
-
-        renameId_ = value;
+      public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo getKNDIBGJFDEC() {
+        if (kNDIBGJFDECBuilder_ == null) {
+          return kNDIBGJFDEC_ == null ? emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
+        } else {
+          return kNDIBGJFDECBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
+       */
+      public Builder setKNDIBGJFDEC(emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo value) {
+        if (kNDIBGJFDECBuilder_ == null) {
+          java.util.Objects.requireNonNull(value);
+          kNDIBGJFDEC_ = value;
+        } else {
+          kNDIBGJFDECBuilder_.setMessage(value);
+        }
         bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 rename_id = 2;</code>
-       * @return This builder for chaining.
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
        */
-      public Builder clearRenameId() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        renameId_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH pLDMEKAFKCJ_;
-      private com.google.protobuf.SingleFieldBuilder<
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder> pLDMEKAFKCJBuilder_;
-      /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-       * @return Whether the pLDMEKAFKCJ field is set.
-       */
-      public boolean hasPLDMEKAFKCJ() {
-        return ((bitField0_ & 0x00000002) != 0);
-      }
-      /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-       * @return The pLDMEKAFKCJ.
-       */
-      public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH getPLDMEKAFKCJ() {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          return pLDMEKAFKCJ_ == null ? emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+      public Builder setKNDIBGJFDEC(
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder builderForValue) {
+        if (kNDIBGJFDECBuilder_ == null) {
+          kNDIBGJFDEC_ = builderForValue.build();
         } else {
-          return pLDMEKAFKCJBuilder_.getMessage();
+          kNDIBGJFDECBuilder_.setMessage(builderForValue.build());
         }
-      }
-      /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-       */
-      public Builder setPLDMEKAFKCJ(emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH value) {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          java.util.Objects.requireNonNull(value);
-          pLDMEKAFKCJ_ = value;
-        } else {
-          pLDMEKAFKCJBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
        */
-      public Builder setPLDMEKAFKCJ(
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder builderForValue) {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          pLDMEKAFKCJ_ = builderForValue.build();
-        } else {
-          pLDMEKAFKCJBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
-       */
-      public Builder mergePLDMEKAFKCJ(emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH value) {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) != 0) &&
-            pLDMEKAFKCJ_ != null &&
-            pLDMEKAFKCJ_ != emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance()) {
-            getPLDMEKAFKCJBuilder().mergeFrom(value);
+      public Builder mergeKNDIBGJFDEC(emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo value) {
+        if (kNDIBGJFDECBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            kNDIBGJFDEC_ != null &&
+            kNDIBGJFDEC_ != emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance()) {
+            getKNDIBGJFDECBuilder().mergeFrom(value);
           } else {
-            pLDMEKAFKCJ_ = value;
+            kNDIBGJFDEC_ = value;
           }
         } else {
-          pLDMEKAFKCJBuilder_.mergeFrom(value);
+          kNDIBGJFDECBuilder_.mergeFrom(value);
         }
-        if (pLDMEKAFKCJ_ != null) {
-          bitField0_ |= 0x00000002;
+        if (kNDIBGJFDEC_ != null) {
+          bitField0_ |= 0x00000001;
           onChanged();
         }
         return this;
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
        */
-      public Builder clearPLDMEKAFKCJ() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        pLDMEKAFKCJ_ = null;
-        if (pLDMEKAFKCJBuilder_ != null) {
-          pLDMEKAFKCJBuilder_.dispose();
-          pLDMEKAFKCJBuilder_ = null;
+      public Builder clearKNDIBGJFDEC() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        kNDIBGJFDEC_ = null;
+        if (kNDIBGJFDECBuilder_ != null) {
+          kNDIBGJFDECBuilder_.dispose();
+          kNDIBGJFDECBuilder_ = null;
         }
         onChanged();
         return this;
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
        */
-      public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder getPLDMEKAFKCJBuilder() {
-        bitField0_ |= 0x00000002;
+      public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder getKNDIBGJFDECBuilder() {
+        bitField0_ |= 0x00000001;
         onChanged();
-        return internalGetPLDMEKAFKCJFieldBuilder().getBuilder();
+        return internalGetKNDIBGJFDECFieldBuilder().getBuilder();
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
        */
-      public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder getPLDMEKAFKCJOrBuilder() {
-        if (pLDMEKAFKCJBuilder_ != null) {
-          return pLDMEKAFKCJBuilder_.getMessageOrBuilder();
+      public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder getKNDIBGJFDECOrBuilder() {
+        if (kNDIBGJFDECBuilder_ != null) {
+          return kNDIBGJFDECBuilder_.getMessageOrBuilder();
         } else {
-          return pLDMEKAFKCJ_ == null ?
-              emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+          return kNDIBGJFDEC_ == null ?
+              emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
         }
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 3;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 1;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder> 
-          internalGetPLDMEKAFKCJFieldBuilder() {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          pLDMEKAFKCJBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder>(
-                  getPLDMEKAFKCJ(),
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder> 
+          internalGetKNDIBGJFDECFieldBuilder() {
+        if (kNDIBGJFDECBuilder_ == null) {
+          kNDIBGJFDECBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder>(
+                  getKNDIBGJFDEC(),
                   getParentForChildren(),
                   isClean());
-          pLDMEKAFKCJ_ = null;
+          kNDIBGJFDEC_ = null;
         }
-        return pLDMEKAFKCJBuilder_;
+        return kNDIBGJFDECBuilder_;
       }
 
       private int retcode_ ;
       /**
-       * <code>int32 retcode = 8;</code>
+       * <code>int32 retcode = 2;</code>
        * @return The retcode.
        */
       @java.lang.Override
@@ -712,56 +688,88 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
         return retcode_;
       }
       /**
-       * <code>int32 retcode = 8;</code>
+       * <code>int32 retcode = 2;</code>
        * @param value The retcode to set.
        * @return This builder for chaining.
        */
       public Builder setRetcode(int value) {
 
         retcode_ = value;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>int32 retcode = 8;</code>
+       * <code>int32 retcode = 2;</code>
        * @return This builder for chaining.
        */
       public Builder clearRetcode() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000002);
         retcode_ = 0;
         onChanged();
         return this;
       }
 
-      private int kHNCOKFKFFL_ ;
+      private int cdTime_ ;
       /**
-       * <code>uint32 KHNCOKFKFFL = 15;</code>
-       * @return The kHNCOKFKFFL.
+       * <code>uint32 cd_time = 9;</code>
+       * @return The cdTime.
        */
       @java.lang.Override
-      public int getKHNCOKFKFFL() {
-        return kHNCOKFKFFL_;
+      public int getCdTime() {
+        return cdTime_;
       }
       /**
-       * <code>uint32 KHNCOKFKFFL = 15;</code>
-       * @param value The kHNCOKFKFFL to set.
+       * <code>uint32 cd_time = 9;</code>
+       * @param value The cdTime to set.
        * @return This builder for chaining.
        */
-      public Builder setKHNCOKFKFFL(int value) {
+      public Builder setCdTime(int value) {
 
-        kHNCOKFKFFL_ = value;
+        cdTime_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 cd_time = 9;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCdTime() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        cdTime_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int renameId_ ;
+      /**
+       * <code>uint32 rename_id = 14;</code>
+       * @return The renameId.
+       */
+      @java.lang.Override
+      public int getRenameId() {
+        return renameId_;
+      }
+      /**
+       * <code>uint32 rename_id = 14;</code>
+       * @param value The renameId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRenameId(int value) {
+
+        renameId_ = value;
         bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 KHNCOKFKFFL = 15;</code>
+       * <code>uint32 rename_id = 14;</code>
        * @return This builder for chaining.
        */
-      public Builder clearKHNCOKFKFFL() {
+      public Builder clearRenameId() {
         bitField0_ = (bitField0_ & ~0x00000008);
-        kHNCOKFKFFL_ = 0;
+        renameId_ = 0;
         onChanged();
         return this;
       }
@@ -831,25 +839,26 @@ public final class ItemRenameAvatarRspOuterClass extends com.google.protobuf.Gen
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\031ItemRenameAvatarRsp.proto\032\021FBBKMKEDGPH" +
-      ".proto\"q\n\023ItemRenameAvatarRsp\022\021\n\trename_" +
-      "id\030\002 \001(\r\022!\n\013PLDMEKAFKCJ\030\003 \001(\0132\014.FBBKMKED" +
-      "GPH\022\017\n\007retcode\030\010 \001(\005\022\023\n\013KHNCOKFKFFL\030\017 \001(" +
-      "\rB\033\n\031emu.grasscutter.net.protob\006proto3"
+      "\n\031ItemRenameAvatarRsp.proto\032\036AvatarRenam" +
+      "eCooldownInfo.proto\"z\n\023ItemRenameAvatarR" +
+      "sp\022.\n\013KNDIBGJFDEC\030\001 \001(\0132\031.AvatarRenameCo" +
+      "oldownInfo\022\017\n\007retcode\030\002 \001(\005\022\017\n\007cd_time\030\t" +
+      " \001(\r\022\021\n\trename_id\030\016 \001(\rB\033\n\031emu.grasscutt" +
+      "er.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.getDescriptor(),
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.getDescriptor(),
         });
     internal_static_ItemRenameAvatarRsp_descriptor =
       getDescriptor().getMessageType(0);
     internal_static_ItemRenameAvatarRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ItemRenameAvatarRsp_descriptor,
-        new java.lang.String[] { "RenameId", "PLDMEKAFKCJ", "Retcode", "KHNCOKFKFFL", });
+        new java.lang.String[] { "KNDIBGJFDEC", "Retcode", "CdTime", "RenameId", });
     descriptor.resolveAllFeaturesImmutable();
-    emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.getDescriptor();
+    emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

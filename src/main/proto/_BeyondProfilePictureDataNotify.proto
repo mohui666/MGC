@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_BeyondProfilePicture.proto";
+import "_BeyondProfilePictureSlotInfo.proto";
+
+// CmdId: 7579
+message _BeyondProfilePictureDataNotify {
+  _BeyondProfilePicture beyond_profile_picture = 1;
+  bool GJBEDDGDFOC = 7;
+  repeated _BeyondProfilePictureSlotInfo slot_info_list = 14;
+  uint32 DJLDDMBOOGK = 15;
+}

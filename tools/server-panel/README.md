@@ -1,6 +1,6 @@
 # MGC 服务器面板
 
-当前管理 `grasscutter-7.2.0.jar`，停服时也显示目标版本；运行旧包时会区分当前版本和下次启动版本。`管理后台` 中的物品发放支持单独筛选角色，已同步 7.2 角色、武器与素材名称，并提供 7.2 上半卡池。
+当前管理 `grasscutter-7.3.0.jar`，停服时也显示目标版本；运行旧包时会区分当前版本和下次启动版本。`管理后台` 中的物品发放支持单独筛选角色，已同步 7.3 角色、武器与素材名称，并提供 7.3 上半卡池。
 
 安装后双击桌面 **MGC服务器面板** 快捷方式，或打开目录中的 **MGC服务器面板.html**。完整界面、样式和 JS 都在这个 HTML 内，直接以本地文件显示，不会跳转到本地网址。可查看服务状态、在线人数、内存、CPU、日志，并使用启动、停止、重启按钮。
 
@@ -25,3 +25,5 @@ powershell -NoProfile -File tools/server-panel/install-panel.ps1 -PlanOnly
 面板使用本机已有 `C:\ProgramData\miniconda3\pythonw.exe`，无需安装依赖。面板目录内 `server_panel.py` 为管理后台，`.panel-ui.template` 为完整页面，`panel.config.json` 指向项目；`.panel-state.json` 和生成的 HTML 带有本机会话，两个 `.panel-*.log` 为启动诊断。不要公开这些本机文件。
 
 管理后台每次启动会更新 HTML 中的本机会话。日常只需双击 HTML 入口；后台使用 `127.0.0.1:17966`，原游戏后台使用 `127.0.0.1:8088/console`。端口被其他程序占用或管理后台未启动时，应修复安装后再打开，不要使用旧会话链接。
+
+升级时可以在本机 `local/environment.json` 中设置 `databaseProjectRoot` 指向原项目根目录。面板会沿用该目录下的 `local/mongod.cfg` 和数据库工作目录。省略时使用当前项目。请保留原项目并在停服后备份存档。

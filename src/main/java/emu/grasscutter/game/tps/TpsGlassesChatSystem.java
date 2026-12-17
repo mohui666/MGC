@@ -8,9 +8,10 @@ import java.util.List;
 
 /** The quest-owned glasses chat, separate from multiplayer/private chat. */
 public final class TpsGlassesChatSystem {
-    public static final int UPDATE_REQ = 20783;
-    public static final int UPDATE_RSP = 21937;
-    public static final int DATA_NOTIFY = 21361;
+    // The 7.3 AddProgress request is a different schema. Keep the old dialogue local.
+    public static final int UPDATE_REQ = 0;
+    public static final int UPDATE_RSP = 0;
+    public static final int DATA_NOTIFY = 0;
 
     private TpsGlassesChatSystem() {}
 

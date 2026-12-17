@@ -14,7 +14,7 @@ import emu.grasscutter.game.player.Player;
 import emu.grasscutter.server.game.GameSessionManager;
 import emu.grasscutter.server.http.Router;
 import emu.grasscutter.utils.JsonUtils;
-import io.javalin.Javalin;
+import io.javalin.config.RoutesConfig;
 import io.javalin.http.*;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
@@ -32,7 +32,7 @@ public final class ShopSearch implements Router {
             "all", "avatar", "currency", "weapon", "artifact", "material", "food", "furniture");
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final Map<Integer, Session> SESSIONS = new ConcurrentHashMap<>();
-    private static Javalin installed;
+    private static RoutesConfig installed;
 
     private record Session(Player player, String token) {}
     public record Product(int goodsId, int itemId, String name, String en, String category,
@@ -43,11 +43,11 @@ public final class ShopSearch implements Router {
     public static void install() {
         var server = Grasscutter.getHttpServer();
         if (server == null || server.getHandle() == null) return;
-        new ShopSearch().applyRoutes(server.getHandle());
+        new ShopSearch().applyRoutes(server.getHandle().unsafe.routes);
     }
 
     @Override
-    public void applyRoutes(Javalin javalin) {
+    public void applyRoutes(RoutesConfig javalin) {
         synchronized (ShopSearch.class) {
             emu.grasscutter.server.http.console.ShopArtifactClaims.install(javalin);
             if (installed == javalin) return;

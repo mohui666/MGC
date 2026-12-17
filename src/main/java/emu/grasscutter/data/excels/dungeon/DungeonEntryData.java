@@ -15,8 +15,10 @@ public class DungeonEntryData extends GameResource {
     private int id;
 
     private int dungeonEntryId;
+
     /** Native metadata determines whether this entrance offers a first-discovery reward. */
     private int rewardDataId;
+
     private int sceneId;
     private DungunEntryType type;
     private DungeonEntryCondCombType condComb;
@@ -47,9 +49,11 @@ public class DungeonEntryData extends GameResource {
     }
 
     public int getLevelCondition() {
+        if (satisfiedCond == null) return 0;
         for (var cond : satisfiedCond) {
-            if (cond.type != null
-                    && cond.type.equals(DungeonEntrySatisfiedConditionType.DUNGEON_ENTRY_CONDITION_LEVEL)) {
+            if (cond != null
+                    && cond.type
+                            == DungeonEntrySatisfiedConditionType.DUNGEON_ENTRY_CONDITION_LEVEL) {
                 return cond.param1;
             }
         }
@@ -57,9 +61,11 @@ public class DungeonEntryData extends GameResource {
     }
 
     public int getQuestCondition() {
+        if (satisfiedCond == null) return 0;
         for (var cond : satisfiedCond) {
-            if (cond.type != null
-                    && cond.type.equals(DungeonEntrySatisfiedConditionType.DUNGEON_ENTRY_CONDITION_QUEST)) {
+            if (cond != null
+                    && cond.type
+                            == DungeonEntrySatisfiedConditionType.DUNGEON_ENTRY_CONDITION_QUEST) {
                 return cond.param1;
             }
         }

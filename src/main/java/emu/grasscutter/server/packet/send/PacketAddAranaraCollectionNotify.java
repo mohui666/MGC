@@ -11,6 +11,6 @@ public final class PacketAddAranaraCollectionNotify extends BasePacket {
         super(PacketOpcodes.AddAranaraCollectionNotify);
         setData(AddAranaraCollectionNotify.newBuilder()
                 .setCollectionType(type).setCollectionId(change.pageId())
-                .setFromStateValue(change.fromState()).setTargetStateValue(change.targetState()));
+                .setNCJMELCDDFBValue(change.fromState()).setOBOAEHBDDKJValue(change.targetState()));
     }
 }

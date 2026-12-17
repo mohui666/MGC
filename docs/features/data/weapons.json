@@ -1353,6 +1353,20 @@
         "weaponIcon": "UI_EquipIcon_Claymore_GlintstoneClaymore",
         "weaponType": "WEAPON_CLAYMORE"
     },
+    "12438": {
+        "ascensionStats": {
+            "Energy Recharge%": 45.9,
+            "atk": 510
+        },
+        "chsName": "炎烈狮牙",
+        "enName": "Blazing Lionfang",
+        "frName": "Croc-de-lion flamboyant",
+        "ptName": "Presa do Leão Ardente",
+        "qualityType": "QUALITY_PURPLE",
+        "ruName": "Пламенный клык льва",
+        "weaponIcon": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+        "weaponType": "WEAPON_CLAYMORE"
+    },
     "12501": {
         "ascensionStats": {
             "Energy Recharge%": 36.8,
@@ -1505,6 +1519,20 @@
         "qualityType": "QUALITY_ORANGE",
         "ruName": "Чайная ложка трансцендентности",
         "weaponIcon": "UI_EquipIcon_Claymore_CrystallineSword",
+        "weaponType": "WEAPON_CLAYMORE"
+    },
+    "12517": {
+        "ascensionStats": {
+            "ATK%": 16.5,
+            "atk": 741
+        },
+        "chsName": "春潮",
+        "enName": "Torrents of Spring",
+        "frName": "Torrents de printemps",
+        "ptName": "Maré da Primavera",
+        "qualityType": "QUALITY_ORANGE",
+        "ruName": "Вешнее половодье",
+        "weaponIcon": "UI_EquipIcon_Claymore_Anchor",
         "weaponType": "WEAPON_CLAYMORE"
     },
     "13101": {
@@ -3585,6 +3613,20 @@
         "qualityType": "QUALITY_ORANGE",
         "ruName": "Золотая клятва льда",
         "weaponIcon": "UI_EquipIcon_Bow_Alkonost",
+        "weaponType": "WEAPON_BOW"
+    },
+    "15517": {
+        "ascensionStats": {
+            "CRIT DMG%": 44.1,
+            "atk": 674
+        },
+        "chsName": "银昼",
+        "enName": "Silverdawn",
+        "frName": "Aube d'argent",
+        "ptName": "Aurora Prateada",
+        "qualityType": "QUALITY_ORANGE",
+        "ruName": "Серебряный рассвет",
+        "weaponIcon": "UI_EquipIcon_Bow_Ullr",
         "weaponType": "WEAPON_BOW"
     }
 }

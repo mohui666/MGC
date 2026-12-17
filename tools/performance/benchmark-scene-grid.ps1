@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][string]$JavaHome,
-    [string]$BaselineJar = 'grasscutter-7.2.0.jar',
+    [string]$BaselineJar = 'grasscutter-7.3.0.jar',
     [string]$CacheFile = 'cache/scene3_grid.json',
     [int]$Warmups = 3,
     [int]$Rounds = 9,

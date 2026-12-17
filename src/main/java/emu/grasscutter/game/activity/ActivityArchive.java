@@ -115,7 +115,7 @@ public final class ActivityArchive {
                 .filter(entry -> ActivityAvailability.isRetained(entry.getKey()))
                 .map(Map.Entry::getValue).toList()));
         root.add("resourceRequirements", JsonUtils.toJson(List.of(
-                "保留当前 7.2.0 客户端及下载资源；JSON 无法替代已被客户端删除的音频、场景和玩法资源。",
+                "保留当前 7.3.0 客户端及下载资源；JSON 无法替代已被客户端删除的音频、场景和玩法资源。",
                 "保留 resources（当前 LunaGC-Resources 资源库）及本服务器 JAR；导入不会补出缺失的玩法实现。",
                 "玩家活动进度单独保存在 MongoDB activities 集合，普通关闭和重开不清空进度。")));
         return root;

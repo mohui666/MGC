@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+
+// CmdId: 27350
+message GetReliquaryOfferingReq {
+  repeated ItemParam item_list = 9;
+  uint32 schedule_id = 12;
+  repeated uint64 reliquary_guid_list = 13;
+}

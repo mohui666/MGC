@@ -2,14 +2,15 @@ package emu.grasscutter.server.packet.send;
 
 import emu.grasscutter.net.packet.BasePacket;
 import emu.grasscutter.net.packet.PacketOpcodes;
-import java.util.Map;
 import emu.grasscutter.net.proto.AllShareCDDataNotifyOuterClass.AllShareCDDataNotify;
 import emu.grasscutter.net.proto.ShareCD._ShareCD;
 import emu.grasscutter.net.proto.ShareCDInfoOuterClass.ShareCDInfo;
+import java.util.Map;
 
 /** S2C AllShareCDDataNotify. */
 public class PacketAllShareCDDataNotify extends BasePacket {
-    public PacketAllShareCDDataNotify(int shareCdId, int chargeIndex, long cdEndTimeMs, boolean isAll) {
+    public PacketAllShareCDDataNotify(
+            int shareCdId, int chargeIndex, long cdEndTimeMs, boolean isAll) {
         super(PacketOpcodes.AllShareCDDataNotify);
         this.setData(encode(Map.of(shareCdId, new long[] {chargeIndex, cdEndTimeMs}), isAll));
     }
@@ -28,11 +29,14 @@ public class PacketAllShareCDDataNotify extends BasePacket {
             long[] pair = e.getValue();
             var shareCd =
                     _ShareCD.newBuilder()
-                            .setHABMJKBLIMA((int) pair[0]) // charge index
+                            .setIndex((int) pair[0]) // charge index
                             .setCdEndTime(pair[1]);
             notify.putShareCdInfoMap(
                     e.getKey(),
-                    ShareCDInfo.newBuilder().setShareCdId(e.getKey()).addShareCdList(shareCd).build());
+                    ShareCDInfo.newBuilder()
+                            .setShareCdId(e.getKey())
+                            .addShareCdList(shareCd)
+                            .build());
         }
         return notify.build();
     }

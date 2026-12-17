@@ -1,6 +1,6 @@
 package emu.grasscutter.server.packet.recv;
 
-import emu.grasscutter.game.dungeons.DomainDungeonHelper;
+import emu.grasscutter.game.home.HomeWorld;
 import emu.grasscutter.game.player.Player.SceneLoadState;
 import emu.grasscutter.game.player.WidgetPetHelper;
 import emu.grasscutter.net.packet.*;
@@ -41,10 +41,6 @@ public class HandlerSceneInitFinishReq extends PacketHandler {
         session.send(new PacketPlayerGameTimeNotify(player));
         session.send(new PacketPlayerEnterSceneInfoNotify(player));
         session.send(new PacketTeamMoonPhaseChangeNotify(player));
-        int hexenzirkelCount = (int) player.getTeamManager().getActiveTeam().stream()
-                .filter(e -> PacketPlayerEnterSceneInfoNotify.getHexenzirkelIds().contains(e.getAvatar().getAvatarId()))
-                .count();
-        session.send(new PacketTeamHexenzirkelChangeNotify(hexenzirkelCount));
         if (!player.getQuestManager().restoreActiveQuestWeather(player.getSceneId())) {
             session.send(new PacketSceneAreaWeatherNotify(player));
         }

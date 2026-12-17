@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+// CmdId: 24281
+message GetParentQuestVideoKeyReq {
+  uint32 parent_quest_id = 3;
+}

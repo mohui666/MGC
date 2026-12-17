@@ -89,7 +89,7 @@ public final class CoopState {
         public MainCoop toProto(Map<Integer, Integer> endings) {
             return MainCoop.newBuilder().setId(chapterId).setSelfConfidence(confidence)
                     .setStatusValue(status).addAllSavePointIdList(savePoints)
-                    .putAllNormalVarMap(normalVars).putAllTempVarMap(tempVars)
+                    .putAllMEOOHLFJNAA(normalVars).putAllIBDNJDLLCKD(tempVars)
                     .putAllSeenEndingMap(endings).build();
         }
     }

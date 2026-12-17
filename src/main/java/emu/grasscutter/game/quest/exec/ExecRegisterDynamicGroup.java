@@ -52,7 +52,11 @@ public class ExecRegisterDynamicGroup extends QuestExecHandler {
         quest.save();
 
         Grasscutter.getLogger()
-                .debug("Registered group {}, suite {} in scene {}", groupId, suiteId, scene.getId());
+                .debug(
+                        "Registered group {}, suite {} in scene {}",
+                        groupId,
+                        suiteId,
+                        scene.getId());
 
         return true;
     }

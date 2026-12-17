@@ -212,13 +212,10 @@ final class ForestScriptActionsTest {
         assertTrue(owner.packets.isEmpty());
         assertEquals(1, guest.packets.size());
         var packet = PlayerEyePointStateNotify.parseFrom(guest.packets.getFirst().getData());
-        assertTrue(packet.getIsUseEyePoint());
-        assertTrue(packet.getIsFilterStreamPos());
+        assertTrue(packet.hasEyePointPos());
         assertEquals(-1, packet.getFixLodLevel());
-        assertEquals(42008, packet.getRegionConfigId());
-        assertEquals(1, packet.getRegionShape());
         assertEquals(70f, packet.getSphereRadius());
-        assertEquals(955, PlayerEyePointStateNotify.SPHERE_RADIUS_FIELD_NUMBER);
+        assertEquals(1793, PlayerEyePointStateNotify.SPHERE_RADIUS_FIELD_NUMBER);
         assertTrue(group.regions.get(42008).pos.equal3d(scene.getScriptEyePoints().viewPosition(guest)));
         assertTrue(actual.equal3d(guest.getPosition()), "a streaming eye never teleports the player");
         assertSame(owner.getPosition(), scene.getScriptEyePoints().viewPosition(owner));
@@ -233,12 +230,12 @@ final class ForestScriptActionsTest {
         assertEquals(-1, lib.ClearPlayerEyePoint(999));
         assertEquals(1, guest.packets.size());
         assertEquals(0, lib.ClearPlayerEyePoint(42008));
-        assertFalse(PlayerEyePointStateNotify.parseFrom(guest.packets.getLast().getData()).getIsUseEyePoint());
+        assertFalse(PlayerEyePointStateNotify.parseFrom(guest.packets.getLast().getData()).hasEyePointPos());
         assertSame(guest.getPosition(), scene.getScriptEyePoints().viewPosition(guest));
         assertEquals(0, lib.SetPlayerEyePoint(42008,42008));
         guest.getPosition().set(group.regions.get(42008).pos).addX(71);
         assertSame(guest.getPosition(), scene.getScriptEyePoints().viewPosition(guest));
-        assertFalse(PlayerEyePointStateNotify.parseFrom(guest.packets.getLast().getData()).getIsUseEyePoint());
+        assertFalse(PlayerEyePointStateNotify.parseFrom(guest.packets.getLast().getData()).hasEyePointPos());
         assertTrue(owner.packets.isEmpty());
     }
 
@@ -266,9 +263,8 @@ final class ForestScriptActionsTest {
         region.size = new Position(20,30,40);
         assertEquals(0, lib.SetPlayerEyePointStream(42008,42008,false));
         var packet = PlayerEyePointStateNotify.parseFrom(guest.packets.getLast().getData());
-        assertFalse(packet.getIsFilterStreamPos());
         assertEquals(20, packet.getCubicSize().getX());
-        assertEquals(328, PlayerEyePointStateNotify.CUBIC_SIZE_FIELD_NUMBER);
+        assertEquals(1327, PlayerEyePointStateNotify.CUBIC_SIZE_FIELD_NUMBER);
         assertEquals(0, lib.ClearPlayerEyePoint(42008));
         assertEquals(0, lib.SetPlayerEyePointLOD(42008,42008,3));
         assertEquals(3, PlayerEyePointStateNotify.parseFrom(guest.packets.getLast().getData()).getFixLodLevel());
@@ -305,19 +301,10 @@ final class ForestScriptActionsTest {
         assertTrue(owner.packets.isEmpty());
         var data = BeginCameraSceneLookNotify.parseFrom(guest.packets.getLast().getData());
         assertEquals(1.5f, data.getDuration());
-        assertEquals(1, data.getLookPos().getX());
-        assertEquals(6, data.getFollowPos().getZ());
-        assertTrue(data.getIsForce()); assertTrue(data.getIsAllowInput());
-        assertFalse(data.getIsRecoverKeepCurrent());
-        assertTrue(data.getIsSetFollowPos()); assertTrue(data.getIsForceWalk());
-        assertTrue(data.getIsChangePlayMode()); assertTrue(data.getIsSetScreenXy());
-        assertEquals(0.25f,data.getScreenX()); assertEquals(0.75f,data.getScreenY());
         assertEquals(List.of("first","second"), data.getOtherParamsList());
-        assertEquals(1,data.getKeepRotType()); assertEquals(4,data.getCustomRadius());
-        assertEquals(1,data.getDisableProtect()); assertEquals(2,data.getBlendType());
-        assertEquals(0.5f,data.getBlendDuration()); assertTrue(data.getIsAbsFollowPos());
-        assertEquals(1095, BeginCameraSceneLookNotify.IS_ABS_FOLLOW_POS_FIELD_NUMBER);
-        assertEquals(1947, BeginCameraSceneLookNotify.ENTITY_ID_FIELD_NUMBER);
+        assertEquals(1, data.getKeepRotTypeValue());
+        assertEquals(651, BeginCameraSceneLookNotify.ENTITY_ID_FIELD_NUMBER);
+        assertEquals(14, BeginCameraSceneLookNotify.DURATION_FIELD_NUMBER);
     }
 
     @Test
@@ -331,7 +318,7 @@ final class ForestScriptActionsTest {
         assertEquals(-1, lib.BeginCameraSceneLook(values));
         scene.getScheduler().getTask(0).run();
         var data = BeginCameraSceneLookNotify.parseFrom(guest.packets.getLast().getData());
-        assertEquals(-315.838f,data.getLookPos().getX());
+        assertEquals(emu.grasscutter.net.packet.PacketOpcodes.BeginCameraSceneLookNotify, guest.packets.getLast().getOpcode());
         assertEquals(2,data.getDuration());
         assertTrue(owner.packets.isEmpty());
     }

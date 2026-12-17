@@ -48,7 +48,7 @@ final class QuestFreeMoonPhaseTest {
         assertEquals(0, wire.readTag());
 
         var updated = _TeamMoonPhaseChangeNotify.parseFrom(new PacketTeamMoonPhaseChangeNotify(player).getData());
-        assertEquals(2, updated.getLIAGEGINEPH());
+        assertEquals(2, updated.getMoonPhaseLevel());
         assertEquals(20000, updated.getMoonPhaseType());
         assertFalse(updated.getIsActivateDamseletteFreeMoonPhase());
     }

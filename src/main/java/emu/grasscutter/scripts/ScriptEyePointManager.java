@@ -84,12 +84,11 @@ public final class ScriptEyePointManager {
     }
 
     private static void send(Player player, Eye eye) {
-        var data = PlayerEyePointStateNotify.newBuilder().setIsUseEyePoint(eye != null);
+        var data = PlayerEyePointStateNotify.newBuilder();
         if (eye != null) {
             var region = eye.target().getMetaRegion();
-            data.setFixLodLevel(eye.lod()).setIsFilterStreamPos(eye.stream())
-                    .setEyePointPos(eye.target().getPosition().toProto()).setRegionShape(region.shape)
-                    .setRegionConfigId(region.config_id);
+            data.setFixLodLevel(eye.lod())
+                    .setEyePointPos(eye.target().getPosition().toProto());
             if (region.shape == ScriptRegionShape.SPHERE) data.setSphereRadius(region.radius);
             else data.setCubicSize(region.size.toProto());
         }

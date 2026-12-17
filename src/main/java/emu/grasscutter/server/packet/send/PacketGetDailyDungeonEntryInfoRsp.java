@@ -15,12 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Adventurer Handbook → Domains.
- *
- * <p>7.0 was encoded by hand in two candidate layouts because the generated 7.0 class was
- * unreliable; the 7.1 classes carry the same fields by name, so there is one layout again.
- */
+/** Domain list for the Adventurer Handbook. */
 public class PacketGetDailyDungeonEntryInfoRsp extends BasePacket {
 
     public PacketGetDailyDungeonEntryInfoRsp(Integer sceneID) {
@@ -68,7 +63,8 @@ public class PacketGetDailyDungeonEntryInfoRsp extends BasePacket {
         return rsp.build();
     }
 
-    private static DailyDungeonEntryInfo buildEntry(DungeonEntryData data, Player player, int playerLevel) {
+    private static DailyDungeonEntryInfo buildEntry(
+            DungeonEntryData data, Player player, int playerLevel) {
         int[] dungeonIds = resolveDungeonIds(data);
         if (dungeonIds == null || dungeonIds.length == 0) {
             return null;
@@ -85,24 +81,28 @@ public class PacketGetDailyDungeonEntryInfoRsp extends BasePacket {
 
         // Do not advertise an unexplored entrance as quick-open or an uncleared
         // dungeon as completed just to make the handbook page populate.
-        boolean unlocked = player != null
-                && player.getUnlockedScenePoints(data.getSceneId()).contains(data.getDungeonEntryId())
-                && !player.isScenePointForceLocked(data.getSceneId(), data.getDungeonEntryId());
-        boolean passed = player != null
-                && player.getPlayerProgress() != null
-                && player.getPlayerProgress().getCompletedDungeons() != null
-                && player.getPlayerProgress().getCompletedDungeons().contains(recommend);
+        boolean unlocked =
+                player != null
+                        && player.getUnlockedScenePoints(data.getSceneId())
+                                .contains(data.getDungeonEntryId())
+                        && !player.isScenePointForceLocked(
+                                data.getSceneId(), data.getDungeonEntryId());
+        boolean passed =
+                player != null
+                        && player.getPlayerProgress() != null
+                        && player.getPlayerProgress().getCompletedDungeons() != null
+                        && player.getPlayerProgress().getCompletedDungeons().contains(recommend);
 
         return DailyDungeonEntryInfo.newBuilder()
-                .setEDEOIILGGJC(true)
+                .setIsOpen(true)
                 .setIsQuickOpen(unlocked)
                 .setRecommendDungeonId(recommend)
                 .setRecommendDungeonEntryInfo(
                         DungeonEntryInfo.newBuilder().setDungeonId(recommend).setIsPassed(passed))
-                .setAKNPDDFHEKO(true)
+                .setOONKFEGJOMM(true)
                 .setDungeonEntryId(data.getDungeonEntryId())
                 .setDungeonEntryConfigId(data.getId())
-                .addAllODDLACNLJOF(ordered)
+                .addAllDungeonIdList(ordered)
                 .build();
     }
 

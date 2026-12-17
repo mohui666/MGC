@@ -168,3 +168,5 @@ __pycache__/
 
 # Runtime offering progress belongs to local players.
 /data/offering_levels.json
+
+/native/scene-grid/target/

@@ -31,18 +31,22 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>uint32 cur_coop_point = 7;</code>
+     * <code>uint32 cur_coop_point = 4;</code>
      * @return The curCoopPoint.
      */
     int getCurCoopPoint();
 
     /**
-     * <code>bool is_have_progress = 15;</code>
+     * <code>bool is_have_progress = 7;</code>
      * @return The isHaveProgress.
      */
     boolean getIsHaveProgress();
   }
   /**
+   * <pre>
+   * CmdId: 26616
+   * </pre>
+   *
    * Protobuf type {@code CoopProgressUpdateNotify}
    */
   public static final class CoopProgressUpdateNotify extends
@@ -84,10 +88,10 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
               emu.grasscutter.net.proto.CoopProgressUpdateNotifyOuterClass.CoopProgressUpdateNotify.class, emu.grasscutter.net.proto.CoopProgressUpdateNotifyOuterClass.CoopProgressUpdateNotify.Builder.class);
     }
 
-    public static final int CUR_COOP_POINT_FIELD_NUMBER = 7;
+    public static final int CUR_COOP_POINT_FIELD_NUMBER = 4;
     private int curCoopPoint_ = 0;
     /**
-     * <code>uint32 cur_coop_point = 7;</code>
+     * <code>uint32 cur_coop_point = 4;</code>
      * @return The curCoopPoint.
      */
     @java.lang.Override
@@ -95,10 +99,10 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
       return curCoopPoint_;
     }
 
-    public static final int IS_HAVE_PROGRESS_FIELD_NUMBER = 15;
+    public static final int IS_HAVE_PROGRESS_FIELD_NUMBER = 7;
     private boolean isHaveProgress_ = false;
     /**
-     * <code>bool is_have_progress = 15;</code>
+     * <code>bool is_have_progress = 7;</code>
      * @return The isHaveProgress.
      */
     @java.lang.Override
@@ -121,10 +125,10 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       if (curCoopPoint_ != 0) {
-        output.writeUInt32(7, curCoopPoint_);
+        output.writeUInt32(4, curCoopPoint_);
       }
       if (isHaveProgress_ != false) {
-        output.writeBool(15, isHaveProgress_);
+        output.writeBool(7, isHaveProgress_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -132,11 +136,11 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
       int size = 0;
       if (curCoopPoint_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(7, curCoopPoint_);
+          .computeUInt32Size(4, curCoopPoint_);
       }
       if (isHaveProgress_ != false) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(15, isHaveProgress_);
+          .computeBoolSize(7, isHaveProgress_);
       }
       return size;
     }
@@ -280,6 +284,10 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 26616
+     * </pre>
+     *
      * Protobuf type {@code CoopProgressUpdateNotify}
      */
     public static final class Builder extends
@@ -398,16 +406,16 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
               case 0:
                 done = true;
                 break;
-              case 56: {
+              case 32: {
                 curCoopPoint_ = input.readUInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 56
-              case 120: {
+              } // case 32
+              case 56: {
                 isHaveProgress_ = input.readBool();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 120
+              } // case 56
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -427,7 +435,7 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
 
       private int curCoopPoint_ ;
       /**
-       * <code>uint32 cur_coop_point = 7;</code>
+       * <code>uint32 cur_coop_point = 4;</code>
        * @return The curCoopPoint.
        */
       @java.lang.Override
@@ -435,7 +443,7 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
         return curCoopPoint_;
       }
       /**
-       * <code>uint32 cur_coop_point = 7;</code>
+       * <code>uint32 cur_coop_point = 4;</code>
        * @param value The curCoopPoint to set.
        * @return This builder for chaining.
        */
@@ -447,7 +455,7 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
         return this;
       }
       /**
-       * <code>uint32 cur_coop_point = 7;</code>
+       * <code>uint32 cur_coop_point = 4;</code>
        * @return This builder for chaining.
        */
       public Builder clearCurCoopPoint() {
@@ -459,7 +467,7 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
 
       private boolean isHaveProgress_ ;
       /**
-       * <code>bool is_have_progress = 15;</code>
+       * <code>bool is_have_progress = 7;</code>
        * @return The isHaveProgress.
        */
       @java.lang.Override
@@ -467,7 +475,7 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
         return isHaveProgress_;
       }
       /**
-       * <code>bool is_have_progress = 15;</code>
+       * <code>bool is_have_progress = 7;</code>
        * @param value The isHaveProgress to set.
        * @return This builder for chaining.
        */
@@ -479,7 +487,7 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
         return this;
       }
       /**
-       * <code>bool is_have_progress = 15;</code>
+       * <code>bool is_have_progress = 7;</code>
        * @return This builder for chaining.
        */
       public Builder clearIsHaveProgress() {
@@ -555,8 +563,8 @@ public final class CoopProgressUpdateNotifyOuterClass extends com.google.protobu
   static {
     java.lang.String[] descriptorData = {
       "\n\036CoopProgressUpdateNotify.proto\"L\n\030Coop" +
-      "ProgressUpdateNotify\022\026\n\016cur_coop_point\030\007" +
-      " \001(\r\022\030\n\020is_have_progress\030\017 \001(\010B\033\n\031emu.gr" +
+      "ProgressUpdateNotify\022\026\n\016cur_coop_point\030\004" +
+      " \001(\r\022\030\n\020is_have_progress\030\007 \001(\010B\033\n\031emu.gr" +
       "asscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor

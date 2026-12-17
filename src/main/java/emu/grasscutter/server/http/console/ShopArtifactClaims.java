@@ -9,7 +9,7 @@ import emu.grasscutter.server.game.GameSessionManager;
 import emu.grasscutter.server.http.Router;
 import emu.grasscutter.utils.FileUtils;
 import emu.grasscutter.utils.JsonUtils;
-import io.javalin.Javalin;
+import io.javalin.config.RoutesConfig;
 import io.javalin.http.Context;
 import io.javalin.http.HttpResponseException;
 import java.io.ByteArrayInputStream;
@@ -20,7 +20,7 @@ import java.util.function.Function;
 
 /** Personal claims reuse the console's native artifact validation, preview and inventory result. */
 public final class ShopArtifactClaims implements Router {
-    private static Javalin installed;
+    private static RoutesConfig installed;
     private static volatile byte[] pageOverride;
 
     /** The online installer supplies the page from its own new runtime JAR. */
@@ -33,14 +33,14 @@ public final class ShopArtifactClaims implements Router {
         return html == null ? FileUtils.readResourceAsStream("/html/shop-search.html") : new ByteArrayInputStream(html);
     }
 
-    public static synchronized void install(Javalin javalin) {
+    public static synchronized void install(RoutesConfig javalin) {
         if (installed == javalin) return;
         new ShopArtifactClaims().applyRoutes(javalin);
         installed = javalin;
     }
 
     @Override
-    public void applyRoutes(Javalin javalin) {
+    public void applyRoutes(io.javalin.config.RoutesConfig javalin) {
         javalin.get("/shop-search/api/artifacts", ctx -> api(ctx, player -> WebConsoleArtifacts.catalog()));
         javalin.post("/shop-search/api/artifacts/preview", ctx -> {
             String body = ctx.body();

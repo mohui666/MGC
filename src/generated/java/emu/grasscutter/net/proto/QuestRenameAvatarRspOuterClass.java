@@ -31,51 +31,55 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>int32 retcode = 3;</code>
+     * <code>int32 retcode = 1;</code>
      * @return The retcode.
      */
     int getRetcode();
 
     /**
-     * <code>bool is_check_only = 6;</code>
-     * @return The isCheckOnly.
+     * <code>bool is_check = 3;</code>
+     * @return The isCheck.
      */
-    boolean getIsCheckOnly();
+    boolean getIsCheck();
 
     /**
-     * <code>string avatar_name = 7;</code>
+     * <code>uint32 rename_id = 5;</code>
+     * @return The renameId.
+     */
+    int getRenameId();
+
+    /**
+     * <code>string avatar_name = 12;</code>
      * @return The avatarName.
      */
     java.lang.String getAvatarName();
     /**
-     * <code>string avatar_name = 7;</code>
+     * <code>string avatar_name = 12;</code>
      * @return The bytes for avatarName.
      */
     com.google.protobuf.ByteString
         getAvatarNameBytes();
 
     /**
-     * <code>uint32 rename_id = 12;</code>
-     * @return The renameId.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
+     * @return Whether the kNDIBGJFDEC field is set.
      */
-    int getRenameId();
-
+    boolean hasKNDIBGJFDEC();
     /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
-     * @return Whether the pLDMEKAFKCJ field is set.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
+     * @return The kNDIBGJFDEC.
      */
-    boolean hasPLDMEKAFKCJ();
+    emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo getKNDIBGJFDEC();
     /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
-     * @return The pLDMEKAFKCJ.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
      */
-    emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH getPLDMEKAFKCJ();
-    /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
-     */
-    emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder getPLDMEKAFKCJOrBuilder();
+    emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder getKNDIBGJFDECOrBuilder();
   }
   /**
+   * <pre>
+   * CmdId: 1329
+   * </pre>
+   *
    * Protobuf type {@code QuestRenameAvatarRsp}
    */
   public static final class QuestRenameAvatarRsp extends
@@ -119,10 +123,10 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
     }
 
     private int bitField0_;
-    public static final int RETCODE_FIELD_NUMBER = 3;
+    public static final int RETCODE_FIELD_NUMBER = 1;
     private int retcode_ = 0;
     /**
-     * <code>int32 retcode = 3;</code>
+     * <code>int32 retcode = 1;</code>
      * @return The retcode.
      */
     @java.lang.Override
@@ -130,22 +134,33 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       return retcode_;
     }
 
-    public static final int IS_CHECK_ONLY_FIELD_NUMBER = 6;
-    private boolean isCheckOnly_ = false;
+    public static final int IS_CHECK_FIELD_NUMBER = 3;
+    private boolean isCheck_ = false;
     /**
-     * <code>bool is_check_only = 6;</code>
-     * @return The isCheckOnly.
+     * <code>bool is_check = 3;</code>
+     * @return The isCheck.
      */
     @java.lang.Override
-    public boolean getIsCheckOnly() {
-      return isCheckOnly_;
+    public boolean getIsCheck() {
+      return isCheck_;
     }
 
-    public static final int AVATAR_NAME_FIELD_NUMBER = 7;
+    public static final int RENAME_ID_FIELD_NUMBER = 5;
+    private int renameId_ = 0;
+    /**
+     * <code>uint32 rename_id = 5;</code>
+     * @return The renameId.
+     */
+    @java.lang.Override
+    public int getRenameId() {
+      return renameId_;
+    }
+
+    public static final int AVATAR_NAME_FIELD_NUMBER = 12;
     @SuppressWarnings("serial")
     private volatile java.lang.Object avatarName_ = "";
     /**
-     * <code>string avatar_name = 7;</code>
+     * <code>string avatar_name = 12;</code>
      * @return The avatarName.
      */
     @java.lang.Override
@@ -162,7 +177,7 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       }
     }
     /**
-     * <code>string avatar_name = 7;</code>
+     * <code>string avatar_name = 12;</code>
      * @return The bytes for avatarName.
      */
     @java.lang.Override
@@ -180,41 +195,30 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       }
     }
 
-    public static final int RENAME_ID_FIELD_NUMBER = 12;
-    private int renameId_ = 0;
+    public static final int KNDIBGJFDEC_FIELD_NUMBER = 13;
+    private emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo kNDIBGJFDEC_;
     /**
-     * <code>uint32 rename_id = 12;</code>
-     * @return The renameId.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
+     * @return Whether the kNDIBGJFDEC field is set.
      */
     @java.lang.Override
-    public int getRenameId() {
-      return renameId_;
-    }
-
-    public static final int PLDMEKAFKCJ_FIELD_NUMBER = 13;
-    private emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH pLDMEKAFKCJ_;
-    /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
-     * @return Whether the pLDMEKAFKCJ field is set.
-     */
-    @java.lang.Override
-    public boolean hasPLDMEKAFKCJ() {
+    public boolean hasKNDIBGJFDEC() {
       return ((bitField0_ & 0x00000001) != 0);
     }
     /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
-     * @return The pLDMEKAFKCJ.
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
+     * @return The kNDIBGJFDEC.
      */
     @java.lang.Override
-    public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH getPLDMEKAFKCJ() {
-      return pLDMEKAFKCJ_ == null ? emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+    public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo getKNDIBGJFDEC() {
+      return kNDIBGJFDEC_ == null ? emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
     }
     /**
-     * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+     * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
      */
     @java.lang.Override
-    public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder getPLDMEKAFKCJOrBuilder() {
-      return pLDMEKAFKCJ_ == null ? emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+    public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder getKNDIBGJFDECOrBuilder() {
+      return kNDIBGJFDEC_ == null ? emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -232,19 +236,19 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       if (retcode_ != 0) {
-        output.writeInt32(3, retcode_);
+        output.writeInt32(1, retcode_);
       }
-      if (isCheckOnly_ != false) {
-        output.writeBool(6, isCheckOnly_);
-      }
-      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(avatarName_)) {
-        com.google.protobuf.GeneratedMessage.writeString(output, 7, avatarName_);
+      if (isCheck_ != false) {
+        output.writeBool(3, isCheck_);
       }
       if (renameId_ != 0) {
-        output.writeUInt32(12, renameId_);
+        output.writeUInt32(5, renameId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(avatarName_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 12, avatarName_);
       }
       if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeMessage(13, getPLDMEKAFKCJ());
+        output.writeMessage(13, getKNDIBGJFDEC());
       }
       getUnknownFields().writeTo(output);
     }
@@ -252,22 +256,22 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       int size = 0;
       if (retcode_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, retcode_);
+          .computeInt32Size(1, retcode_);
       }
-      if (isCheckOnly_ != false) {
+      if (isCheck_ != false) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(6, isCheckOnly_);
-      }
-      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(avatarName_)) {
-        size += com.google.protobuf.GeneratedMessage.computeStringSize(7, avatarName_);
+          .computeBoolSize(3, isCheck_);
       }
       if (renameId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(12, renameId_);
+          .computeUInt32Size(5, renameId_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(avatarName_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(12, avatarName_);
       }
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(13, getPLDMEKAFKCJ());
+          .computeMessageSize(13, getKNDIBGJFDEC());
       }
       return size;
     }
@@ -295,16 +299,16 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
 
       if (getRetcode()
           != other.getRetcode()) return false;
-      if (getIsCheckOnly()
-          != other.getIsCheckOnly()) return false;
-      if (!getAvatarName()
-          .equals(other.getAvatarName())) return false;
+      if (getIsCheck()
+          != other.getIsCheck()) return false;
       if (getRenameId()
           != other.getRenameId()) return false;
-      if (hasPLDMEKAFKCJ() != other.hasPLDMEKAFKCJ()) return false;
-      if (hasPLDMEKAFKCJ()) {
-        if (!getPLDMEKAFKCJ()
-            .equals(other.getPLDMEKAFKCJ())) return false;
+      if (!getAvatarName()
+          .equals(other.getAvatarName())) return false;
+      if (hasKNDIBGJFDEC() != other.hasKNDIBGJFDEC()) return false;
+      if (hasKNDIBGJFDEC()) {
+        if (!getKNDIBGJFDEC()
+            .equals(other.getKNDIBGJFDEC())) return false;
       }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
@@ -319,16 +323,16 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + RETCODE_FIELD_NUMBER;
       hash = (53 * hash) + getRetcode();
-      hash = (37 * hash) + IS_CHECK_ONLY_FIELD_NUMBER;
+      hash = (37 * hash) + IS_CHECK_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getIsCheckOnly());
-      hash = (37 * hash) + AVATAR_NAME_FIELD_NUMBER;
-      hash = (53 * hash) + getAvatarName().hashCode();
+          getIsCheck());
       hash = (37 * hash) + RENAME_ID_FIELD_NUMBER;
       hash = (53 * hash) + getRenameId();
-      if (hasPLDMEKAFKCJ()) {
-        hash = (37 * hash) + PLDMEKAFKCJ_FIELD_NUMBER;
-        hash = (53 * hash) + getPLDMEKAFKCJ().hashCode();
+      hash = (37 * hash) + AVATAR_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getAvatarName().hashCode();
+      if (hasKNDIBGJFDEC()) {
+        hash = (37 * hash) + KNDIBGJFDEC_FIELD_NUMBER;
+        hash = (53 * hash) + getKNDIBGJFDEC().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -428,6 +432,10 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 1329
+     * </pre>
+     *
      * Protobuf type {@code QuestRenameAvatarRsp}
      */
     public static final class Builder extends
@@ -460,7 +468,7 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage
                 .alwaysUseFieldBuilders) {
-          internalGetPLDMEKAFKCJFieldBuilder();
+          internalGetKNDIBGJFDECFieldBuilder();
         }
       }
       @java.lang.Override
@@ -468,13 +476,13 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         super.clear();
         bitField0_ = 0;
         retcode_ = 0;
-        isCheckOnly_ = false;
-        avatarName_ = "";
+        isCheck_ = false;
         renameId_ = 0;
-        pLDMEKAFKCJ_ = null;
-        if (pLDMEKAFKCJBuilder_ != null) {
-          pLDMEKAFKCJBuilder_.dispose();
-          pLDMEKAFKCJBuilder_ = null;
+        avatarName_ = "";
+        kNDIBGJFDEC_ = null;
+        if (kNDIBGJFDECBuilder_ != null) {
+          kNDIBGJFDECBuilder_.dispose();
+          kNDIBGJFDECBuilder_ = null;
         }
         return this;
       }
@@ -513,19 +521,19 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
           result.retcode_ = retcode_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.isCheckOnly_ = isCheckOnly_;
+          result.isCheck_ = isCheck_;
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.avatarName_ = avatarName_;
+          result.renameId_ = renameId_;
         }
         if (((from_bitField0_ & 0x00000008) != 0)) {
-          result.renameId_ = renameId_;
+          result.avatarName_ = avatarName_;
         }
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000010) != 0)) {
-          result.pLDMEKAFKCJ_ = pLDMEKAFKCJBuilder_ == null
-              ? pLDMEKAFKCJ_
-              : pLDMEKAFKCJBuilder_.build();
+          result.kNDIBGJFDEC_ = kNDIBGJFDECBuilder_ == null
+              ? kNDIBGJFDEC_
+              : kNDIBGJFDECBuilder_.build();
           to_bitField0_ |= 0x00000001;
         }
         result.bitField0_ |= to_bitField0_;
@@ -546,19 +554,19 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         if (other.getRetcode() != 0) {
           setRetcode(other.getRetcode());
         }
-        if (other.getIsCheckOnly() != false) {
-          setIsCheckOnly(other.getIsCheckOnly());
-        }
-        if (!other.getAvatarName().isEmpty()) {
-          avatarName_ = other.avatarName_;
-          bitField0_ |= 0x00000004;
-          onChanged();
+        if (other.getIsCheck() != false) {
+          setIsCheck(other.getIsCheck());
         }
         if (other.getRenameId() != 0) {
           setRenameId(other.getRenameId());
         }
-        if (other.hasPLDMEKAFKCJ()) {
-          mergePLDMEKAFKCJ(other.getPLDMEKAFKCJ());
+        if (!other.getAvatarName().isEmpty()) {
+          avatarName_ = other.avatarName_;
+          bitField0_ |= 0x00000008;
+          onChanged();
+        }
+        if (other.hasKNDIBGJFDEC()) {
+          mergeKNDIBGJFDEC(other.getKNDIBGJFDEC());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -584,29 +592,29 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
               case 0:
                 done = true;
                 break;
-              case 24: {
+              case 8: {
                 retcode_ = input.readInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 24
-              case 48: {
-                isCheckOnly_ = input.readBool();
+              } // case 8
+              case 24: {
+                isCheck_ = input.readBool();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 48
-              case 58: {
-                avatarName_ = input.readStringRequireUtf8();
+              } // case 24
+              case 40: {
+                renameId_ = input.readUInt32();
                 bitField0_ |= 0x00000004;
                 break;
-              } // case 58
-              case 96: {
-                renameId_ = input.readUInt32();
+              } // case 40
+              case 98: {
+                avatarName_ = input.readStringRequireUtf8();
                 bitField0_ |= 0x00000008;
                 break;
-              } // case 96
+              } // case 98
               case 106: {
                 input.readMessage(
-                    internalGetPLDMEKAFKCJFieldBuilder().getBuilder(),
+                    internalGetKNDIBGJFDECFieldBuilder().getBuilder(),
                     extensionRegistry);
                 bitField0_ |= 0x00000010;
                 break;
@@ -630,7 +638,7 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
 
       private int retcode_ ;
       /**
-       * <code>int32 retcode = 3;</code>
+       * <code>int32 retcode = 1;</code>
        * @return The retcode.
        */
       @java.lang.Override
@@ -638,7 +646,7 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         return retcode_;
       }
       /**
-       * <code>int32 retcode = 3;</code>
+       * <code>int32 retcode = 1;</code>
        * @param value The retcode to set.
        * @return This builder for chaining.
        */
@@ -650,7 +658,7 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         return this;
       }
       /**
-       * <code>int32 retcode = 3;</code>
+       * <code>int32 retcode = 1;</code>
        * @return This builder for chaining.
        */
       public Builder clearRetcode() {
@@ -660,41 +668,73 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         return this;
       }
 
-      private boolean isCheckOnly_ ;
+      private boolean isCheck_ ;
       /**
-       * <code>bool is_check_only = 6;</code>
-       * @return The isCheckOnly.
+       * <code>bool is_check = 3;</code>
+       * @return The isCheck.
        */
       @java.lang.Override
-      public boolean getIsCheckOnly() {
-        return isCheckOnly_;
+      public boolean getIsCheck() {
+        return isCheck_;
       }
       /**
-       * <code>bool is_check_only = 6;</code>
-       * @param value The isCheckOnly to set.
+       * <code>bool is_check = 3;</code>
+       * @param value The isCheck to set.
        * @return This builder for chaining.
        */
-      public Builder setIsCheckOnly(boolean value) {
+      public Builder setIsCheck(boolean value) {
 
-        isCheckOnly_ = value;
+        isCheck_ = value;
         bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>bool is_check_only = 6;</code>
+       * <code>bool is_check = 3;</code>
        * @return This builder for chaining.
        */
-      public Builder clearIsCheckOnly() {
+      public Builder clearIsCheck() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        isCheckOnly_ = false;
+        isCheck_ = false;
+        onChanged();
+        return this;
+      }
+
+      private int renameId_ ;
+      /**
+       * <code>uint32 rename_id = 5;</code>
+       * @return The renameId.
+       */
+      @java.lang.Override
+      public int getRenameId() {
+        return renameId_;
+      }
+      /**
+       * <code>uint32 rename_id = 5;</code>
+       * @param value The renameId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRenameId(int value) {
+
+        renameId_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 rename_id = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRenameId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        renameId_ = 0;
         onChanged();
         return this;
       }
 
       private java.lang.Object avatarName_ = "";
       /**
-       * <code>string avatar_name = 7;</code>
+       * <code>string avatar_name = 12;</code>
        * @return The avatarName.
        */
       public java.lang.String getAvatarName() {
@@ -710,7 +750,7 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         }
       }
       /**
-       * <code>string avatar_name = 7;</code>
+       * <code>string avatar_name = 12;</code>
        * @return The bytes for avatarName.
        */
       public com.google.protobuf.ByteString
@@ -727,7 +767,7 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         }
       }
       /**
-       * <code>string avatar_name = 7;</code>
+       * <code>string avatar_name = 12;</code>
        * @param value The avatarName to set.
        * @return This builder for chaining.
        */
@@ -735,22 +775,22 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
           java.lang.String value) {
         java.util.Objects.requireNonNull(value);
         avatarName_ = value;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
       /**
-       * <code>string avatar_name = 7;</code>
+       * <code>string avatar_name = 12;</code>
        * @return This builder for chaining.
        */
       public Builder clearAvatarName() {
         avatarName_ = getDefaultInstance().getAvatarName();
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000008);
         onChanged();
         return this;
       }
       /**
-       * <code>string avatar_name = 7;</code>
+       * <code>string avatar_name = 12;</code>
        * @param value The bytes for avatarName to set.
        * @return This builder for chaining.
        */
@@ -759,160 +799,128 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
         java.util.Objects.requireNonNull(value);
         checkByteStringIsUtf8(value);
         avatarName_ = value;
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return this;
-      }
-
-      private int renameId_ ;
-      /**
-       * <code>uint32 rename_id = 12;</code>
-       * @return The renameId.
-       */
-      @java.lang.Override
-      public int getRenameId() {
-        return renameId_;
-      }
-      /**
-       * <code>uint32 rename_id = 12;</code>
-       * @param value The renameId to set.
-       * @return This builder for chaining.
-       */
-      public Builder setRenameId(int value) {
-
-        renameId_ = value;
         bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
-      /**
-       * <code>uint32 rename_id = 12;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearRenameId() {
-        bitField0_ = (bitField0_ & ~0x00000008);
-        renameId_ = 0;
-        onChanged();
-        return this;
-      }
 
-      private emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH pLDMEKAFKCJ_;
+      private emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo kNDIBGJFDEC_;
       private com.google.protobuf.SingleFieldBuilder<
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder> pLDMEKAFKCJBuilder_;
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder> kNDIBGJFDECBuilder_;
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
-       * @return Whether the pLDMEKAFKCJ field is set.
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
+       * @return Whether the kNDIBGJFDEC field is set.
        */
-      public boolean hasPLDMEKAFKCJ() {
+      public boolean hasKNDIBGJFDEC() {
         return ((bitField0_ & 0x00000010) != 0);
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
-       * @return The pLDMEKAFKCJ.
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
+       * @return The kNDIBGJFDEC.
        */
-      public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH getPLDMEKAFKCJ() {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          return pLDMEKAFKCJ_ == null ? emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+      public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo getKNDIBGJFDEC() {
+        if (kNDIBGJFDECBuilder_ == null) {
+          return kNDIBGJFDEC_ == null ? emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
         } else {
-          return pLDMEKAFKCJBuilder_.getMessage();
+          return kNDIBGJFDECBuilder_.getMessage();
         }
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
        */
-      public Builder setPLDMEKAFKCJ(emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH value) {
-        if (pLDMEKAFKCJBuilder_ == null) {
+      public Builder setKNDIBGJFDEC(emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo value) {
+        if (kNDIBGJFDECBuilder_ == null) {
           java.util.Objects.requireNonNull(value);
-          pLDMEKAFKCJ_ = value;
+          kNDIBGJFDEC_ = value;
         } else {
-          pLDMEKAFKCJBuilder_.setMessage(value);
+          kNDIBGJFDECBuilder_.setMessage(value);
         }
         bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
        */
-      public Builder setPLDMEKAFKCJ(
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder builderForValue) {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          pLDMEKAFKCJ_ = builderForValue.build();
+      public Builder setKNDIBGJFDEC(
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder builderForValue) {
+        if (kNDIBGJFDECBuilder_ == null) {
+          kNDIBGJFDEC_ = builderForValue.build();
         } else {
-          pLDMEKAFKCJBuilder_.setMessage(builderForValue.build());
+          kNDIBGJFDECBuilder_.setMessage(builderForValue.build());
         }
         bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
        */
-      public Builder mergePLDMEKAFKCJ(emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH value) {
-        if (pLDMEKAFKCJBuilder_ == null) {
+      public Builder mergeKNDIBGJFDEC(emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo value) {
+        if (kNDIBGJFDECBuilder_ == null) {
           if (((bitField0_ & 0x00000010) != 0) &&
-            pLDMEKAFKCJ_ != null &&
-            pLDMEKAFKCJ_ != emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance()) {
-            getPLDMEKAFKCJBuilder().mergeFrom(value);
+            kNDIBGJFDEC_ != null &&
+            kNDIBGJFDEC_ != emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance()) {
+            getKNDIBGJFDECBuilder().mergeFrom(value);
           } else {
-            pLDMEKAFKCJ_ = value;
+            kNDIBGJFDEC_ = value;
           }
         } else {
-          pLDMEKAFKCJBuilder_.mergeFrom(value);
+          kNDIBGJFDECBuilder_.mergeFrom(value);
         }
-        if (pLDMEKAFKCJ_ != null) {
+        if (kNDIBGJFDEC_ != null) {
           bitField0_ |= 0x00000010;
           onChanged();
         }
         return this;
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
        */
-      public Builder clearPLDMEKAFKCJ() {
+      public Builder clearKNDIBGJFDEC() {
         bitField0_ = (bitField0_ & ~0x00000010);
-        pLDMEKAFKCJ_ = null;
-        if (pLDMEKAFKCJBuilder_ != null) {
-          pLDMEKAFKCJBuilder_.dispose();
-          pLDMEKAFKCJBuilder_ = null;
+        kNDIBGJFDEC_ = null;
+        if (kNDIBGJFDECBuilder_ != null) {
+          kNDIBGJFDECBuilder_.dispose();
+          kNDIBGJFDECBuilder_ = null;
         }
         onChanged();
         return this;
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
        */
-      public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder getPLDMEKAFKCJBuilder() {
+      public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder getKNDIBGJFDECBuilder() {
         bitField0_ |= 0x00000010;
         onChanged();
-        return internalGetPLDMEKAFKCJFieldBuilder().getBuilder();
+        return internalGetKNDIBGJFDECFieldBuilder().getBuilder();
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
        */
-      public emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder getPLDMEKAFKCJOrBuilder() {
-        if (pLDMEKAFKCJBuilder_ != null) {
-          return pLDMEKAFKCJBuilder_.getMessageOrBuilder();
+      public emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder getKNDIBGJFDECOrBuilder() {
+        if (kNDIBGJFDECBuilder_ != null) {
+          return kNDIBGJFDECBuilder_.getMessageOrBuilder();
         } else {
-          return pLDMEKAFKCJ_ == null ?
-              emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.getDefaultInstance() : pLDMEKAFKCJ_;
+          return kNDIBGJFDEC_ == null ?
+              emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.getDefaultInstance() : kNDIBGJFDEC_;
         }
       }
       /**
-       * <code>.FBBKMKEDGPH PLDMEKAFKCJ = 13;</code>
+       * <code>.AvatarRenameCooldownInfo KNDIBGJFDEC = 13;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder> 
-          internalGetPLDMEKAFKCJFieldBuilder() {
-        if (pLDMEKAFKCJBuilder_ == null) {
-          pLDMEKAFKCJBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPH.Builder, emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.FBBKMKEDGPHOrBuilder>(
-                  getPLDMEKAFKCJ(),
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder> 
+          internalGetKNDIBGJFDECFieldBuilder() {
+        if (kNDIBGJFDECBuilder_ == null) {
+          kNDIBGJFDECBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfo.Builder, emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.AvatarRenameCooldownInfoOrBuilder>(
+                  getKNDIBGJFDEC(),
                   getParentForChildren(),
                   isClean());
-          pLDMEKAFKCJ_ = null;
+          kNDIBGJFDEC_ = null;
         }
-        return pLDMEKAFKCJBuilder_;
+        return kNDIBGJFDECBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:QuestRenameAvatarRsp)
@@ -980,26 +988,27 @@ public final class QuestRenameAvatarRspOuterClass extends com.google.protobuf.Ge
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\032QuestRenameAvatarRsp.proto\032\021FBBKMKEDGP" +
-      "H.proto\"\211\001\n\024QuestRenameAvatarRsp\022\017\n\007retc" +
-      "ode\030\003 \001(\005\022\025\n\ris_check_only\030\006 \001(\010\022\023\n\013avat" +
-      "ar_name\030\007 \001(\t\022\021\n\trename_id\030\014 \001(\r\022!\n\013PLDM" +
-      "EKAFKCJ\030\r \001(\0132\014.FBBKMKEDGPHB\033\n\031emu.grass" +
-      "cutter.net.protob\006proto3"
+      "\n\032QuestRenameAvatarRsp.proto\032\036AvatarRena" +
+      "meCooldownInfo.proto\"\221\001\n\024QuestRenameAvat" +
+      "arRsp\022\017\n\007retcode\030\001 \001(\005\022\020\n\010is_check\030\003 \001(\010" +
+      "\022\021\n\trename_id\030\005 \001(\r\022\023\n\013avatar_name\030\014 \001(\t" +
+      "\022.\n\013KNDIBGJFDEC\030\r \001(\0132\031.AvatarRenameCool" +
+      "downInfoB\033\n\031emu.grasscutter.net.protob\006p" +
+      "roto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
-          emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.getDescriptor(),
+          emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.getDescriptor(),
         });
     internal_static_QuestRenameAvatarRsp_descriptor =
       getDescriptor().getMessageType(0);
     internal_static_QuestRenameAvatarRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_QuestRenameAvatarRsp_descriptor,
-        new java.lang.String[] { "Retcode", "IsCheckOnly", "AvatarName", "RenameId", "PLDMEKAFKCJ", });
+        new java.lang.String[] { "Retcode", "IsCheck", "RenameId", "AvatarName", "KNDIBGJFDEC", });
     descriptor.resolveAllFeaturesImmutable();
-    emu.grasscutter.net.proto.FBBKMKEDGPHOuterClass.getDescriptor();
+    emu.grasscutter.net.proto.AvatarRenameCooldownInfoOuterClass.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

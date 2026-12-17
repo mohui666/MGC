@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+
+message BeyondGachaTypeState {
+  uint32 _beyond_gacha_type = 5;
+  repeated ItemParam AMKPJNAIDHP = 10;
+  uint32 KLBNKBHCGFG = 12;
+  repeated uint32 FFOOLHHCBFC = 15;
+}

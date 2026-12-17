@@ -31,30 +31,34 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     java.util.List<emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite> 
         getCollectionSuiteListList();
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite getCollectionSuiteList(int index);
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     int getCollectionSuiteListCount();
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     java.util.List<? extends emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuiteOrBuilder> 
         getCollectionSuiteListOrBuilderList();
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuiteOrBuilder getCollectionSuiteListOrBuilder(
         int index);
   }
   /**
+   * <pre>
+   * CmdId: 29546
+   * </pre>
+   *
    * Protobuf type {@code AranaraCollectionDataNotify}
    */
   public static final class AranaraCollectionDataNotify extends
@@ -97,18 +101,18 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
               emu.grasscutter.net.proto.AranaraCollectionDataNotifyOuterClass.AranaraCollectionDataNotify.class, emu.grasscutter.net.proto.AranaraCollectionDataNotifyOuterClass.AranaraCollectionDataNotify.Builder.class);
     }
 
-    public static final int COLLECTION_SUITE_LIST_FIELD_NUMBER = 3;
+    public static final int COLLECTION_SUITE_LIST_FIELD_NUMBER = 7;
     @SuppressWarnings("serial")
     private java.util.List<emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite> collectionSuiteList_;
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     @java.lang.Override
     public java.util.List<emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite> getCollectionSuiteListList() {
       return collectionSuiteList_;
     }
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     @java.lang.Override
     public java.util.List<? extends emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuiteOrBuilder> 
@@ -116,21 +120,21 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
       return collectionSuiteList_;
     }
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     @java.lang.Override
     public int getCollectionSuiteListCount() {
       return collectionSuiteList_.size();
     }
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite getCollectionSuiteList(int index) {
       return collectionSuiteList_.get(index);
     }
     /**
-     * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+     * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuiteOrBuilder getCollectionSuiteListOrBuilder(
@@ -153,7 +157,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       for (int i = 0; i < collectionSuiteList_.size(); i++) {
-        output.writeMessage(3, collectionSuiteList_.get(i));
+        output.writeMessage(7, collectionSuiteList_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -307,6 +311,10 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 29546
+     * </pre>
+     *
      * Protobuf type {@code AranaraCollectionDataNotify}
      */
     public static final class Builder extends
@@ -457,7 +465,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
               case 0:
                 done = true;
                 break;
-              case 26: {
+              case 58: {
                 emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite m =
                     input.readMessage(
                         emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.parser(),
@@ -469,7 +477,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
                   collectionSuiteListBuilder_.addMessage(m);
                 }
                 break;
-              } // case 26
+              } // case 58
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -500,7 +508,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
           emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuiteOrBuilder> collectionSuiteListBuilder_;
 
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public java.util.List<emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite> getCollectionSuiteListList() {
         if (collectionSuiteListBuilder_ == null) {
@@ -510,7 +518,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         }
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public int getCollectionSuiteListCount() {
         if (collectionSuiteListBuilder_ == null) {
@@ -520,7 +528,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         }
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite getCollectionSuiteList(int index) {
         if (collectionSuiteListBuilder_ == null) {
@@ -530,7 +538,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         }
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder setCollectionSuiteList(
           int index, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite value) {
@@ -545,7 +553,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder setCollectionSuiteList(
           int index, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder builderForValue) {
@@ -559,7 +567,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder addCollectionSuiteList(emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite value) {
         if (collectionSuiteListBuilder_ == null) {
@@ -573,7 +581,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder addCollectionSuiteList(
           int index, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite value) {
@@ -588,7 +596,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder addCollectionSuiteList(
           emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder builderForValue) {
@@ -602,7 +610,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder addCollectionSuiteList(
           int index, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder builderForValue) {
@@ -616,7 +624,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder addAllCollectionSuiteList(
           java.lang.Iterable<? extends emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite> values) {
@@ -631,7 +639,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder clearCollectionSuiteList() {
         if (collectionSuiteListBuilder_ == null) {
@@ -644,7 +652,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public Builder removeCollectionSuiteList(int index) {
         if (collectionSuiteListBuilder_ == null) {
@@ -657,14 +665,14 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         return this;
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder getCollectionSuiteListBuilder(
           int index) {
         return internalGetCollectionSuiteListFieldBuilder().getBuilder(index);
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuiteOrBuilder getCollectionSuiteListOrBuilder(
           int index) {
@@ -674,7 +682,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         }
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public java.util.List<? extends emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuiteOrBuilder> 
            getCollectionSuiteListOrBuilderList() {
@@ -685,14 +693,14 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
         }
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder addCollectionSuiteListBuilder() {
         return internalGetCollectionSuiteListFieldBuilder().addBuilder(
             emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.getDefaultInstance());
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder addCollectionSuiteListBuilder(
           int index) {
@@ -700,7 +708,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
             index, emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.getDefaultInstance());
       }
       /**
-       * <code>repeated .AranaraCollectionSuite collection_suite_list = 3;</code>
+       * <code>repeated .AranaraCollectionSuite collection_suite_list = 7;</code>
        */
       public java.util.List<emu.grasscutter.net.proto.AranaraCollectionSuiteOuterClass.AranaraCollectionSuite.Builder> 
            getCollectionSuiteListBuilderList() {
@@ -789,7 +797,7 @@ public final class AranaraCollectionDataNotifyOuterClass extends com.google.prot
       "\n!AranaraCollectionDataNotify.proto\032\034Ara" +
       "naraCollectionSuite.proto\"U\n\033AranaraColl" +
       "ectionDataNotify\0226\n\025collection_suite_lis" +
-      "t\030\003 \003(\0132\027.AranaraCollectionSuiteB\033\n\031emu." +
+      "t\030\007 \003(\0132\027.AranaraCollectionSuiteB\033\n\031emu." +
       "grasscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor

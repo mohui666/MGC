@@ -45,13 +45,17 @@ final class NativeCharacterSelectionTest {
     @BeforeEach
     void useNativeSelectionWithoutStartingARegionServer() throws Exception {
         previousIntro = GAME_OPTIONS.newAccountIntro;
-        previousRunModeOverride = (ServerRunMode) field(Grasscutter.class, "runModeOverride").get(null);
+        previousRunModeOverride =
+                (ServerRunMode) field(Grasscutter.class, "runModeOverride").get(null);
         previousRegionCache = field(PacketPlayerLoginRsp.class, "regionCache").get(null);
         GAME_OPTIONS.newAccountIntro = new GameOptions.NewAccountIntro();
         Grasscutter.setRunModeOverride(ServerRunMode.GAME_ONLY);
         field(PacketPlayerLoginRsp.class, "regionCache")
-                .set(null, QueryCurrRegionHttpRsp.newBuilder()
-                        .setRegionInfo(RegionInfo.getDefaultInstance()).build());
+                .set(
+                        null,
+                        QueryCurrRegionHttpRsp.newBuilder()
+                                .setRegionInfo(RegionInfo.getDefaultInstance())
+                                .build());
     }
 
     @AfterEach
@@ -89,8 +93,11 @@ final class NativeCharacterSelectionTest {
 
     @Test
     void explicitlyDisabledConfigurationAndLegacyFieldsArePreserved() {
-        var options = new Gson().fromJson(
-                "{\"newAccountIntro\":{\"enabled\":false,\"fallbackSeconds\":15}}", GameOptions.class);
+        var options =
+                new Gson()
+                        .fromJson(
+                                "{\"newAccountIntro\":{\"enabled\":false,\"fallbackSeconds\":15}}",
+                                GameOptions.class);
 
         assertFalse(options.newAccountIntro.enabled);
         assertEquals(15, options.newAccountIntro.fallbackSeconds);
@@ -107,7 +114,7 @@ final class NativeCharacterSelectionTest {
         assertEquals(0, session.player.getMainCharacterId());
         assertEquals(0, session.player.logins);
         assertEquals(0, session.player.avatarAdds);
-        assertEquals(List.of(5008, PacketOpcodes.PlayerLoginRsp), opcodes(session)); // 7.2
+        assertEquals(List.of(7066, PacketOpcodes.PlayerLoginRsp), opcodes(session)); // 7.3
         assertInstanceOf(PacketDoSetPlayerBornDataNotify.class, session.packets.get(0));
         assertInstanceOf(PacketPlayerLoginRsp.class, session.packets.get(1));
         assertEquals(0, session.closes);
@@ -147,10 +154,10 @@ final class NativeCharacterSelectionTest {
     }
 
     @Test
-    void bornPacketsUseTheKnown72CmdIdsAndEmptySuccessPayload() {
-        assertEquals(8541, PacketOpcodes.SetPlayerBornDataReq); // 7.2
-        assertEquals(5008, PacketOpcodes.DoSetPlayerBornDataNotify); // 7.2
-        assertEquals(414, PacketOpcodes.SetPlayerBornDataRsp); // 7.2
+    void bornPacketsUseTheKnown73CmdIdsAndEmptySuccessPayload() {
+        assertEquals(22141, PacketOpcodes.SetPlayerBornDataReq); // 7.3
+        assertEquals(7066, PacketOpcodes.DoSetPlayerBornDataNotify); // 7.3
+        assertEquals(1352, PacketOpcodes.SetPlayerBornDataRsp); // 7.3
         assertEquals(PacketOpcodes.SetPlayerBornDataRsp, PacketSetPlayerBornDataRsp.CMD_ID);
 
         var notify = new PacketDoSetPlayerBornDataNotify();

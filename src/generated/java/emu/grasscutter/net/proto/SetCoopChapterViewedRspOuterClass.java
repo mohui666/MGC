@@ -31,18 +31,22 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>uint32 chapter_id = 9;</code>
-     * @return The chapterId.
-     */
-    int getChapterId();
-
-    /**
-     * <code>int32 retcode = 12;</code>
+     * <code>int32 retcode = 1;</code>
      * @return The retcode.
      */
     int getRetcode();
+
+    /**
+     * <code>uint32 chapter_id = 5;</code>
+     * @return The chapterId.
+     */
+    int getChapterId();
   }
   /**
+   * <pre>
+   * CmdId: 3293
+   * </pre>
+   *
    * Protobuf type {@code SetCoopChapterViewedRsp}
    */
   public static final class SetCoopChapterViewedRsp extends
@@ -84,26 +88,26 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
               emu.grasscutter.net.proto.SetCoopChapterViewedRspOuterClass.SetCoopChapterViewedRsp.class, emu.grasscutter.net.proto.SetCoopChapterViewedRspOuterClass.SetCoopChapterViewedRsp.Builder.class);
     }
 
-    public static final int CHAPTER_ID_FIELD_NUMBER = 9;
-    private int chapterId_ = 0;
-    /**
-     * <code>uint32 chapter_id = 9;</code>
-     * @return The chapterId.
-     */
-    @java.lang.Override
-    public int getChapterId() {
-      return chapterId_;
-    }
-
-    public static final int RETCODE_FIELD_NUMBER = 12;
+    public static final int RETCODE_FIELD_NUMBER = 1;
     private int retcode_ = 0;
     /**
-     * <code>int32 retcode = 12;</code>
+     * <code>int32 retcode = 1;</code>
      * @return The retcode.
      */
     @java.lang.Override
     public int getRetcode() {
       return retcode_;
+    }
+
+    public static final int CHAPTER_ID_FIELD_NUMBER = 5;
+    private int chapterId_ = 0;
+    /**
+     * <code>uint32 chapter_id = 5;</code>
+     * @return The chapterId.
+     */
+    @java.lang.Override
+    public int getChapterId() {
+      return chapterId_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -120,23 +124,23 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (chapterId_ != 0) {
-        output.writeUInt32(9, chapterId_);
-      }
       if (retcode_ != 0) {
-        output.writeInt32(12, retcode_);
+        output.writeInt32(1, retcode_);
+      }
+      if (chapterId_ != 0) {
+        output.writeUInt32(5, chapterId_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
-      if (chapterId_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(9, chapterId_);
-      }
       if (retcode_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(12, retcode_);
+          .computeInt32Size(1, retcode_);
+      }
+      if (chapterId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(5, chapterId_);
       }
       return size;
     }
@@ -162,10 +166,10 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
       }
       emu.grasscutter.net.proto.SetCoopChapterViewedRspOuterClass.SetCoopChapterViewedRsp other = (emu.grasscutter.net.proto.SetCoopChapterViewedRspOuterClass.SetCoopChapterViewedRsp) obj;
 
-      if (getChapterId()
-          != other.getChapterId()) return false;
       if (getRetcode()
           != other.getRetcode()) return false;
+      if (getChapterId()
+          != other.getChapterId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -177,10 +181,10 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + CHAPTER_ID_FIELD_NUMBER;
-      hash = (53 * hash) + getChapterId();
       hash = (37 * hash) + RETCODE_FIELD_NUMBER;
       hash = (53 * hash) + getRetcode();
+      hash = (37 * hash) + CHAPTER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getChapterId();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -279,6 +283,10 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 3293
+     * </pre>
+     *
      * Protobuf type {@code SetCoopChapterViewedRsp}
      */
     public static final class Builder extends
@@ -312,8 +320,8 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        chapterId_ = 0;
         retcode_ = 0;
+        chapterId_ = 0;
         return this;
       }
 
@@ -348,10 +356,10 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
       private void buildPartial0(emu.grasscutter.net.proto.SetCoopChapterViewedRspOuterClass.SetCoopChapterViewedRsp result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.chapterId_ = chapterId_;
+          result.retcode_ = retcode_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.retcode_ = retcode_;
+          result.chapterId_ = chapterId_;
         }
       }
 
@@ -367,11 +375,11 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
 
       public Builder mergeFrom(emu.grasscutter.net.proto.SetCoopChapterViewedRspOuterClass.SetCoopChapterViewedRsp other) {
         if (other == emu.grasscutter.net.proto.SetCoopChapterViewedRspOuterClass.SetCoopChapterViewedRsp.getDefaultInstance()) return this;
-        if (other.getChapterId() != 0) {
-          setChapterId(other.getChapterId());
-        }
         if (other.getRetcode() != 0) {
           setRetcode(other.getRetcode());
+        }
+        if (other.getChapterId() != 0) {
+          setChapterId(other.getChapterId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -397,16 +405,16 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
               case 0:
                 done = true;
                 break;
-              case 72: {
-                chapterId_ = input.readUInt32();
+              case 8: {
+                retcode_ = input.readInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 72
-              case 96: {
-                retcode_ = input.readInt32();
+              } // case 8
+              case 40: {
+                chapterId_ = input.readUInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 96
+              } // case 40
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -424,41 +432,9 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
       }
       private int bitField0_;
 
-      private int chapterId_ ;
-      /**
-       * <code>uint32 chapter_id = 9;</code>
-       * @return The chapterId.
-       */
-      @java.lang.Override
-      public int getChapterId() {
-        return chapterId_;
-      }
-      /**
-       * <code>uint32 chapter_id = 9;</code>
-       * @param value The chapterId to set.
-       * @return This builder for chaining.
-       */
-      public Builder setChapterId(int value) {
-
-        chapterId_ = value;
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 chapter_id = 9;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearChapterId() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        chapterId_ = 0;
-        onChanged();
-        return this;
-      }
-
       private int retcode_ ;
       /**
-       * <code>int32 retcode = 12;</code>
+       * <code>int32 retcode = 1;</code>
        * @return The retcode.
        */
       @java.lang.Override
@@ -466,24 +442,56 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
         return retcode_;
       }
       /**
-       * <code>int32 retcode = 12;</code>
+       * <code>int32 retcode = 1;</code>
        * @param value The retcode to set.
        * @return This builder for chaining.
        */
       public Builder setRetcode(int value) {
 
         retcode_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 retcode = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRetcode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        retcode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int chapterId_ ;
+      /**
+       * <code>uint32 chapter_id = 5;</code>
+       * @return The chapterId.
+       */
+      @java.lang.Override
+      public int getChapterId() {
+        return chapterId_;
+      }
+      /**
+       * <code>uint32 chapter_id = 5;</code>
+       * @param value The chapterId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChapterId(int value) {
+
+        chapterId_ = value;
         bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>int32 retcode = 12;</code>
+       * <code>uint32 chapter_id = 5;</code>
        * @return This builder for chaining.
        */
-      public Builder clearRetcode() {
+      public Builder clearChapterId() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        retcode_ = 0;
+        chapterId_ = 0;
         onChanged();
         return this;
       }
@@ -554,8 +562,8 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
   static {
     java.lang.String[] descriptorData = {
       "\n\035SetCoopChapterViewedRsp.proto\">\n\027SetCo" +
-      "opChapterViewedRsp\022\022\n\nchapter_id\030\t \001(\r\022\017" +
-      "\n\007retcode\030\014 \001(\005B\033\n\031emu.grasscutter.net.p" +
+      "opChapterViewedRsp\022\017\n\007retcode\030\001 \001(\005\022\022\n\nc" +
+      "hapter_id\030\005 \001(\rB\033\n\031emu.grasscutter.net.p" +
       "rotob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
@@ -567,7 +575,7 @@ public final class SetCoopChapterViewedRspOuterClass extends com.google.protobuf
     internal_static_SetCoopChapterViewedRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_SetCoopChapterViewedRsp_descriptor,
-        new java.lang.String[] { "ChapterId", "Retcode", });
+        new java.lang.String[] { "Retcode", "ChapterId", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

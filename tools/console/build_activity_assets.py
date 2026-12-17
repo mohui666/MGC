@@ -1,6 +1,6 @@
 """Archive named event assets and their CAB dependencies as original, restorable files.
 
-Inputs are the installed 7.2 client's AnimeStudio AssetMap + CABMap, not exported textures.
+Inputs are the installed 7.3 client's AnimeStudio AssetMap + CABMap, not exported textures.
 Run without --copy to inspect the exact storage cost first.
 """
 import argparse
@@ -12,7 +12,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ARCHIVE = ROOT / "local/activity-assets/7.2.0"
+ARCHIVE = ROOT / "local/activity-assets/7.3.0"
 RULES = {
     5072: ("MusicGame", ["MusicGame"]),
     5343: ("GamblingChess", ["GamblingChess"]),
@@ -66,8 +66,8 @@ def main():
     parser.add_argument("--copy", action="store_true")
     args = parser.parse_args()
     game = Path(read_json(ROOT / "local/environment.json")["gameDirectory"])
-    if not re.search(r"game_version\s*=\s*7\.2\.0(?:\s|$)", (game / "config.ini").read_text(encoding="utf-8-sig")):
-        raise ValueError("Only the installed 7.2.0 client can be archived by this index")
+    if not re.search(r"game_version\s*=\s*7\.3\.0(?:\s|$)", (game / "config.ini").read_text(encoding="utf-8-sig")):
+        raise ValueError("Only the installed 7.3.0 client can be archived by this index")
     entries = read_json(ARCHIVE / "index/activity_candidates.json")["AssetEntries"]
     cabs = read_cab_map(ARCHIVE / "index/Maps/activity_dependencies.bin")
     by_source = collections.defaultdict(list)
@@ -131,13 +131,13 @@ def main():
             config.setdefault("openTime", config["beginTime"])
             config.setdefault("closeTime", config["endTime"])
         package = {
-            "formatVersion": 1, "activityId": activity_id, "resourceVersion": "7.2.0",
+            "formatVersion": 1, "activityId": activity_id, "resourceVersion": "7.3.0",
             "name": definitions[activity_id]["name"], "settings": saved,
             "definition": definitions[activity_id], "files": files,
             "matchedAssetCount": len(roots), "cabCount": len(visited),
             "unresolvedDependencies": sorted(missing), "unmappedRoots": unmatched,
             "coverage": "named-assets-with-cab-dependencies" if roots else "metadata-only",
-            "requirements": ["相同的 7.2.0 客户端和当前 AstaPS 资源基础；恢复原始包不会补出服务端未实现的玩法。",
+            "requirements": ["相同的 7.3.0 客户端和当前 AstaPS 资源基础；恢复原始包不会补出服务端未实现的玩法。",
                 "此包按已识别的活动资源名称及 CAB 引用构建；未命名的业务依赖和旧版本已删资源仍需游戏内验证。"],
         }
         packages.append(package)

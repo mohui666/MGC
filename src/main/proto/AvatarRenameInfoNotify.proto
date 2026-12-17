@@ -1,8 +1,10 @@
-// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
 syntax = "proto3";
+
 option java_package = "emu.grasscutter.net.proto";
+
 import "AvatarRenameInfo.proto";
 
+// CmdId: 5021
 message AvatarRenameInfoNotify {
-  repeated AvatarRenameInfo avatar_rename_list = 15;
+  repeated AvatarRenameInfo avatar_rename_list = 1;
 }

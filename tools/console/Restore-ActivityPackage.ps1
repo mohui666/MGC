@@ -4,7 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$archiveRoot = Join-Path $repoRoot 'local\activity-assets\7.1.0'
+$archiveRoot = Join-Path $repoRoot 'local\activity-assets\7.3.0'
 $resultPath = Join-Path $archiveRoot ('restore-' + $ResultName + '.json')
 function Resolve-ContainedPath([string]$Root, [string]$Relative) {
     if ([IO.Path]::IsPathRooted($Relative) -or [string]::IsNullOrWhiteSpace($Relative)) { throw 'Invalid relative resource path.' }
@@ -23,10 +23,10 @@ try {
     if (Get-Process -Name YuanShen -ErrorAction SilentlyContinue) { throw 'Close YuanShen before restoring event resources.' }
     $environment = Get-Content -LiteralPath (Join-Path $repoRoot 'local\environment.json') -Raw | ConvertFrom-Json
     $gameRoot = [IO.Path]::GetFullPath($environment.gameDirectory)
-    if ((Get-Content -LiteralPath (Join-Path $gameRoot 'config.ini') -Raw) -notmatch 'game_version\s*=\s*7\.1\.0(\s|$)') { throw 'Resource restore requires the same 7.1.0 client.' }
+    if ((Get-Content -LiteralPath (Join-Path $gameRoot 'config.ini') -Raw) -notmatch 'game_version\s*=\s*7\.3\.0(\s|$)') { throw 'Resource restore requires the same 7.3.0 client.' }
     $packPath = Join-Path $archiveRoot ('packages\' + $ActivityId + '\package.json')
     $pack = Get-Content -LiteralPath $packPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($pack.formatVersion -ne 1 -or $pack.activityId -ne $ActivityId -or $pack.resourceVersion -ne '7.1.0') { throw 'Event package identity/version mismatch.' }
+    if ($pack.formatVersion -ne 1 -or $pack.activityId -ne $ActivityId -or $pack.resourceVersion -ne '7.3.0') { throw 'Event package identity/version mismatch.' }
     $copies = @()
     foreach ($file in $pack.files) {
         if ($file.kind -notin @('client','server')) { throw 'Unknown resource kind.' }

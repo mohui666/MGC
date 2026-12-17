@@ -31,18 +31,27 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       com.google.protobuf.MessageOrBuilder {
 
     /**
+     * <code>.GalleryStopReason _stop_reason = 3;</code>
+     * @return The enum numeric value on the wire for stopReason.
+     */
+    int getStopReasonValue();
+    /**
+     * <code>.GalleryStopReason _stop_reason = 3;</code>
+     * @return The stopReason.
+     */
+    emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason getStopReason();
+
+    /**
      * <code>uint32 gallery_id = 8;</code>
      * @return The galleryId.
      */
     int getGalleryId();
-
-    /**
-     * <code>uint32 reason = 13;</code>
-     * @return The reason.
-     */
-    int getReason();
   }
   /**
+   * <pre>
+   * CmdId: 20875
+   * </pre>
+   *
    * Protobuf type {@code GalleryStopNotify}
    */
   public static final class GalleryStopNotify extends
@@ -64,6 +73,7 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       super(builder);
     }
     private GalleryStopNotify() {
+      StopReason_ = 0;
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -84,6 +94,24 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
               emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify.class, emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify.Builder.class);
     }
 
+    public static final int _STOP_REASON_FIELD_NUMBER = 3;
+    private int StopReason_ = 0;
+    /**
+     * <code>.GalleryStopReason _stop_reason = 3;</code>
+     * @return The enum numeric value on the wire for stopReason.
+     */
+    @java.lang.Override public int getStopReasonValue() {
+      return StopReason_;
+    }
+    /**
+     * <code>.GalleryStopReason _stop_reason = 3;</code>
+     * @return The stopReason.
+     */
+    @java.lang.Override public emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason getStopReason() {
+      emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason result = emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason.forNumber(StopReason_);
+      return result == null ? emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason.UNRECOGNIZED : result;
+    }
+
     public static final int GALLERY_ID_FIELD_NUMBER = 8;
     private int galleryId_ = 0;
     /**
@@ -93,17 +121,6 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
     @java.lang.Override
     public int getGalleryId() {
       return galleryId_;
-    }
-
-    public static final int REASON_FIELD_NUMBER = 13;
-    private int reason_ = 0;
-    /**
-     * <code>uint32 reason = 13;</code>
-     * @return The reason.
-     */
-    @java.lang.Override
-    public int getReason() {
-      return reason_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -120,23 +137,23 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (StopReason_ != emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason.GalleryStopReason_GALLERY_STOP_NONE.getNumber()) {
+        output.writeEnum(3, StopReason_);
+      }
       if (galleryId_ != 0) {
         output.writeUInt32(8, galleryId_);
-      }
-      if (reason_ != 0) {
-        output.writeUInt32(13, reason_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
+      if (StopReason_ != emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason.GalleryStopReason_GALLERY_STOP_NONE.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(3, StopReason_);
+      }
       if (galleryId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(8, galleryId_);
-      }
-      if (reason_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(13, reason_);
       }
       return size;
     }
@@ -162,10 +179,9 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       }
       emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify other = (emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify) obj;
 
+      if (StopReason_ != other.StopReason_) return false;
       if (getGalleryId()
           != other.getGalleryId()) return false;
-      if (getReason()
-          != other.getReason()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -177,10 +193,10 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + _STOP_REASON_FIELD_NUMBER;
+      hash = (53 * hash) + StopReason_;
       hash = (37 * hash) + GALLERY_ID_FIELD_NUMBER;
       hash = (53 * hash) + getGalleryId();
-      hash = (37 * hash) + REASON_FIELD_NUMBER;
-      hash = (53 * hash) + getReason();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -279,6 +295,10 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 20875
+     * </pre>
+     *
      * Protobuf type {@code GalleryStopNotify}
      */
     public static final class Builder extends
@@ -312,8 +332,8 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
+        StopReason_ = 0;
         galleryId_ = 0;
-        reason_ = 0;
         return this;
       }
 
@@ -348,10 +368,10 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       private void buildPartial0(emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.galleryId_ = galleryId_;
+          result.StopReason_ = StopReason_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.reason_ = reason_;
+          result.galleryId_ = galleryId_;
         }
       }
 
@@ -367,11 +387,11 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
 
       public Builder mergeFrom(emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify other) {
         if (other == emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify.getDefaultInstance()) return this;
+        if (other.StopReason_ != 0) {
+          setStopReasonValue(other.getStopReasonValue());
+        }
         if (other.getGalleryId() != 0) {
           setGalleryId(other.getGalleryId());
-        }
-        if (other.getReason() != 0) {
-          setReason(other.getReason());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -397,16 +417,16 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
               case 0:
                 done = true;
                 break;
-              case 64: {
-                galleryId_ = input.readUInt32();
+              case 24: {
+                StopReason_ = input.readEnum();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 64
-              case 104: {
-                reason_ = input.readUInt32();
+              } // case 24
+              case 64: {
+                galleryId_ = input.readUInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 104
+              } // case 64
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -423,6 +443,58 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
         return this;
       }
       private int bitField0_;
+
+      private int StopReason_ = 0;
+      /**
+       * <code>.GalleryStopReason _stop_reason = 3;</code>
+       * @return The enum numeric value on the wire for stopReason.
+       */
+      @java.lang.Override public int getStopReasonValue() {
+        return StopReason_;
+      }
+      /**
+       * <code>.GalleryStopReason _stop_reason = 3;</code>
+       * @param value The enum numeric value on the wire for stopReason to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStopReasonValue(int value) {
+        StopReason_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.GalleryStopReason _stop_reason = 3;</code>
+       * @return The stopReason.
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason getStopReason() {
+        emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason result = emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason.forNumber(StopReason_);
+        return result == null ? emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.GalleryStopReason _stop_reason = 3;</code>
+       * @param value The stopReason to set.
+       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+       * @return This builder for chaining.
+       */
+      public Builder setStopReason(emu.grasscutter.net.proto.GalleryStopReasonOuterClass.GalleryStopReason value) {
+        java.util.Objects.requireNonNull(value);
+        bitField0_ |= 0x00000001;
+        StopReason_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.GalleryStopReason _stop_reason = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStopReason() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        StopReason_ = 0;
+        onChanged();
+        return this;
+      }
 
       private int galleryId_ ;
       /**
@@ -441,7 +513,7 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       public Builder setGalleryId(int value) {
 
         galleryId_ = value;
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -450,40 +522,8 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
        * @return This builder for chaining.
        */
       public Builder clearGalleryId() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        galleryId_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int reason_ ;
-      /**
-       * <code>uint32 reason = 13;</code>
-       * @return The reason.
-       */
-      @java.lang.Override
-      public int getReason() {
-        return reason_;
-      }
-      /**
-       * <code>uint32 reason = 13;</code>
-       * @param value The reason to set.
-       * @return This builder for chaining.
-       */
-      public Builder setReason(int value) {
-
-        reason_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 reason = 13;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearReason() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        reason_ = 0;
+        galleryId_ = 0;
         onChanged();
         return this;
       }
@@ -553,21 +593,25 @@ public final class GalleryStopNotifyOuterClass extends com.google.protobuf.Gener
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\027GalleryStopNotify.proto\"7\n\021GalleryStop" +
-      "Notify\022\022\n\ngallery_id\030\010 \001(\r\022\016\n\006reason\030\r \001" +
-      "(\rB\033\n\031emu.grasscutter.net.protob\006proto3"
+      "\n\027GalleryStopNotify.proto\032\027GalleryStopRe" +
+      "ason.proto\"Q\n\021GalleryStopNotify\022(\n\014_stop" +
+      "_reason\030\003 \001(\0162\022.GalleryStopReason\022\022\n\ngal" +
+      "lery_id\030\010 \001(\rB\033\n\031emu.grasscutter.net.pro" +
+      "tob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
+          emu.grasscutter.net.proto.GalleryStopReasonOuterClass.getDescriptor(),
         });
     internal_static_GalleryStopNotify_descriptor =
       getDescriptor().getMessageType(0);
     internal_static_GalleryStopNotify_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_GalleryStopNotify_descriptor,
-        new java.lang.String[] { "GalleryId", "Reason", });
+        new java.lang.String[] { "StopReason", "GalleryId", });
     descriptor.resolveAllFeaturesImmutable();
+    emu.grasscutter.net.proto.GalleryStopReasonOuterClass.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

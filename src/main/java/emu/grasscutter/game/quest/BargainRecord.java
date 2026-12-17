@@ -11,6 +11,8 @@ import lombok.*;
 @Data
 @Entity
 @Builder
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+@AllArgsConstructor(access = AccessLevel.PACKAGE)
 public final class BargainRecord {
     /**
      * Provides an instance of a bargain record. Uses information from game resources.
@@ -95,8 +97,8 @@ public final class BargainRecord {
         return BargainSnapshot.newBuilder()
                 .setBargainId(this.getBargainId())
                 .setCurMood(this.getCurrentMood())
-                .setPGNJBNJCBLP(this.getExpectedPrice())
-                .setFLCAIJFGLNP(this.getLowestPrice())
+                .setExpectedPrice(this.getExpectedPrice())
+                .setLowestPrice(this.getLowestPrice())
                 .build();
     }
 }

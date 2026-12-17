@@ -31,40 +31,44 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>.AranaraCollectionState from_state = 9;</code>
-     * @return The enum numeric value on the wire for fromState.
-     */
-    int getFromStateValue();
-    /**
-     * <code>.AranaraCollectionState from_state = 9;</code>
-     * @return The fromState.
-     */
-    emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getFromState();
-
-    /**
-     * <code>.AranaraCollectionState target_state = 12;</code>
-     * @return The enum numeric value on the wire for targetState.
-     */
-    int getTargetStateValue();
-    /**
-     * <code>.AranaraCollectionState target_state = 12;</code>
-     * @return The targetState.
-     */
-    emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getTargetState();
-
-    /**
-     * <code>uint32 collection_id = 13;</code>
-     * @return The collectionId.
-     */
-    int getCollectionId();
-
-    /**
-     * <code>uint32 collection_type = 14;</code>
+     * <code>uint32 collection_type = 1;</code>
      * @return The collectionType.
      */
     int getCollectionType();
+
+    /**
+     * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+     * @return The enum numeric value on the wire for nCJMELCDDFB.
+     */
+    int getNCJMELCDDFBValue();
+    /**
+     * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+     * @return The nCJMELCDDFB.
+     */
+    emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getNCJMELCDDFB();
+
+    /**
+     * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+     * @return The enum numeric value on the wire for oBOAEHBDDKJ.
+     */
+    int getOBOAEHBDDKJValue();
+    /**
+     * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+     * @return The oBOAEHBDDKJ.
+     */
+    emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getOBOAEHBDDKJ();
+
+    /**
+     * <code>uint32 collection_id = 14;</code>
+     * @return The collectionId.
+     */
+    int getCollectionId();
   }
   /**
+   * <pre>
+   * CmdId: 22735
+   * </pre>
+   *
    * Protobuf type {@code AddAranaraCollectionNotify}
    */
   public static final class AddAranaraCollectionNotify extends
@@ -86,8 +90,8 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       super(builder);
     }
     private AddAranaraCollectionNotify() {
-      fromState_ = 0;
-      targetState_ = 0;
+      nCJMELCDDFB_ = 0;
+      oBOAEHBDDKJ_ = 0;
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -108,62 +112,62 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
               emu.grasscutter.net.proto.AddAranaraCollectionNotifyOuterClass.AddAranaraCollectionNotify.class, emu.grasscutter.net.proto.AddAranaraCollectionNotifyOuterClass.AddAranaraCollectionNotify.Builder.class);
     }
 
-    public static final int FROM_STATE_FIELD_NUMBER = 9;
-    private int fromState_ = 0;
-    /**
-     * <code>.AranaraCollectionState from_state = 9;</code>
-     * @return The enum numeric value on the wire for fromState.
-     */
-    @java.lang.Override public int getFromStateValue() {
-      return fromState_;
-    }
-    /**
-     * <code>.AranaraCollectionState from_state = 9;</code>
-     * @return The fromState.
-     */
-    @java.lang.Override public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getFromState() {
-      emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(fromState_);
-      return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
-    }
-
-    public static final int TARGET_STATE_FIELD_NUMBER = 12;
-    private int targetState_ = 0;
-    /**
-     * <code>.AranaraCollectionState target_state = 12;</code>
-     * @return The enum numeric value on the wire for targetState.
-     */
-    @java.lang.Override public int getTargetStateValue() {
-      return targetState_;
-    }
-    /**
-     * <code>.AranaraCollectionState target_state = 12;</code>
-     * @return The targetState.
-     */
-    @java.lang.Override public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getTargetState() {
-      emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(targetState_);
-      return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
-    }
-
-    public static final int COLLECTION_ID_FIELD_NUMBER = 13;
-    private int collectionId_ = 0;
-    /**
-     * <code>uint32 collection_id = 13;</code>
-     * @return The collectionId.
-     */
-    @java.lang.Override
-    public int getCollectionId() {
-      return collectionId_;
-    }
-
-    public static final int COLLECTION_TYPE_FIELD_NUMBER = 14;
+    public static final int COLLECTION_TYPE_FIELD_NUMBER = 1;
     private int collectionType_ = 0;
     /**
-     * <code>uint32 collection_type = 14;</code>
+     * <code>uint32 collection_type = 1;</code>
      * @return The collectionType.
      */
     @java.lang.Override
     public int getCollectionType() {
       return collectionType_;
+    }
+
+    public static final int NCJMELCDDFB_FIELD_NUMBER = 8;
+    private int nCJMELCDDFB_ = 0;
+    /**
+     * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+     * @return The enum numeric value on the wire for nCJMELCDDFB.
+     */
+    @java.lang.Override public int getNCJMELCDDFBValue() {
+      return nCJMELCDDFB_;
+    }
+    /**
+     * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+     * @return The nCJMELCDDFB.
+     */
+    @java.lang.Override public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getNCJMELCDDFB() {
+      emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(nCJMELCDDFB_);
+      return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
+    }
+
+    public static final int OBOAEHBDDKJ_FIELD_NUMBER = 10;
+    private int oBOAEHBDDKJ_ = 0;
+    /**
+     * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+     * @return The enum numeric value on the wire for oBOAEHBDDKJ.
+     */
+    @java.lang.Override public int getOBOAEHBDDKJValue() {
+      return oBOAEHBDDKJ_;
+    }
+    /**
+     * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+     * @return The oBOAEHBDDKJ.
+     */
+    @java.lang.Override public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getOBOAEHBDDKJ() {
+      emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(oBOAEHBDDKJ_);
+      return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
+    }
+
+    public static final int COLLECTION_ID_FIELD_NUMBER = 14;
+    private int collectionId_ = 0;
+    /**
+     * <code>uint32 collection_id = 14;</code>
+     * @return The collectionId.
+     */
+    @java.lang.Override
+    public int getCollectionId() {
+      return collectionId_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -180,37 +184,37 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (fromState_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.ARANARA_COLLECTION_STATE_NONE.getNumber()) {
-        output.writeEnum(9, fromState_);
+      if (collectionType_ != 0) {
+        output.writeUInt32(1, collectionType_);
       }
-      if (targetState_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.ARANARA_COLLECTION_STATE_NONE.getNumber()) {
-        output.writeEnum(12, targetState_);
+      if (nCJMELCDDFB_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.AranaraCollectionState_NONE.getNumber()) {
+        output.writeEnum(8, nCJMELCDDFB_);
+      }
+      if (oBOAEHBDDKJ_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.AranaraCollectionState_NONE.getNumber()) {
+        output.writeEnum(10, oBOAEHBDDKJ_);
       }
       if (collectionId_ != 0) {
-        output.writeUInt32(13, collectionId_);
-      }
-      if (collectionType_ != 0) {
-        output.writeUInt32(14, collectionType_);
+        output.writeUInt32(14, collectionId_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
-      if (fromState_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.ARANARA_COLLECTION_STATE_NONE.getNumber()) {
+      if (collectionType_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(9, fromState_);
+          .computeUInt32Size(1, collectionType_);
       }
-      if (targetState_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.ARANARA_COLLECTION_STATE_NONE.getNumber()) {
+      if (nCJMELCDDFB_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.AranaraCollectionState_NONE.getNumber()) {
         size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(12, targetState_);
+          .computeEnumSize(8, nCJMELCDDFB_);
+      }
+      if (oBOAEHBDDKJ_ != emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.AranaraCollectionState_NONE.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(10, oBOAEHBDDKJ_);
       }
       if (collectionId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(13, collectionId_);
-      }
-      if (collectionType_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(14, collectionType_);
+          .computeUInt32Size(14, collectionId_);
       }
       return size;
     }
@@ -236,12 +240,12 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       }
       emu.grasscutter.net.proto.AddAranaraCollectionNotifyOuterClass.AddAranaraCollectionNotify other = (emu.grasscutter.net.proto.AddAranaraCollectionNotifyOuterClass.AddAranaraCollectionNotify) obj;
 
-      if (fromState_ != other.fromState_) return false;
-      if (targetState_ != other.targetState_) return false;
-      if (getCollectionId()
-          != other.getCollectionId()) return false;
       if (getCollectionType()
           != other.getCollectionType()) return false;
+      if (nCJMELCDDFB_ != other.nCJMELCDDFB_) return false;
+      if (oBOAEHBDDKJ_ != other.oBOAEHBDDKJ_) return false;
+      if (getCollectionId()
+          != other.getCollectionId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -253,14 +257,14 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + FROM_STATE_FIELD_NUMBER;
-      hash = (53 * hash) + fromState_;
-      hash = (37 * hash) + TARGET_STATE_FIELD_NUMBER;
-      hash = (53 * hash) + targetState_;
-      hash = (37 * hash) + COLLECTION_ID_FIELD_NUMBER;
-      hash = (53 * hash) + getCollectionId();
       hash = (37 * hash) + COLLECTION_TYPE_FIELD_NUMBER;
       hash = (53 * hash) + getCollectionType();
+      hash = (37 * hash) + NCJMELCDDFB_FIELD_NUMBER;
+      hash = (53 * hash) + nCJMELCDDFB_;
+      hash = (37 * hash) + OBOAEHBDDKJ_FIELD_NUMBER;
+      hash = (53 * hash) + oBOAEHBDDKJ_;
+      hash = (37 * hash) + COLLECTION_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getCollectionId();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -359,6 +363,10 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 22735
+     * </pre>
+     *
      * Protobuf type {@code AddAranaraCollectionNotify}
      */
     public static final class Builder extends
@@ -392,10 +400,10 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        fromState_ = 0;
-        targetState_ = 0;
-        collectionId_ = 0;
         collectionType_ = 0;
+        nCJMELCDDFB_ = 0;
+        oBOAEHBDDKJ_ = 0;
+        collectionId_ = 0;
         return this;
       }
 
@@ -430,16 +438,16 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       private void buildPartial0(emu.grasscutter.net.proto.AddAranaraCollectionNotifyOuterClass.AddAranaraCollectionNotify result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.fromState_ = fromState_;
+          result.collectionType_ = collectionType_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.targetState_ = targetState_;
+          result.nCJMELCDDFB_ = nCJMELCDDFB_;
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.collectionId_ = collectionId_;
+          result.oBOAEHBDDKJ_ = oBOAEHBDDKJ_;
         }
         if (((from_bitField0_ & 0x00000008) != 0)) {
-          result.collectionType_ = collectionType_;
+          result.collectionId_ = collectionId_;
         }
       }
 
@@ -455,17 +463,17 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
 
       public Builder mergeFrom(emu.grasscutter.net.proto.AddAranaraCollectionNotifyOuterClass.AddAranaraCollectionNotify other) {
         if (other == emu.grasscutter.net.proto.AddAranaraCollectionNotifyOuterClass.AddAranaraCollectionNotify.getDefaultInstance()) return this;
-        if (other.fromState_ != 0) {
-          setFromStateValue(other.getFromStateValue());
+        if (other.getCollectionType() != 0) {
+          setCollectionType(other.getCollectionType());
         }
-        if (other.targetState_ != 0) {
-          setTargetStateValue(other.getTargetStateValue());
+        if (other.nCJMELCDDFB_ != 0) {
+          setNCJMELCDDFBValue(other.getNCJMELCDDFBValue());
+        }
+        if (other.oBOAEHBDDKJ_ != 0) {
+          setOBOAEHBDDKJValue(other.getOBOAEHBDDKJValue());
         }
         if (other.getCollectionId() != 0) {
           setCollectionId(other.getCollectionId());
-        }
-        if (other.getCollectionType() != 0) {
-          setCollectionType(other.getCollectionType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -491,23 +499,23 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
               case 0:
                 done = true;
                 break;
-              case 72: {
-                fromState_ = input.readEnum();
+              case 8: {
+                collectionType_ = input.readUInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 72
-              case 96: {
-                targetState_ = input.readEnum();
+              } // case 8
+              case 64: {
+                nCJMELCDDFB_ = input.readEnum();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 96
-              case 104: {
-                collectionId_ = input.readUInt32();
+              } // case 64
+              case 80: {
+                oBOAEHBDDKJ_ = input.readEnum();
                 bitField0_ |= 0x00000004;
                 break;
-              } // case 104
+              } // case 80
               case 112: {
-                collectionType_ = input.readUInt32();
+                collectionId_ = input.readUInt32();
                 bitField0_ |= 0x00000008;
                 break;
               } // case 112
@@ -528,145 +536,9 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
       }
       private int bitField0_;
 
-      private int fromState_ = 0;
-      /**
-       * <code>.AranaraCollectionState from_state = 9;</code>
-       * @return The enum numeric value on the wire for fromState.
-       */
-      @java.lang.Override public int getFromStateValue() {
-        return fromState_;
-      }
-      /**
-       * <code>.AranaraCollectionState from_state = 9;</code>
-       * @param value The enum numeric value on the wire for fromState to set.
-       * @return This builder for chaining.
-       */
-      public Builder setFromStateValue(int value) {
-        fromState_ = value;
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.AranaraCollectionState from_state = 9;</code>
-       * @return The fromState.
-       */
-      @java.lang.Override
-      public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getFromState() {
-        emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(fromState_);
-        return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
-      }
-      /**
-       * <code>.AranaraCollectionState from_state = 9;</code>
-       * @param value The fromState to set.
-       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
-       * @return This builder for chaining.
-       */
-      public Builder setFromState(emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState value) {
-        java.util.Objects.requireNonNull(value);
-        bitField0_ |= 0x00000001;
-        fromState_ = value.getNumber();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.AranaraCollectionState from_state = 9;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearFromState() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        fromState_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int targetState_ = 0;
-      /**
-       * <code>.AranaraCollectionState target_state = 12;</code>
-       * @return The enum numeric value on the wire for targetState.
-       */
-      @java.lang.Override public int getTargetStateValue() {
-        return targetState_;
-      }
-      /**
-       * <code>.AranaraCollectionState target_state = 12;</code>
-       * @param value The enum numeric value on the wire for targetState to set.
-       * @return This builder for chaining.
-       */
-      public Builder setTargetStateValue(int value) {
-        targetState_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.AranaraCollectionState target_state = 12;</code>
-       * @return The targetState.
-       */
-      @java.lang.Override
-      public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getTargetState() {
-        emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(targetState_);
-        return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
-      }
-      /**
-       * <code>.AranaraCollectionState target_state = 12;</code>
-       * @param value The targetState to set.
-       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
-       * @return This builder for chaining.
-       */
-      public Builder setTargetState(emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState value) {
-        java.util.Objects.requireNonNull(value);
-        bitField0_ |= 0x00000002;
-        targetState_ = value.getNumber();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.AranaraCollectionState target_state = 12;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearTargetState() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        targetState_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int collectionId_ ;
-      /**
-       * <code>uint32 collection_id = 13;</code>
-       * @return The collectionId.
-       */
-      @java.lang.Override
-      public int getCollectionId() {
-        return collectionId_;
-      }
-      /**
-       * <code>uint32 collection_id = 13;</code>
-       * @param value The collectionId to set.
-       * @return This builder for chaining.
-       */
-      public Builder setCollectionId(int value) {
-
-        collectionId_ = value;
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 collection_id = 13;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearCollectionId() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        collectionId_ = 0;
-        onChanged();
-        return this;
-      }
-
       private int collectionType_ ;
       /**
-       * <code>uint32 collection_type = 14;</code>
+       * <code>uint32 collection_type = 1;</code>
        * @return The collectionType.
        */
       @java.lang.Override
@@ -674,24 +546,160 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
         return collectionType_;
       }
       /**
-       * <code>uint32 collection_type = 14;</code>
+       * <code>uint32 collection_type = 1;</code>
        * @param value The collectionType to set.
        * @return This builder for chaining.
        */
       public Builder setCollectionType(int value) {
 
         collectionType_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 collection_type = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCollectionType() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        collectionType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int nCJMELCDDFB_ = 0;
+      /**
+       * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+       * @return The enum numeric value on the wire for nCJMELCDDFB.
+       */
+      @java.lang.Override public int getNCJMELCDDFBValue() {
+        return nCJMELCDDFB_;
+      }
+      /**
+       * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+       * @param value The enum numeric value on the wire for nCJMELCDDFB to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNCJMELCDDFBValue(int value) {
+        nCJMELCDDFB_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+       * @return The nCJMELCDDFB.
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getNCJMELCDDFB() {
+        emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(nCJMELCDDFB_);
+        return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+       * @param value The nCJMELCDDFB to set.
+       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+       * @return This builder for chaining.
+       */
+      public Builder setNCJMELCDDFB(emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState value) {
+        java.util.Objects.requireNonNull(value);
+        bitField0_ |= 0x00000002;
+        nCJMELCDDFB_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.AranaraCollectionState NCJMELCDDFB = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearNCJMELCDDFB() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        nCJMELCDDFB_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int oBOAEHBDDKJ_ = 0;
+      /**
+       * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+       * @return The enum numeric value on the wire for oBOAEHBDDKJ.
+       */
+      @java.lang.Override public int getOBOAEHBDDKJValue() {
+        return oBOAEHBDDKJ_;
+      }
+      /**
+       * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+       * @param value The enum numeric value on the wire for oBOAEHBDDKJ to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOBOAEHBDDKJValue(int value) {
+        oBOAEHBDDKJ_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+       * @return The oBOAEHBDDKJ.
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState getOBOAEHBDDKJ() {
+        emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState result = emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.forNumber(oBOAEHBDDKJ_);
+        return result == null ? emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+       * @param value The oBOAEHBDDKJ to set.
+       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+       * @return This builder for chaining.
+       */
+      public Builder setOBOAEHBDDKJ(emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.AranaraCollectionState value) {
+        java.util.Objects.requireNonNull(value);
+        bitField0_ |= 0x00000004;
+        oBOAEHBDDKJ_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.AranaraCollectionState OBOAEHBDDKJ = 10;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOBOAEHBDDKJ() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        oBOAEHBDDKJ_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int collectionId_ ;
+      /**
+       * <code>uint32 collection_id = 14;</code>
+       * @return The collectionId.
+       */
+      @java.lang.Override
+      public int getCollectionId() {
+        return collectionId_;
+      }
+      /**
+       * <code>uint32 collection_id = 14;</code>
+       * @param value The collectionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCollectionId(int value) {
+
+        collectionId_ = value;
         bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 collection_type = 14;</code>
+       * <code>uint32 collection_id = 14;</code>
        * @return This builder for chaining.
        */
-      public Builder clearCollectionType() {
+      public Builder clearCollectionId() {
         bitField0_ = (bitField0_ & ~0x00000008);
-        collectionType_ = 0;
+        collectionId_ = 0;
         onChanged();
         return this;
       }
@@ -763,10 +771,10 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
     java.lang.String[] descriptorData = {
       "\n AddAranaraCollectionNotify.proto\032\034Aran" +
       "araCollectionState.proto\"\250\001\n\032AddAranaraC" +
-      "ollectionNotify\022+\n\nfrom_state\030\t \001(\0162\027.Ar" +
-      "anaraCollectionState\022-\n\014target_state\030\014 \001" +
-      "(\0162\027.AranaraCollectionState\022\025\n\rcollectio" +
-      "n_id\030\r \001(\r\022\027\n\017collection_type\030\016 \001(\rB\033\n\031e" +
+      "ollectionNotify\022\027\n\017collection_type\030\001 \001(\r" +
+      "\022,\n\013NCJMELCDDFB\030\010 \001(\0162\027.AranaraCollectio" +
+      "nState\022,\n\013OBOAEHBDDKJ\030\n \001(\0162\027.AranaraCol" +
+      "lectionState\022\025\n\rcollection_id\030\016 \001(\rB\033\n\031e" +
       "mu.grasscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
@@ -779,7 +787,7 @@ public final class AddAranaraCollectionNotifyOuterClass extends com.google.proto
     internal_static_AddAranaraCollectionNotify_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_AddAranaraCollectionNotify_descriptor,
-        new java.lang.String[] { "FromState", "TargetState", "CollectionId", "CollectionType", });
+        new java.lang.String[] { "CollectionType", "NCJMELCDDFB", "OBOAEHBDDKJ", "CollectionId", });
     descriptor.resolveAllFeaturesImmutable();
     emu.grasscutter.net.proto.AranaraCollectionStateOuterClass.getDescriptor();
   }

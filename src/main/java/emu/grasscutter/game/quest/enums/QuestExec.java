@@ -34,7 +34,7 @@ public enum QuestExec implements QuestTrigger {
     QUEST_EXEC_REMOVE_PATTERN_GROUP(26), // missing, used for random quests
     QUEST_EXEC_REFRESH_GROUP_SUITE_RANDOM(27), // missing
     QUEST_EXEC_ACTIVE_ITEM_GIVING(28),
-    QUEST_EXEC_DEL_ALL_SPECIFIC_PACK_ITEM(29), // missing
+    QUEST_EXEC_DEL_ALL_SPECIFIC_PACK_ITEM(29),
     QUEST_EXEC_ROLLBACK_PARENT_QUEST(30),
     QUEST_EXEC_LOCK_AVATAR_TEAM(31),
     QUEST_EXEC_UNLOCK_AVATAR_TEAM(32),
@@ -51,13 +51,15 @@ public enum QuestExec implements QuestTrigger {
     QUEST_EXEC_INC_QUEST_GLOBAL_VAR(44),
     QUEST_EXEC_DEC_QUEST_GLOBAL_VAR(45),
     QUEST_EXEC_REGISTER_DYNAMIC_GROUP(
-            46), // test, maybe the dynamic should be saved on a list and when you enter the view range
+            46), // test, maybe the dynamic should be saved on a list and when you enter the view
+    // range
     // this loads it again
     QUEST_EXEC_UNREGISTER_DYNAMIC_GROUP(47), // test, same for this
     QUEST_EXEC_SET_QUEST_VAR(48),
     QUEST_EXEC_INC_QUEST_VAR(49),
     QUEST_EXEC_DEC_QUEST_VAR(50),
     QUEST_EXEC_RANDOM_QUEST_VAR(51),
+    // Loaded by name from quest resources. The negative key is internal to the handler registry.
     QUEST_EXEC_ACTIVATE_SCANNING_PIC(52), // missing, currently unused
     QUEST_EXEC_RELOAD_SCENE_TAG(53), // missing
     QUEST_EXEC_REGISTER_DYNAMIC_GROUP_ONLY(54),
@@ -141,11 +143,10 @@ public enum QuestExec implements QuestTrigger {
     static {
         Stream.of(values())
                 .filter(e -> e.name().startsWith("QUEST_EXEC_"))
-                .forEach(
-                        e -> {
-                            contentMap.put(e.getValue(), e);
-                            contentStringMap.put(e.name(), e);
-                        });
+                .forEach(e -> {
+                    if (e.getValue() >= 0) contentMap.put(e.getValue(), e);
+                    contentStringMap.put(e.name(), e);
+                });
     }
 
     public static QuestExec getContentTriggerByValue(int value) {

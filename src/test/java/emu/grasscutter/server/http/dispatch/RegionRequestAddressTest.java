@@ -57,8 +57,8 @@ class RegionRequestAddressTest {
 
     private void startApp() {
         app = Javalin.create();
-        new RegionHandler().applyRoutes(app);
-        new AnnouncementsHandler().applyRoutes(app);
+        new RegionHandler().applyRoutes(app.unsafe.routes);
+        new AnnouncementsHandler().applyRoutes(app.unsafe.routes);
         app.start("127.0.0.1", 0);
     }
 

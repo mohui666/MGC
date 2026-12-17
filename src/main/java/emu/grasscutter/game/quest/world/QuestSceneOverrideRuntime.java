@@ -17,6 +17,7 @@ public final class QuestSceneOverrideRuntime {
     private QuestSceneOverrideRuntime() {}
 
     public static boolean setDungeonExit(Player player, int dungeonId, int sceneId, int pointId) {
+        if (sceneId <= 0 || pointId <= 0 || pointId > 0xffff) return false;
         var point = GameData.getScenePointEntryById(sceneId, pointId);
         if (!GameData.getDungeonDataMap().containsKey(dungeonId) || point == null
                 || point.getPointData().getTranPos() == null) return false;
@@ -65,8 +66,7 @@ public final class QuestSceneOverrideRuntime {
     }
 
     public static void addPointVisibilitySnapshot(Player player, int sceneId, GetScenePointRsp.Builder proto) {
-        // HBKHEKLMEKN is the same unhide field name as ScenePointUnlockNotify, wire field 14 here.
-        proto.addAllHBKHEKLMEKN(player.getQuestSceneOverrides().revealedPoints(sceneId));
+        proto.addAllUnhidePointList(player.getQuestSceneOverrides().revealedPoints(sceneId));
         proto.addAllHidePointList(player.getQuestSceneOverrides().hiddenPoints(sceneId));
     }
 

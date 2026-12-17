@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+import "_BeyondGachaTransferItem.proto";
+
+message _BeyondGachaItem {
+  ItemParam item_param = 5;
+  bool _is_beyond_gacha_item_new = 11;
+  repeated _BeyondGachaTransferItem transfer_item_list = 13;
+}

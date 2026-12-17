@@ -139,8 +139,8 @@ final class AranaraCollectionTest {
         var packet = AddAranaraCollectionNotify.parseFrom(player.packets.getFirst().getData());
         assertEquals(1, packet.getCollectionType());
         assertEquals(7, packet.getCollectionId());
-        assertEquals(0, packet.getFromStateValue());
-        assertEquals(1, packet.getTargetStateValue());
+        assertEquals(0, packet.getNCJMELCDDFBValue());
+        assertEquals(1, packet.getOBOAEHBDDKJValue());
         player.setWorld(TestWorld.create(new SavedPlayer()));
         assertFalse(AranaraCollectionRuntime.modify(quest, 1, 7, 3));
         assertEquals(1, player.getAranaraCollection().getState(7));

@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_GameplayRecommendationWeaponUseData.proto";
+
+message _GameplayRecommendationElementWeaponResponse {
+  repeated _GameplayRecommendationWeaponUseData weapon_list = 6;
+  uint32 element_type = 8;
+}

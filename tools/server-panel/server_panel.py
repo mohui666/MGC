@@ -218,7 +218,7 @@ class PanelController:
         if not self.project.is_dir():
             raise PanelError("配置的 MGC 项目目录不存在。", 500)
         self.port = port_number(config.get("port", 17966))
-        self.jar = self.project / "grasscutter-7.2.0.jar"
+        self.jar = self.project / "grasscutter-7.3.0.jar"
         self.token = secrets.token_urlsafe(32)
         self.processes = processes or WindowsProcesses()
         self.console = console or JavaConsole()
@@ -244,13 +244,14 @@ class PanelController:
         try:
             server = read_json(self.project / "config.json").get("server", {}).get("http", {})
             environment = read_json(self.project / "local" / "environment.json")
+            database_project = Path(environment.get("databaseProjectRoot", self.project)).resolve()
             return {
                 "http_port": port_number(server.get("bindPort", 8088)),
                 "password": server.get("webConsole", {}).get("password"),
                 "console_enabled": server.get("webConsole", {}).get("enabled", False),
                 "java": Path(environment["javaHome"]) / "bin" / "java.exe",
                 "mongo": Path(environment["mongoHome"]) / "bin" / "mongod.exe",
-                "mongo_config": self.project / "local" / "mongod.cfg",
+                "mongo_config": database_project / "local" / "mongod.cfg",
             }
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise PanelError("无法读取现有服务端配置和运行环境。", 500) from error
@@ -410,8 +411,9 @@ class PanelController:
         mongo_owners, mongo = self.mongo_state(snapshot, settings)
         if not mongo_owners:
             if not mongo:
-                (self.project / "local" / "mongodb" / "data").mkdir(parents=True, exist_ok=True)
-                self.processes.start(settings["mongo"], ["--config", str(settings["mongo_config"])], self.project)
+                (settings["mongo_config"].parent / "mongodb" / "data").mkdir(parents=True, exist_ok=True)
+                self.processes.start(settings["mongo"], ["--config", str(settings["mongo_config"])],
+                                     settings["mongo_config"].parent.parent)
             deadline = time.monotonic() + 30
             while time.monotonic() < deadline:
                 snapshot = self.processes.inspect(settings["http_port"])

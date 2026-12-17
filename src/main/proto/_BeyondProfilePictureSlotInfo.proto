@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message _BeyondProfilePictureSlotInfo {
+  uint32 index = 1;
+  string _normal_profile_picture_url = 2;
+  string _small_profile_picture_url = 3;
+  uint32 DDABPLPELKO = 4;
+  bool GJBEDDGDFOC = 5;
+}

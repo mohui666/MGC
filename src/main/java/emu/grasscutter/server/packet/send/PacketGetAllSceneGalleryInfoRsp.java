@@ -14,7 +14,7 @@ public final class PacketGetAllSceneGalleryInfoRsp extends BasePacket {
             response.addGalleryInfoList(SceneGalleryInfo.newBuilder()
                     .setOwnerUid(gallery.player().getUid())
                     .setPlayerCount(1) // The supported MP_BLOCK runtime requires a solo scene.
-                    .setStage(2)
+                    .setStageValue(2)
                     .setStartTime(gallery.startedAt())
                     .setEndTime(gallery.endTime())
                     .setGalleryId(gallery.config().getId()));

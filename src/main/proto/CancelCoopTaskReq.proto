@@ -2,6 +2,7 @@ syntax = "proto3";
 
 option java_package = "emu.grasscutter.net.proto";
 
+// CmdId: 5210
 message CancelCoopTaskReq {
-  uint32 chapter_id = 9;
+  uint32 chapter_id = 6;
 }

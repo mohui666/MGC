@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+message BeyondCostumePlanName {
+  string name = 1;
+  uint32 _data_index = 11;
+}

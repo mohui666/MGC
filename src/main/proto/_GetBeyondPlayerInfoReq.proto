@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+// CmdId: 21567
+message _GetBeyondPlayerInfoReq {
+  uint32 reason = 10;
+  repeated uint32 player_uid_list = 15;
+}

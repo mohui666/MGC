@@ -54,9 +54,21 @@ public final class QuestSystem extends BaseGameSystem {
             if (handlerClass.isAnnotationPresent(QuestValueExec.class)) {
                 QuestValueExec opcode = handlerClass.getAnnotation(QuestValueExec.class);
                 value = opcode.value().getValue();
+                var handler = handlerClass.getDeclaredConstructor().newInstance();
+                if (value != 0) map.put(value, handler);
+                for (var alias : opcode.aliases()) {
+                    if (alias.getValue() != 0) map.put(alias.getValue(), handler);
+                }
+                return;
             } else if (handlerClass.isAnnotationPresent(QuestValueContent.class)) {
                 QuestValueContent opcode = handlerClass.getAnnotation(QuestValueContent.class);
                 value = opcode.value().getValue();
+                var handler = handlerClass.getDeclaredConstructor().newInstance();
+                if (value != 0) map.put(value, handler);
+                for (var alias : opcode.aliases()) {
+                    if (alias.getValue() != 0) map.put(alias.getValue(), handler);
+                }
+                return;
             } else if (handlerClass.isAnnotationPresent(QuestValueCond.class)) {
                 QuestValueCond opcode = handlerClass.getAnnotation(QuestValueCond.class);
                 value = opcode.value().getValue();
@@ -87,7 +99,10 @@ public final class QuestSystem extends BaseGameSystem {
 
         if (handler == null || questData == null) {
             Grasscutter.getLogger()
-                    .debug("Could not trigger condition {} at {}", condition.getType().getValue(), questData);
+                    .debug(
+                            "Could not trigger condition {} at {}",
+                            condition.getType().getValue(),
+                            questData);
             return false;
         }
 
@@ -111,18 +126,22 @@ public final class QuestSystem extends BaseGameSystem {
     }
 
     public void triggerExec(GameQuest quest, QuestExecParam execParam, String... params) {
-        QuestExecHandler handler = execHandlers.get(execParam.getType().getValue());
+        var type = execParam.getType();
+        if (type == null) return;
+        QuestExecHandler handler = execHandlers.get(type.getValue());
 
         if (handler == null || quest.getQuestData() == null) {
             Grasscutter.getLogger()
-                    .debug(
-                            "Could not trigger exec {} at {}",
-                            execParam.getType().getValue(),
-                            quest.getQuestData());
+                    .debug("Could not trigger exec {} at {}", type, quest.getQuestData());
             return;
         }
 
+        var actionState = quest.getState();
         Runnable action = () -> {
+            if (handler instanceof emu.grasscutter.game.quest.exec.ExecNotifyGroupLua notify) {
+                notify.executeForState(quest, actionState, params);
+                return;
+            }
             if (!emu.grasscutter.game.quest.world.QuestTemporaryResourceRuntime.execute(
                     quest, execParam, handler, params)) {
                 Grasscutter.getLogger().debug("Execute trigger failed for {} at {}.",
@@ -130,7 +149,8 @@ public final class QuestSystem extends BaseGameSystem {
             }
         };
         // The finishing child's selection must be applied before its parent grants the reward.
-        if (execParam.getType() == QuestExec.QUEST_EXEC_UPDATE_PARENT_QUEST_REWARD_INDEX) action.run();
+        if (type == QuestExec.QUEST_EXEC_UPDATE_PARENT_QUEST_REWARD_INDEX
+                || type == QuestExec.QUEST_EXEC_MODIFY_DUNGEON_EXIT_POINT) action.run();
         else QuestManager.eventExecutor.submit(action);
     }
 }

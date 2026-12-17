@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+
+// CmdId: 23518
+message _BeyondDoGachaReq {
+  uint32 gacha_times = 1;
+  uint32 KLBNKBHCGFG = 3;
+  uint32 _beyond_gacha_type = 4;
+  ItemParam DPPJDFNBCKC = 6;
+  uint32 schedule_id = 9;
+  uint32 verify_code = 11;
+  ItemParam JDIFLOOOGHI = 14;
+  ItemParam JHEFEIPNBBO = 15;
+}

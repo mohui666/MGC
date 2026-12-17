@@ -31,36 +31,40 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     java.util.List<emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo> 
         getGalleryInfoListList();
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo getGalleryInfoList(int index);
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     int getGalleryInfoListCount();
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     java.util.List<? extends emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfoOrBuilder> 
         getGalleryInfoListOrBuilderList();
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfoOrBuilder getGalleryInfoListOrBuilder(
         int index);
 
     /**
-     * <code>int32 retcode = 3;</code>
+     * <code>int32 retcode = 14;</code>
      * @return The retcode.
      */
     int getRetcode();
   }
   /**
+   * <pre>
+   * CmdId: 22122
+   * </pre>
+   *
    * Protobuf type {@code GetAllSceneGalleryInfoRsp}
    */
   public static final class GetAllSceneGalleryInfoRsp extends
@@ -103,18 +107,18 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
               emu.grasscutter.net.proto.GetAllSceneGalleryInfoRspOuterClass.GetAllSceneGalleryInfoRsp.class, emu.grasscutter.net.proto.GetAllSceneGalleryInfoRspOuterClass.GetAllSceneGalleryInfoRsp.Builder.class);
     }
 
-    public static final int GALLERY_INFO_LIST_FIELD_NUMBER = 1;
+    public static final int GALLERY_INFO_LIST_FIELD_NUMBER = 8;
     @SuppressWarnings("serial")
     private java.util.List<emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo> galleryInfoList_;
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     @java.lang.Override
     public java.util.List<emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo> getGalleryInfoListList() {
       return galleryInfoList_;
     }
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     @java.lang.Override
     public java.util.List<? extends emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfoOrBuilder> 
@@ -122,21 +126,21 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
       return galleryInfoList_;
     }
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     @java.lang.Override
     public int getGalleryInfoListCount() {
       return galleryInfoList_.size();
     }
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo getGalleryInfoList(int index) {
       return galleryInfoList_.get(index);
     }
     /**
-     * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+     * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfoOrBuilder getGalleryInfoListOrBuilder(
@@ -144,10 +148,10 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
       return galleryInfoList_.get(index);
     }
 
-    public static final int RETCODE_FIELD_NUMBER = 3;
+    public static final int RETCODE_FIELD_NUMBER = 14;
     private int retcode_ = 0;
     /**
-     * <code>int32 retcode = 3;</code>
+     * <code>int32 retcode = 14;</code>
      * @return The retcode.
      */
     @java.lang.Override
@@ -170,10 +174,10 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
       for (int i = 0; i < galleryInfoList_.size(); i++) {
-        output.writeMessage(1, galleryInfoList_.get(i));
+        output.writeMessage(8, galleryInfoList_.get(i));
       }
       if (retcode_ != 0) {
-        output.writeInt32(3, retcode_);
+        output.writeInt32(14, retcode_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -190,7 +194,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
           }
       if (retcode_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, retcode_);
+          .computeInt32Size(14, retcode_);
       }
       return size;
     }
@@ -335,6 +339,10 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 22122
+     * </pre>
+     *
      * Protobuf type {@code GetAllSceneGalleryInfoRsp}
      */
     public static final class Builder extends
@@ -492,7 +500,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
               case 0:
                 done = true;
                 break;
-              case 10: {
+              case 66: {
                 emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo m =
                     input.readMessage(
                         emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.parser(),
@@ -504,12 +512,12 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
                   galleryInfoListBuilder_.addMessage(m);
                 }
                 break;
-              } // case 10
-              case 24: {
+              } // case 66
+              case 112: {
                 retcode_ = input.readInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 24
+              } // case 112
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -540,7 +548,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
           emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo, emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder, emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfoOrBuilder> galleryInfoListBuilder_;
 
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public java.util.List<emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo> getGalleryInfoListList() {
         if (galleryInfoListBuilder_ == null) {
@@ -550,7 +558,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         }
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public int getGalleryInfoListCount() {
         if (galleryInfoListBuilder_ == null) {
@@ -560,7 +568,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         }
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo getGalleryInfoList(int index) {
         if (galleryInfoListBuilder_ == null) {
@@ -570,7 +578,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         }
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder setGalleryInfoList(
           int index, emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo value) {
@@ -585,7 +593,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder setGalleryInfoList(
           int index, emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder builderForValue) {
@@ -599,7 +607,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder addGalleryInfoList(emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo value) {
         if (galleryInfoListBuilder_ == null) {
@@ -613,7 +621,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder addGalleryInfoList(
           int index, emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo value) {
@@ -628,7 +636,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder addGalleryInfoList(
           emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder builderForValue) {
@@ -642,7 +650,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder addGalleryInfoList(
           int index, emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder builderForValue) {
@@ -656,7 +664,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder addAllGalleryInfoList(
           java.lang.Iterable<? extends emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo> values) {
@@ -671,7 +679,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder clearGalleryInfoList() {
         if (galleryInfoListBuilder_ == null) {
@@ -684,7 +692,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public Builder removeGalleryInfoList(int index) {
         if (galleryInfoListBuilder_ == null) {
@@ -697,14 +705,14 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder getGalleryInfoListBuilder(
           int index) {
         return internalGetGalleryInfoListFieldBuilder().getBuilder(index);
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfoOrBuilder getGalleryInfoListOrBuilder(
           int index) {
@@ -714,7 +722,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         }
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public java.util.List<? extends emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfoOrBuilder> 
            getGalleryInfoListOrBuilderList() {
@@ -725,14 +733,14 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         }
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder addGalleryInfoListBuilder() {
         return internalGetGalleryInfoListFieldBuilder().addBuilder(
             emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.getDefaultInstance());
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder addGalleryInfoListBuilder(
           int index) {
@@ -740,7 +748,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
             index, emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.getDefaultInstance());
       }
       /**
-       * <code>repeated .SceneGalleryInfo gallery_info_list = 1;</code>
+       * <code>repeated .SceneGalleryInfo gallery_info_list = 8;</code>
        */
       public java.util.List<emu.grasscutter.net.proto.SceneGalleryInfoOuterClass.SceneGalleryInfo.Builder> 
            getGalleryInfoListBuilderList() {
@@ -763,7 +771,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
 
       private int retcode_ ;
       /**
-       * <code>int32 retcode = 3;</code>
+       * <code>int32 retcode = 14;</code>
        * @return The retcode.
        */
       @java.lang.Override
@@ -771,7 +779,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return retcode_;
       }
       /**
-       * <code>int32 retcode = 3;</code>
+       * <code>int32 retcode = 14;</code>
        * @param value The retcode to set.
        * @return This builder for chaining.
        */
@@ -783,7 +791,7 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>int32 retcode = 3;</code>
+       * <code>int32 retcode = 14;</code>
        * @return This builder for chaining.
        */
       public Builder clearRetcode() {
@@ -860,8 +868,8 @@ public final class GetAllSceneGalleryInfoRspOuterClass extends com.google.protob
     java.lang.String[] descriptorData = {
       "\n\037GetAllSceneGalleryInfoRsp.proto\032\026Scene" +
       "GalleryInfo.proto\"Z\n\031GetAllSceneGalleryI" +
-      "nfoRsp\022,\n\021gallery_info_list\030\001 \003(\0132\021.Scen" +
-      "eGalleryInfo\022\017\n\007retcode\030\003 \001(\005B\033\n\031emu.gra" +
+      "nfoRsp\022,\n\021gallery_info_list\030\010 \003(\0132\021.Scen" +
+      "eGalleryInfo\022\017\n\007retcode\030\016 \001(\005B\033\n\031emu.gra" +
       "sscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor

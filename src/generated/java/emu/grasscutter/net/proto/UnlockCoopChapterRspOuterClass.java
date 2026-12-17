@@ -31,18 +31,22 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>int32 retcode = 1;</code>
-     * @return The retcode.
-     */
-    int getRetcode();
-
-    /**
-     * <code>uint32 chapter_id = 9;</code>
+     * <code>uint32 chapter_id = 10;</code>
      * @return The chapterId.
      */
     int getChapterId();
+
+    /**
+     * <code>int32 retcode = 14;</code>
+     * @return The retcode.
+     */
+    int getRetcode();
   }
   /**
+   * <pre>
+   * CmdId: 20092
+   * </pre>
+   *
    * Protobuf type {@code UnlockCoopChapterRsp}
    */
   public static final class UnlockCoopChapterRsp extends
@@ -84,26 +88,26 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
               emu.grasscutter.net.proto.UnlockCoopChapterRspOuterClass.UnlockCoopChapterRsp.class, emu.grasscutter.net.proto.UnlockCoopChapterRspOuterClass.UnlockCoopChapterRsp.Builder.class);
     }
 
-    public static final int RETCODE_FIELD_NUMBER = 1;
-    private int retcode_ = 0;
-    /**
-     * <code>int32 retcode = 1;</code>
-     * @return The retcode.
-     */
-    @java.lang.Override
-    public int getRetcode() {
-      return retcode_;
-    }
-
-    public static final int CHAPTER_ID_FIELD_NUMBER = 9;
+    public static final int CHAPTER_ID_FIELD_NUMBER = 10;
     private int chapterId_ = 0;
     /**
-     * <code>uint32 chapter_id = 9;</code>
+     * <code>uint32 chapter_id = 10;</code>
      * @return The chapterId.
      */
     @java.lang.Override
     public int getChapterId() {
       return chapterId_;
+    }
+
+    public static final int RETCODE_FIELD_NUMBER = 14;
+    private int retcode_ = 0;
+    /**
+     * <code>int32 retcode = 14;</code>
+     * @return The retcode.
+     */
+    @java.lang.Override
+    public int getRetcode() {
+      return retcode_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -120,23 +124,23 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (retcode_ != 0) {
-        output.writeInt32(1, retcode_);
-      }
       if (chapterId_ != 0) {
-        output.writeUInt32(9, chapterId_);
+        output.writeUInt32(10, chapterId_);
+      }
+      if (retcode_ != 0) {
+        output.writeInt32(14, retcode_);
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
-      if (retcode_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, retcode_);
-      }
       if (chapterId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(9, chapterId_);
+          .computeUInt32Size(10, chapterId_);
+      }
+      if (retcode_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(14, retcode_);
       }
       return size;
     }
@@ -162,10 +166,10 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
       }
       emu.grasscutter.net.proto.UnlockCoopChapterRspOuterClass.UnlockCoopChapterRsp other = (emu.grasscutter.net.proto.UnlockCoopChapterRspOuterClass.UnlockCoopChapterRsp) obj;
 
-      if (getRetcode()
-          != other.getRetcode()) return false;
       if (getChapterId()
           != other.getChapterId()) return false;
+      if (getRetcode()
+          != other.getRetcode()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -177,10 +181,10 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + RETCODE_FIELD_NUMBER;
-      hash = (53 * hash) + getRetcode();
       hash = (37 * hash) + CHAPTER_ID_FIELD_NUMBER;
       hash = (53 * hash) + getChapterId();
+      hash = (37 * hash) + RETCODE_FIELD_NUMBER;
+      hash = (53 * hash) + getRetcode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -279,6 +283,10 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 20092
+     * </pre>
+     *
      * Protobuf type {@code UnlockCoopChapterRsp}
      */
     public static final class Builder extends
@@ -312,8 +320,8 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        retcode_ = 0;
         chapterId_ = 0;
+        retcode_ = 0;
         return this;
       }
 
@@ -348,10 +356,10 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
       private void buildPartial0(emu.grasscutter.net.proto.UnlockCoopChapterRspOuterClass.UnlockCoopChapterRsp result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.retcode_ = retcode_;
+          result.chapterId_ = chapterId_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.chapterId_ = chapterId_;
+          result.retcode_ = retcode_;
         }
       }
 
@@ -367,11 +375,11 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
 
       public Builder mergeFrom(emu.grasscutter.net.proto.UnlockCoopChapterRspOuterClass.UnlockCoopChapterRsp other) {
         if (other == emu.grasscutter.net.proto.UnlockCoopChapterRspOuterClass.UnlockCoopChapterRsp.getDefaultInstance()) return this;
-        if (other.getRetcode() != 0) {
-          setRetcode(other.getRetcode());
-        }
         if (other.getChapterId() != 0) {
           setChapterId(other.getChapterId());
+        }
+        if (other.getRetcode() != 0) {
+          setRetcode(other.getRetcode());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -397,16 +405,16 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
               case 0:
                 done = true;
                 break;
-              case 8: {
-                retcode_ = input.readInt32();
+              case 80: {
+                chapterId_ = input.readUInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 8
-              case 72: {
-                chapterId_ = input.readUInt32();
+              } // case 80
+              case 112: {
+                retcode_ = input.readInt32();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 72
+              } // case 112
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -424,41 +432,9 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
       }
       private int bitField0_;
 
-      private int retcode_ ;
-      /**
-       * <code>int32 retcode = 1;</code>
-       * @return The retcode.
-       */
-      @java.lang.Override
-      public int getRetcode() {
-        return retcode_;
-      }
-      /**
-       * <code>int32 retcode = 1;</code>
-       * @param value The retcode to set.
-       * @return This builder for chaining.
-       */
-      public Builder setRetcode(int value) {
-
-        retcode_ = value;
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 retcode = 1;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearRetcode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        retcode_ = 0;
-        onChanged();
-        return this;
-      }
-
       private int chapterId_ ;
       /**
-       * <code>uint32 chapter_id = 9;</code>
+       * <code>uint32 chapter_id = 10;</code>
        * @return The chapterId.
        */
       @java.lang.Override
@@ -466,24 +442,56 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
         return chapterId_;
       }
       /**
-       * <code>uint32 chapter_id = 9;</code>
+       * <code>uint32 chapter_id = 10;</code>
        * @param value The chapterId to set.
        * @return This builder for chaining.
        */
       public Builder setChapterId(int value) {
 
         chapterId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 chapter_id = 10;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearChapterId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        chapterId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int retcode_ ;
+      /**
+       * <code>int32 retcode = 14;</code>
+       * @return The retcode.
+       */
+      @java.lang.Override
+      public int getRetcode() {
+        return retcode_;
+      }
+      /**
+       * <code>int32 retcode = 14;</code>
+       * @param value The retcode to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRetcode(int value) {
+
+        retcode_ = value;
         bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 chapter_id = 9;</code>
+       * <code>int32 retcode = 14;</code>
        * @return This builder for chaining.
        */
-      public Builder clearChapterId() {
+      public Builder clearRetcode() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        chapterId_ = 0;
+        retcode_ = 0;
         onChanged();
         return this;
       }
@@ -554,8 +562,8 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
   static {
     java.lang.String[] descriptorData = {
       "\n\032UnlockCoopChapterRsp.proto\";\n\024UnlockCo" +
-      "opChapterRsp\022\017\n\007retcode\030\001 \001(\005\022\022\n\nchapter" +
-      "_id\030\t \001(\rB\033\n\031emu.grasscutter.net.protob\006" +
+      "opChapterRsp\022\022\n\nchapter_id\030\n \001(\r\022\017\n\007retc" +
+      "ode\030\016 \001(\005B\033\n\031emu.grasscutter.net.protob\006" +
       "proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
@@ -567,7 +575,7 @@ public final class UnlockCoopChapterRspOuterClass extends com.google.protobuf.Ge
     internal_static_UnlockCoopChapterRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_UnlockCoopChapterRsp_descriptor,
-        new java.lang.String[] { "Retcode", "ChapterId", });
+        new java.lang.String[] { "ChapterId", "Retcode", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

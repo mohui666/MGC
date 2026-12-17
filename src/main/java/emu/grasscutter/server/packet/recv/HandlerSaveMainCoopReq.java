@@ -12,7 +12,7 @@ public final class HandlerSaveMainCoopReq extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         var req = SaveMainCoopReq.parseFrom(payload);
         int result = CoopSystem.save(session.getPlayer(), req.getId(), req.getSavePointId(),
-                req.getSelfConfidence(), req.getNormalVarMapMap(), req.getTempVarMapMap());
+                req.getSelfConfidence(), req.getMEOOHLFJNAAMap(), req.getIBDNJDLLCKDMap());
         var rsp = SaveMainCoopRsp.newBuilder().setId(req.getId()).setRetcode(result);
         var run = session.getPlayer().getHangouts().getRun();
         if (result == 0 && run != null) rsp.addAllSavePointIdList(run.getCurrent().getSavePoints());

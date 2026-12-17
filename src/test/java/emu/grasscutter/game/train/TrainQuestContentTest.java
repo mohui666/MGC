@@ -23,10 +23,10 @@ import emu.grasscutter.game.world.TestWorld;
 import emu.grasscutter.net.packet.BasePacket;
 import emu.grasscutter.net.proto.AddQuestContentProgressBatchReq._AddQuestContentProgressBatchReq;
 import emu.grasscutter.net.proto.AddQuestContentProgressReqOuterClass.AddQuestContentProgressReq;
-import emu.grasscutter.net.proto.BMJNJLKCODGOuterClass.BMJNJLKCODG;
+import emu.grasscutter.net.proto.VineManRunPlatformInfoOuterClass.VineManRunPlatformInfo;
 import emu.grasscutter.net.proto.QuestProgressInfo._QuestProgressInfo;
 import emu.grasscutter.net.proto.SnezhnayaTrainCallReqOuterClass.SnezhnayaTrainCallReq;
-import emu.grasscutter.net.proto.SnezhnayaTrainSetRouteReqOuterClass.SnezhnayaTrainSetRouteReq;
+import emu.grasscutter.net.proto.SnezhnayaTrainSetDestReqOuterClass.SnezhnayaTrainSetDestReq;
 import emu.grasscutter.server.game.GameSession;
 import emu.grasscutter.server.packet.recv.HandlerAddQuestContentProgressBatchReq;
 import emu.grasscutter.server.packet.recv.HandlerAddQuestContentProgressReq;
@@ -148,8 +148,8 @@ final class TrainQuestContentTest {
     }
 
     private static SnezhnayaTrainCallReq call() {
-        return SnezhnayaTrainCallReq.newBuilder().setCurveInfo(BMJNJLKCODG.newBuilder()
-                .setEEFABNDBKCO(371200117).setHMHCGLCNBMK(1)).build();
+        return SnezhnayaTrainCallReq.newBuilder().setVineManRunPlatform(VineManRunPlatformInfo.newBuilder()
+                .setCurveId(371200117).setCurveGroupId(1)).build();
     }
 
     private static void tick(Scene scene) {
@@ -267,7 +267,7 @@ final class TrainQuestContentTest {
         var player = player();
         var train = spawn(player);
         SnezhnayaTrainSystem.onCall(player, call());
-        SnezhnayaTrainSystem.onSetRoute(player, SnezhnayaTrainSetRouteReq.getDefaultInstance());
+        SnezhnayaTrainSystem.onSetRoute(player, SnezhnayaTrainSetDestReq.getDefaultInstance());
         train.getPosition().set(8545.332f, 211.571f, 7803.098f);
         tick(player.getScene());
         flushEvents();

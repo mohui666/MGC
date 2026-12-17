@@ -31,79 +31,125 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>bool is_use_eye_point = 1;</code>
-     * @return The isUseEyePoint.
+     * <code>.Vector eye_point_pos = 1;</code>
+     * @return Whether the eyePointPos field is set.
      */
-    boolean getIsUseEyePoint();
+    boolean hasEyePointPos();
+    /**
+     * <code>.Vector eye_point_pos = 1;</code>
+     * @return The eyePointPos.
+     */
+    emu.grasscutter.net.proto.VectorOuterClass.Vector getEyePointPos();
+    /**
+     * <code>.Vector eye_point_pos = 1;</code>
+     */
+    emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder getEyePointPosOrBuilder();
 
     /**
-     * <code>int32 fix_lod_level = 3;</code>
+     * <code>uint32 MAHIEALFAOP = 2;</code>
+     * @return The mAHIEALFAOP.
+     */
+    int getMAHIEALFAOP();
+
+    /**
+     * <code>uint32 LOEKLNFIOPG = 5;</code>
+     * @return The lOEKLNFIOPG.
+     */
+    int getLOEKLNFIOPG();
+
+    /**
+     * <code>uint32 ENBNJANLPKO = 6;</code>
+     * @return The eNBNJANLPKO.
+     */
+    int getENBNJANLPKO();
+
+    /**
+     * <code>uint32 KPEGDMAHDHP = 9;</code>
+     * @return The kPEGDMAHDHP.
+     */
+    int getKPEGDMAHDHP();
+
+    /**
+     * <code>bool MLFJEJLNCOB = 11;</code>
+     * @return The mLFJEJLNCOB.
+     */
+    boolean getMLFJEJLNCOB();
+
+    /**
+     * <code>bool LKEOCLIKHHP = 13;</code>
+     * @return The lKEOCLIKHHP.
+     */
+    boolean getLKEOCLIKHHP();
+
+    /**
+     * <code>int32 fix_lod_level = 14;</code>
      * @return The fixLodLevel.
      */
     int getFixLodLevel();
 
     /**
-     * <code>bool is_filter_stream_pos = 4;</code>
-     * @return The isFilterStreamPos.
-     */
-    boolean getIsFilterStreamPos();
-
-    /**
-     * <code>.Vector eye_point_pos = 9;</code>
-     * @return Whether the eyePointPos field is set.
-     */
-    boolean hasEyePointPos();
-    /**
-     * <code>.Vector eye_point_pos = 9;</code>
-     * @return The eyePointPos.
-     */
-    emu.grasscutter.net.proto.VectorOuterClass.Vector getEyePointPos();
-    /**
-     * <code>.Vector eye_point_pos = 9;</code>
-     */
-    emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder getEyePointPosOrBuilder();
-
-    /**
-     * <code>uint32 region_shape = 13;</code>
-     * @return The regionShape.
-     */
-    int getRegionShape();
-
-    /**
-     * <code>uint32 region_config_id = 14;</code>
-     * @return The regionConfigId.
-     */
-    int getRegionConfigId();
-
-    /**
-     * <code>.Vector cubic_size = 328;</code>
+     * <code>.Vector cubic_size = 1327;</code>
      * @return Whether the cubicSize field is set.
      */
     boolean hasCubicSize();
     /**
-     * <code>.Vector cubic_size = 328;</code>
+     * <code>.Vector cubic_size = 1327;</code>
      * @return The cubicSize.
      */
     emu.grasscutter.net.proto.VectorOuterClass.Vector getCubicSize();
     /**
-     * <code>.Vector cubic_size = 328;</code>
+     * <code>.Vector cubic_size = 1327;</code>
      */
     emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder getCubicSizeOrBuilder();
 
     /**
-     * <code>float sphere_radius = 955;</code>
+     * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+     * @return Whether the cylinderSize field is set.
+     */
+    boolean hasCylinderSize();
+    /**
+     * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+     * @return The cylinderSize.
+     */
+    emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize getCylinderSize();
+    /**
+     * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+     */
+    emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSizeOrBuilder getCylinderSizeOrBuilder();
+
+    /**
+     * <code>.PolygonRegionSize polygon_size = 1621;</code>
+     * @return Whether the polygonSize field is set.
+     */
+    boolean hasPolygonSize();
+    /**
+     * <code>.PolygonRegionSize polygon_size = 1621;</code>
+     * @return The polygonSize.
+     */
+    emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize getPolygonSize();
+    /**
+     * <code>.PolygonRegionSize polygon_size = 1621;</code>
+     */
+    emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSizeOrBuilder getPolygonSizeOrBuilder();
+
+    /**
+     * <code>float sphere_radius = 1793;</code>
      * @return Whether the sphereRadius field is set.
      */
     boolean hasSphereRadius();
     /**
-     * <code>float sphere_radius = 955;</code>
+     * <code>float sphere_radius = 1793;</code>
      * @return The sphereRadius.
      */
     float getSphereRadius();
 
-    emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify.RegionSizeCase getRegionSizeCase();
+    emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify.DetailCase getDetailCase();
   }
   /**
+   * <pre>
+   * CmdId: 23309
+   * </pre>
+   *
    * Protobuf type {@code PlayerEyePointStateNotify}
    */
   public static final class PlayerEyePointStateNotify extends
@@ -146,17 +192,19 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
     }
 
     private int bitField0_;
-    private int regionSizeCase_ = 0;
+    private int detailCase_ = 0;
     @SuppressWarnings("serial")
-    private java.lang.Object regionSize_;
-    public enum RegionSizeCase
+    private java.lang.Object detail_;
+    public enum DetailCase
         implements com.google.protobuf.Internal.EnumLite,
             com.google.protobuf.AbstractMessage.InternalOneOfEnum {
-      CUBIC_SIZE(328),
-      SPHERE_RADIUS(955),
-      REGIONSIZE_NOT_SET(0);
+      CUBIC_SIZE(1327),
+      CYLINDER_SIZE(1563),
+      POLYGON_SIZE(1621),
+      SPHERE_RADIUS(1793),
+      DETAIL_NOT_SET(0);
       private final int value;
-      private RegionSizeCase(int value) {
+      private DetailCase(int value) {
         this.value = value;
       }
       /**
@@ -165,15 +213,17 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
        * @deprecated Use {@link #forNumber(int)} instead.
        */
       @java.lang.Deprecated
-      public static RegionSizeCase valueOf(int value) {
+      public static DetailCase valueOf(int value) {
         return forNumber(value);
       }
 
-      public static RegionSizeCase forNumber(int value) {
+      public static DetailCase forNumber(int value) {
         switch (value) {
-          case 328: return CUBIC_SIZE;
-          case 955: return SPHERE_RADIUS;
-          case 0: return REGIONSIZE_NOT_SET;
+          case 1327: return CUBIC_SIZE;
+          case 1563: return CYLINDER_SIZE;
+          case 1621: return POLYGON_SIZE;
+          case 1793: return SPHERE_RADIUS;
+          case 0: return DETAIL_NOT_SET;
           default: return null;
         }
       }
@@ -182,49 +232,16 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       }
     };
 
-    public RegionSizeCase
-    getRegionSizeCase() {
-      return RegionSizeCase.forNumber(
-          regionSizeCase_);
+    public DetailCase
+    getDetailCase() {
+      return DetailCase.forNumber(
+          detailCase_);
     }
 
-    public static final int IS_USE_EYE_POINT_FIELD_NUMBER = 1;
-    private boolean isUseEyePoint_ = false;
-    /**
-     * <code>bool is_use_eye_point = 1;</code>
-     * @return The isUseEyePoint.
-     */
-    @java.lang.Override
-    public boolean getIsUseEyePoint() {
-      return isUseEyePoint_;
-    }
-
-    public static final int FIX_LOD_LEVEL_FIELD_NUMBER = 3;
-    private int fixLodLevel_ = 0;
-    /**
-     * <code>int32 fix_lod_level = 3;</code>
-     * @return The fixLodLevel.
-     */
-    @java.lang.Override
-    public int getFixLodLevel() {
-      return fixLodLevel_;
-    }
-
-    public static final int IS_FILTER_STREAM_POS_FIELD_NUMBER = 4;
-    private boolean isFilterStreamPos_ = false;
-    /**
-     * <code>bool is_filter_stream_pos = 4;</code>
-     * @return The isFilterStreamPos.
-     */
-    @java.lang.Override
-    public boolean getIsFilterStreamPos() {
-      return isFilterStreamPos_;
-    }
-
-    public static final int EYE_POINT_POS_FIELD_NUMBER = 9;
+    public static final int EYE_POINT_POS_FIELD_NUMBER = 1;
     private emu.grasscutter.net.proto.VectorOuterClass.Vector eyePointPos_;
     /**
-     * <code>.Vector eye_point_pos = 9;</code>
+     * <code>.Vector eye_point_pos = 1;</code>
      * @return Whether the eyePointPos field is set.
      */
     @java.lang.Override
@@ -232,7 +249,7 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       return ((bitField0_ & 0x00000001) != 0);
     }
     /**
-     * <code>.Vector eye_point_pos = 9;</code>
+     * <code>.Vector eye_point_pos = 1;</code>
      * @return The eyePointPos.
      */
     @java.lang.Override
@@ -240,83 +257,200 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       return eyePointPos_ == null ? emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance() : eyePointPos_;
     }
     /**
-     * <code>.Vector eye_point_pos = 9;</code>
+     * <code>.Vector eye_point_pos = 1;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder getEyePointPosOrBuilder() {
       return eyePointPos_ == null ? emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance() : eyePointPos_;
     }
 
-    public static final int REGION_SHAPE_FIELD_NUMBER = 13;
-    private int regionShape_ = 0;
+    public static final int MAHIEALFAOP_FIELD_NUMBER = 2;
+    private int mAHIEALFAOP_ = 0;
     /**
-     * <code>uint32 region_shape = 13;</code>
-     * @return The regionShape.
+     * <code>uint32 MAHIEALFAOP = 2;</code>
+     * @return The mAHIEALFAOP.
      */
     @java.lang.Override
-    public int getRegionShape() {
-      return regionShape_;
+    public int getMAHIEALFAOP() {
+      return mAHIEALFAOP_;
     }
 
-    public static final int REGION_CONFIG_ID_FIELD_NUMBER = 14;
-    private int regionConfigId_ = 0;
+    public static final int LOEKLNFIOPG_FIELD_NUMBER = 5;
+    private int lOEKLNFIOPG_ = 0;
     /**
-     * <code>uint32 region_config_id = 14;</code>
-     * @return The regionConfigId.
+     * <code>uint32 LOEKLNFIOPG = 5;</code>
+     * @return The lOEKLNFIOPG.
      */
     @java.lang.Override
-    public int getRegionConfigId() {
-      return regionConfigId_;
+    public int getLOEKLNFIOPG() {
+      return lOEKLNFIOPG_;
     }
 
-    public static final int CUBIC_SIZE_FIELD_NUMBER = 328;
+    public static final int ENBNJANLPKO_FIELD_NUMBER = 6;
+    private int eNBNJANLPKO_ = 0;
     /**
-     * <code>.Vector cubic_size = 328;</code>
+     * <code>uint32 ENBNJANLPKO = 6;</code>
+     * @return The eNBNJANLPKO.
+     */
+    @java.lang.Override
+    public int getENBNJANLPKO() {
+      return eNBNJANLPKO_;
+    }
+
+    public static final int KPEGDMAHDHP_FIELD_NUMBER = 9;
+    private int kPEGDMAHDHP_ = 0;
+    /**
+     * <code>uint32 KPEGDMAHDHP = 9;</code>
+     * @return The kPEGDMAHDHP.
+     */
+    @java.lang.Override
+    public int getKPEGDMAHDHP() {
+      return kPEGDMAHDHP_;
+    }
+
+    public static final int MLFJEJLNCOB_FIELD_NUMBER = 11;
+    private boolean mLFJEJLNCOB_ = false;
+    /**
+     * <code>bool MLFJEJLNCOB = 11;</code>
+     * @return The mLFJEJLNCOB.
+     */
+    @java.lang.Override
+    public boolean getMLFJEJLNCOB() {
+      return mLFJEJLNCOB_;
+    }
+
+    public static final int LKEOCLIKHHP_FIELD_NUMBER = 13;
+    private boolean lKEOCLIKHHP_ = false;
+    /**
+     * <code>bool LKEOCLIKHHP = 13;</code>
+     * @return The lKEOCLIKHHP.
+     */
+    @java.lang.Override
+    public boolean getLKEOCLIKHHP() {
+      return lKEOCLIKHHP_;
+    }
+
+    public static final int FIX_LOD_LEVEL_FIELD_NUMBER = 14;
+    private int fixLodLevel_ = 0;
+    /**
+     * <code>int32 fix_lod_level = 14;</code>
+     * @return The fixLodLevel.
+     */
+    @java.lang.Override
+    public int getFixLodLevel() {
+      return fixLodLevel_;
+    }
+
+    public static final int CUBIC_SIZE_FIELD_NUMBER = 1327;
+    /**
+     * <code>.Vector cubic_size = 1327;</code>
      * @return Whether the cubicSize field is set.
      */
     @java.lang.Override
     public boolean hasCubicSize() {
-      return regionSizeCase_ == 328;
+      return detailCase_ == 1327;
     }
     /**
-     * <code>.Vector cubic_size = 328;</code>
+     * <code>.Vector cubic_size = 1327;</code>
      * @return The cubicSize.
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.VectorOuterClass.Vector getCubicSize() {
-      if (regionSizeCase_ == 328) {
-         return (emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_;
+      if (detailCase_ == 1327) {
+         return (emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_;
       }
       return emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance();
     }
     /**
-     * <code>.Vector cubic_size = 328;</code>
+     * <code>.Vector cubic_size = 1327;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder getCubicSizeOrBuilder() {
-      if (regionSizeCase_ == 328) {
-         return (emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_;
+      if (detailCase_ == 1327) {
+         return (emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_;
       }
       return emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance();
     }
 
-    public static final int SPHERE_RADIUS_FIELD_NUMBER = 955;
+    public static final int CYLINDER_SIZE_FIELD_NUMBER = 1563;
     /**
-     * <code>float sphere_radius = 955;</code>
+     * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+     * @return Whether the cylinderSize field is set.
+     */
+    @java.lang.Override
+    public boolean hasCylinderSize() {
+      return detailCase_ == 1563;
+    }
+    /**
+     * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+     * @return The cylinderSize.
+     */
+    @java.lang.Override
+    public emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize getCylinderSize() {
+      if (detailCase_ == 1563) {
+         return (emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_;
+      }
+      return emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.getDefaultInstance();
+    }
+    /**
+     * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+     */
+    @java.lang.Override
+    public emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSizeOrBuilder getCylinderSizeOrBuilder() {
+      if (detailCase_ == 1563) {
+         return (emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_;
+      }
+      return emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.getDefaultInstance();
+    }
+
+    public static final int POLYGON_SIZE_FIELD_NUMBER = 1621;
+    /**
+     * <code>.PolygonRegionSize polygon_size = 1621;</code>
+     * @return Whether the polygonSize field is set.
+     */
+    @java.lang.Override
+    public boolean hasPolygonSize() {
+      return detailCase_ == 1621;
+    }
+    /**
+     * <code>.PolygonRegionSize polygon_size = 1621;</code>
+     * @return The polygonSize.
+     */
+    @java.lang.Override
+    public emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize getPolygonSize() {
+      if (detailCase_ == 1621) {
+         return (emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_;
+      }
+      return emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.getDefaultInstance();
+    }
+    /**
+     * <code>.PolygonRegionSize polygon_size = 1621;</code>
+     */
+    @java.lang.Override
+    public emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSizeOrBuilder getPolygonSizeOrBuilder() {
+      if (detailCase_ == 1621) {
+         return (emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_;
+      }
+      return emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.getDefaultInstance();
+    }
+
+    public static final int SPHERE_RADIUS_FIELD_NUMBER = 1793;
+    /**
+     * <code>float sphere_radius = 1793;</code>
      * @return Whether the sphereRadius field is set.
      */
     @java.lang.Override
     public boolean hasSphereRadius() {
-      return regionSizeCase_ == 955;
+      return detailCase_ == 1793;
     }
     /**
-     * <code>float sphere_radius = 955;</code>
+     * <code>float sphere_radius = 1793;</code>
      * @return The sphereRadius.
      */
     @java.lang.Override
     public float getSphereRadius() {
-      if (regionSizeCase_ == 955) {
-        return (java.lang.Float) regionSize_;
+      if (detailCase_ == 1793) {
+        return (java.lang.Float) detail_;
       }
       return 0F;
     }
@@ -335,67 +469,95 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (isUseEyePoint_ != false) {
-        output.writeBool(1, isUseEyePoint_);
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(1, getEyePointPos());
+      }
+      if (mAHIEALFAOP_ != 0) {
+        output.writeUInt32(2, mAHIEALFAOP_);
+      }
+      if (lOEKLNFIOPG_ != 0) {
+        output.writeUInt32(5, lOEKLNFIOPG_);
+      }
+      if (eNBNJANLPKO_ != 0) {
+        output.writeUInt32(6, eNBNJANLPKO_);
+      }
+      if (kPEGDMAHDHP_ != 0) {
+        output.writeUInt32(9, kPEGDMAHDHP_);
+      }
+      if (mLFJEJLNCOB_ != false) {
+        output.writeBool(11, mLFJEJLNCOB_);
+      }
+      if (lKEOCLIKHHP_ != false) {
+        output.writeBool(13, lKEOCLIKHHP_);
       }
       if (fixLodLevel_ != 0) {
-        output.writeInt32(3, fixLodLevel_);
+        output.writeInt32(14, fixLodLevel_);
       }
-      if (isFilterStreamPos_ != false) {
-        output.writeBool(4, isFilterStreamPos_);
+      if (detailCase_ == 1327) {
+        output.writeMessage(1327, (emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_);
       }
-      if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeMessage(9, getEyePointPos());
+      if (detailCase_ == 1563) {
+        output.writeMessage(1563, (emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_);
       }
-      if (regionShape_ != 0) {
-        output.writeUInt32(13, regionShape_);
+      if (detailCase_ == 1621) {
+        output.writeMessage(1621, (emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_);
       }
-      if (regionConfigId_ != 0) {
-        output.writeUInt32(14, regionConfigId_);
-      }
-      if (regionSizeCase_ == 328) {
-        output.writeMessage(328, (emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_);
-      }
-      if (regionSizeCase_ == 955) {
+      if (detailCase_ == 1793) {
         output.writeFloat(
-            955, (float)((java.lang.Float) regionSize_));
+            1793, (float)((java.lang.Float) detail_));
       }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
-      if (isUseEyePoint_ != false) {
+      if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(1, isUseEyePoint_);
+          .computeMessageSize(1, getEyePointPos());
+      }
+      if (mAHIEALFAOP_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(2, mAHIEALFAOP_);
+      }
+      if (lOEKLNFIOPG_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(5, lOEKLNFIOPG_);
+      }
+      if (eNBNJANLPKO_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(6, eNBNJANLPKO_);
+      }
+      if (kPEGDMAHDHP_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(9, kPEGDMAHDHP_);
+      }
+      if (mLFJEJLNCOB_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(11, mLFJEJLNCOB_);
+      }
+      if (lKEOCLIKHHP_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(13, lKEOCLIKHHP_);
       }
       if (fixLodLevel_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, fixLodLevel_);
+          .computeInt32Size(14, fixLodLevel_);
       }
-      if (isFilterStreamPos_ != false) {
+      if (detailCase_ == 1327) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(4, isFilterStreamPos_);
+          .computeMessageSize(1327, (emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_);
       }
-      if (((bitField0_ & 0x00000001) != 0)) {
+      if (detailCase_ == 1563) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(9, getEyePointPos());
+          .computeMessageSize(1563, (emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_);
       }
-      if (regionShape_ != 0) {
+      if (detailCase_ == 1621) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(13, regionShape_);
+          .computeMessageSize(1621, (emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_);
       }
-      if (regionConfigId_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(14, regionConfigId_);
-      }
-      if (regionSizeCase_ == 328) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(328, (emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_);
-      }
-      if (regionSizeCase_ == 955) {
+      if (detailCase_ == 1793) {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(
-              955, (float)((java.lang.Float) regionSize_));
+              1793, (float)((java.lang.Float) detail_));
       }
       return size;
     }
@@ -421,28 +583,40 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       }
       emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify other = (emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify) obj;
 
-      if (getIsUseEyePoint()
-          != other.getIsUseEyePoint()) return false;
-      if (getFixLodLevel()
-          != other.getFixLodLevel()) return false;
-      if (getIsFilterStreamPos()
-          != other.getIsFilterStreamPos()) return false;
       if (hasEyePointPos() != other.hasEyePointPos()) return false;
       if (hasEyePointPos()) {
         if (!getEyePointPos()
             .equals(other.getEyePointPos())) return false;
       }
-      if (getRegionShape()
-          != other.getRegionShape()) return false;
-      if (getRegionConfigId()
-          != other.getRegionConfigId()) return false;
-      if (!getRegionSizeCase().equals(other.getRegionSizeCase())) return false;
-      switch (regionSizeCase_) {
-        case 328:
+      if (getMAHIEALFAOP()
+          != other.getMAHIEALFAOP()) return false;
+      if (getLOEKLNFIOPG()
+          != other.getLOEKLNFIOPG()) return false;
+      if (getENBNJANLPKO()
+          != other.getENBNJANLPKO()) return false;
+      if (getKPEGDMAHDHP()
+          != other.getKPEGDMAHDHP()) return false;
+      if (getMLFJEJLNCOB()
+          != other.getMLFJEJLNCOB()) return false;
+      if (getLKEOCLIKHHP()
+          != other.getLKEOCLIKHHP()) return false;
+      if (getFixLodLevel()
+          != other.getFixLodLevel()) return false;
+      if (!getDetailCase().equals(other.getDetailCase())) return false;
+      switch (detailCase_) {
+        case 1327:
           if (!getCubicSize()
               .equals(other.getCubicSize())) return false;
           break;
-        case 955:
+        case 1563:
+          if (!getCylinderSize()
+              .equals(other.getCylinderSize())) return false;
+          break;
+        case 1621:
+          if (!getPolygonSize()
+              .equals(other.getPolygonSize())) return false;
+          break;
+        case 1793:
           if (java.lang.Float.floatToIntBits(getSphereRadius())
               != java.lang.Float.floatToIntBits(
                   other.getSphereRadius())) return false;
@@ -461,28 +635,40 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + IS_USE_EYE_POINT_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getIsUseEyePoint());
-      hash = (37 * hash) + FIX_LOD_LEVEL_FIELD_NUMBER;
-      hash = (53 * hash) + getFixLodLevel();
-      hash = (37 * hash) + IS_FILTER_STREAM_POS_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getIsFilterStreamPos());
       if (hasEyePointPos()) {
         hash = (37 * hash) + EYE_POINT_POS_FIELD_NUMBER;
         hash = (53 * hash) + getEyePointPos().hashCode();
       }
-      hash = (37 * hash) + REGION_SHAPE_FIELD_NUMBER;
-      hash = (53 * hash) + getRegionShape();
-      hash = (37 * hash) + REGION_CONFIG_ID_FIELD_NUMBER;
-      hash = (53 * hash) + getRegionConfigId();
-      switch (regionSizeCase_) {
-        case 328:
+      hash = (37 * hash) + MAHIEALFAOP_FIELD_NUMBER;
+      hash = (53 * hash) + getMAHIEALFAOP();
+      hash = (37 * hash) + LOEKLNFIOPG_FIELD_NUMBER;
+      hash = (53 * hash) + getLOEKLNFIOPG();
+      hash = (37 * hash) + ENBNJANLPKO_FIELD_NUMBER;
+      hash = (53 * hash) + getENBNJANLPKO();
+      hash = (37 * hash) + KPEGDMAHDHP_FIELD_NUMBER;
+      hash = (53 * hash) + getKPEGDMAHDHP();
+      hash = (37 * hash) + MLFJEJLNCOB_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getMLFJEJLNCOB());
+      hash = (37 * hash) + LKEOCLIKHHP_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getLKEOCLIKHHP());
+      hash = (37 * hash) + FIX_LOD_LEVEL_FIELD_NUMBER;
+      hash = (53 * hash) + getFixLodLevel();
+      switch (detailCase_) {
+        case 1327:
           hash = (37 * hash) + CUBIC_SIZE_FIELD_NUMBER;
           hash = (53 * hash) + getCubicSize().hashCode();
           break;
-        case 955:
+        case 1563:
+          hash = (37 * hash) + CYLINDER_SIZE_FIELD_NUMBER;
+          hash = (53 * hash) + getCylinderSize().hashCode();
+          break;
+        case 1621:
+          hash = (37 * hash) + POLYGON_SIZE_FIELD_NUMBER;
+          hash = (53 * hash) + getPolygonSize().hashCode();
+          break;
+        case 1793:
           hash = (37 * hash) + SPHERE_RADIUS_FIELD_NUMBER;
           hash = (53 * hash) + java.lang.Float.floatToIntBits(
               getSphereRadius());
@@ -588,6 +774,10 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 23309
+     * </pre>
+     *
      * Protobuf type {@code PlayerEyePointStateNotify}
      */
     public static final class Builder extends
@@ -627,21 +817,29 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
-        isUseEyePoint_ = false;
-        fixLodLevel_ = 0;
-        isFilterStreamPos_ = false;
         eyePointPos_ = null;
         if (eyePointPosBuilder_ != null) {
           eyePointPosBuilder_.dispose();
           eyePointPosBuilder_ = null;
         }
-        regionShape_ = 0;
-        regionConfigId_ = 0;
+        mAHIEALFAOP_ = 0;
+        lOEKLNFIOPG_ = 0;
+        eNBNJANLPKO_ = 0;
+        kPEGDMAHDHP_ = 0;
+        mLFJEJLNCOB_ = false;
+        lKEOCLIKHHP_ = false;
+        fixLodLevel_ = 0;
         if (cubicSizeBuilder_ != null) {
           cubicSizeBuilder_.clear();
         }
-        regionSizeCase_ = 0;
-        regionSize_ = null;
+        if (cylinderSizeBuilder_ != null) {
+          cylinderSizeBuilder_.clear();
+        }
+        if (polygonSizeBuilder_ != null) {
+          polygonSizeBuilder_.clear();
+        }
+        detailCase_ = 0;
+        detail_ = null;
         return this;
       }
 
@@ -676,37 +874,51 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
 
       private void buildPartial0(emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify result) {
         int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.isUseEyePoint_ = isUseEyePoint_;
-        }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.fixLodLevel_ = fixLodLevel_;
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.isFilterStreamPos_ = isFilterStreamPos_;
-        }
         int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000008) != 0)) {
+        if (((from_bitField0_ & 0x00000001) != 0)) {
           result.eyePointPos_ = eyePointPosBuilder_ == null
               ? eyePointPos_
               : eyePointPosBuilder_.build();
           to_bitField0_ |= 0x00000001;
         }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.mAHIEALFAOP_ = mAHIEALFAOP_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.lOEKLNFIOPG_ = lOEKLNFIOPG_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.eNBNJANLPKO_ = eNBNJANLPKO_;
+        }
         if (((from_bitField0_ & 0x00000010) != 0)) {
-          result.regionShape_ = regionShape_;
+          result.kPEGDMAHDHP_ = kPEGDMAHDHP_;
         }
         if (((from_bitField0_ & 0x00000020) != 0)) {
-          result.regionConfigId_ = regionConfigId_;
+          result.mLFJEJLNCOB_ = mLFJEJLNCOB_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.lKEOCLIKHHP_ = lKEOCLIKHHP_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.fixLodLevel_ = fixLodLevel_;
         }
         result.bitField0_ |= to_bitField0_;
       }
 
       private void buildPartialOneofs(emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify result) {
-        result.regionSizeCase_ = regionSizeCase_;
-        result.regionSize_ = this.regionSize_;
-        if (regionSizeCase_ == 328 &&
+        result.detailCase_ = detailCase_;
+        result.detail_ = this.detail_;
+        if (detailCase_ == 1327 &&
             cubicSizeBuilder_ != null) {
-          result.regionSize_ = cubicSizeBuilder_.build();
+          result.detail_ = cubicSizeBuilder_.build();
+        }
+        if (detailCase_ == 1563 &&
+            cylinderSizeBuilder_ != null) {
+          result.detail_ = cylinderSizeBuilder_.build();
+        }
+        if (detailCase_ == 1621 &&
+            polygonSizeBuilder_ != null) {
+          result.detail_ = polygonSizeBuilder_.build();
         }
       }
 
@@ -722,34 +934,48 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
 
       public Builder mergeFrom(emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify other) {
         if (other == emu.grasscutter.net.proto.PlayerEyePointStateNotifyOuterClass.PlayerEyePointStateNotify.getDefaultInstance()) return this;
-        if (other.getIsUseEyePoint() != false) {
-          setIsUseEyePoint(other.getIsUseEyePoint());
+        if (other.hasEyePointPos()) {
+          mergeEyePointPos(other.getEyePointPos());
+        }
+        if (other.getMAHIEALFAOP() != 0) {
+          setMAHIEALFAOP(other.getMAHIEALFAOP());
+        }
+        if (other.getLOEKLNFIOPG() != 0) {
+          setLOEKLNFIOPG(other.getLOEKLNFIOPG());
+        }
+        if (other.getENBNJANLPKO() != 0) {
+          setENBNJANLPKO(other.getENBNJANLPKO());
+        }
+        if (other.getKPEGDMAHDHP() != 0) {
+          setKPEGDMAHDHP(other.getKPEGDMAHDHP());
+        }
+        if (other.getMLFJEJLNCOB() != false) {
+          setMLFJEJLNCOB(other.getMLFJEJLNCOB());
+        }
+        if (other.getLKEOCLIKHHP() != false) {
+          setLKEOCLIKHHP(other.getLKEOCLIKHHP());
         }
         if (other.getFixLodLevel() != 0) {
           setFixLodLevel(other.getFixLodLevel());
         }
-        if (other.getIsFilterStreamPos() != false) {
-          setIsFilterStreamPos(other.getIsFilterStreamPos());
-        }
-        if (other.hasEyePointPos()) {
-          mergeEyePointPos(other.getEyePointPos());
-        }
-        if (other.getRegionShape() != 0) {
-          setRegionShape(other.getRegionShape());
-        }
-        if (other.getRegionConfigId() != 0) {
-          setRegionConfigId(other.getRegionConfigId());
-        }
-        switch (other.getRegionSizeCase()) {
+        switch (other.getDetailCase()) {
           case CUBIC_SIZE: {
             mergeCubicSize(other.getCubicSize());
+            break;
+          }
+          case CYLINDER_SIZE: {
+            mergeCylinderSize(other.getCylinderSize());
+            break;
+          }
+          case POLYGON_SIZE: {
+            mergePolygonSize(other.getPolygonSize());
             break;
           }
           case SPHERE_RADIUS: {
             setSphereRadius(other.getSphereRadius());
             break;
           }
-          case REGIONSIZE_NOT_SET: {
+          case DETAIL_NOT_SET: {
             break;
           }
         }
@@ -777,50 +1003,74 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
               case 0:
                 done = true;
                 break;
-              case 8: {
-                isUseEyePoint_ = input.readBool();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 8
-              case 24: {
-                fixLodLevel_ = input.readInt32();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 24
-              case 32: {
-                isFilterStreamPos_ = input.readBool();
-                bitField0_ |= 0x00000004;
-                break;
-              } // case 32
-              case 74: {
+              case 10: {
                 input.readMessage(
                     internalGetEyePointPosFieldBuilder().getBuilder(),
                     extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                mAHIEALFAOP_ = input.readUInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 40: {
+                lOEKLNFIOPG_ = input.readUInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 40
+              case 48: {
+                eNBNJANLPKO_ = input.readUInt32();
                 bitField0_ |= 0x00000008;
                 break;
-              } // case 74
-              case 104: {
-                regionShape_ = input.readUInt32();
+              } // case 48
+              case 72: {
+                kPEGDMAHDHP_ = input.readUInt32();
                 bitField0_ |= 0x00000010;
+                break;
+              } // case 72
+              case 88: {
+                mLFJEJLNCOB_ = input.readBool();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 88
+              case 104: {
+                lKEOCLIKHHP_ = input.readBool();
+                bitField0_ |= 0x00000040;
                 break;
               } // case 104
               case 112: {
-                regionConfigId_ = input.readUInt32();
-                bitField0_ |= 0x00000020;
+                fixLodLevel_ = input.readInt32();
+                bitField0_ |= 0x00000080;
                 break;
               } // case 112
-              case 2626: {
+              case 10618: {
                 input.readMessage(
                     internalGetCubicSizeFieldBuilder().getBuilder(),
                     extensionRegistry);
-                regionSizeCase_ = 328;
+                detailCase_ = 1327;
                 break;
-              } // case 2626
-              case 7645: {
-                regionSize_ = input.readFloat();
-                regionSizeCase_ = 955;
+              } // case 10618
+              case 12506: {
+                input.readMessage(
+                    internalGetCylinderSizeFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                detailCase_ = 1563;
                 break;
-              } // case 7645
+              } // case 12506
+              case 12970: {
+                input.readMessage(
+                    internalGetPolygonSizeFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                detailCase_ = 1621;
+                break;
+              } // case 12970
+              case 14349: {
+                detail_ = input.readFloat();
+                detailCase_ = 1793;
+                break;
+              } // case 14349
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -836,131 +1086,35 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
         } // finally
         return this;
       }
-      private int regionSizeCase_ = 0;
-      private java.lang.Object regionSize_;
-      public RegionSizeCase
-          getRegionSizeCase() {
-        return RegionSizeCase.forNumber(
-            regionSizeCase_);
+      private int detailCase_ = 0;
+      private java.lang.Object detail_;
+      public DetailCase
+          getDetailCase() {
+        return DetailCase.forNumber(
+            detailCase_);
       }
 
-      public Builder clearRegionSize() {
-        regionSizeCase_ = 0;
-        regionSize_ = null;
+      public Builder clearDetail() {
+        detailCase_ = 0;
+        detail_ = null;
         onChanged();
         return this;
       }
 
       private int bitField0_;
 
-      private boolean isUseEyePoint_ ;
-      /**
-       * <code>bool is_use_eye_point = 1;</code>
-       * @return The isUseEyePoint.
-       */
-      @java.lang.Override
-      public boolean getIsUseEyePoint() {
-        return isUseEyePoint_;
-      }
-      /**
-       * <code>bool is_use_eye_point = 1;</code>
-       * @param value The isUseEyePoint to set.
-       * @return This builder for chaining.
-       */
-      public Builder setIsUseEyePoint(boolean value) {
-
-        isUseEyePoint_ = value;
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>bool is_use_eye_point = 1;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearIsUseEyePoint() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        isUseEyePoint_ = false;
-        onChanged();
-        return this;
-      }
-
-      private int fixLodLevel_ ;
-      /**
-       * <code>int32 fix_lod_level = 3;</code>
-       * @return The fixLodLevel.
-       */
-      @java.lang.Override
-      public int getFixLodLevel() {
-        return fixLodLevel_;
-      }
-      /**
-       * <code>int32 fix_lod_level = 3;</code>
-       * @param value The fixLodLevel to set.
-       * @return This builder for chaining.
-       */
-      public Builder setFixLodLevel(int value) {
-
-        fixLodLevel_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 fix_lod_level = 3;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearFixLodLevel() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        fixLodLevel_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private boolean isFilterStreamPos_ ;
-      /**
-       * <code>bool is_filter_stream_pos = 4;</code>
-       * @return The isFilterStreamPos.
-       */
-      @java.lang.Override
-      public boolean getIsFilterStreamPos() {
-        return isFilterStreamPos_;
-      }
-      /**
-       * <code>bool is_filter_stream_pos = 4;</code>
-       * @param value The isFilterStreamPos to set.
-       * @return This builder for chaining.
-       */
-      public Builder setIsFilterStreamPos(boolean value) {
-
-        isFilterStreamPos_ = value;
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>bool is_filter_stream_pos = 4;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearIsFilterStreamPos() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        isFilterStreamPos_ = false;
-        onChanged();
-        return this;
-      }
-
       private emu.grasscutter.net.proto.VectorOuterClass.Vector eyePointPos_;
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.VectorOuterClass.Vector, emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder, emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder> eyePointPosBuilder_;
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        * @return Whether the eyePointPos field is set.
        */
       public boolean hasEyePointPos() {
-        return ((bitField0_ & 0x00000008) != 0);
+        return ((bitField0_ & 0x00000001) != 0);
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        * @return The eyePointPos.
        */
       public emu.grasscutter.net.proto.VectorOuterClass.Vector getEyePointPos() {
@@ -971,7 +1125,7 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
         }
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        */
       public Builder setEyePointPos(emu.grasscutter.net.proto.VectorOuterClass.Vector value) {
         if (eyePointPosBuilder_ == null) {
@@ -980,12 +1134,12 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
         } else {
           eyePointPosBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        */
       public Builder setEyePointPos(
           emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder builderForValue) {
@@ -994,16 +1148,16 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
         } else {
           eyePointPosBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        */
       public Builder mergeEyePointPos(emu.grasscutter.net.proto.VectorOuterClass.Vector value) {
         if (eyePointPosBuilder_ == null) {
-          if (((bitField0_ & 0x00000008) != 0) &&
+          if (((bitField0_ & 0x00000001) != 0) &&
             eyePointPos_ != null &&
             eyePointPos_ != emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance()) {
             getEyePointPosBuilder().mergeFrom(value);
@@ -1014,16 +1168,16 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
           eyePointPosBuilder_.mergeFrom(value);
         }
         if (eyePointPos_ != null) {
-          bitField0_ |= 0x00000008;
+          bitField0_ |= 0x00000001;
           onChanged();
         }
         return this;
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        */
       public Builder clearEyePointPos() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000001);
         eyePointPos_ = null;
         if (eyePointPosBuilder_ != null) {
           eyePointPosBuilder_.dispose();
@@ -1033,15 +1187,15 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
         return this;
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        */
       public emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder getEyePointPosBuilder() {
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000001;
         onChanged();
         return internalGetEyePointPosFieldBuilder().getBuilder();
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        */
       public emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder getEyePointPosOrBuilder() {
         if (eyePointPosBuilder_ != null) {
@@ -1052,7 +1206,7 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
         }
       }
       /**
-       * <code>.Vector eye_point_pos = 9;</code>
+       * <code>.Vector eye_point_pos = 1;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.VectorOuterClass.Vector, emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder, emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder> 
@@ -1068,66 +1222,226 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
         return eyePointPosBuilder_;
       }
 
-      private int regionShape_ ;
+      private int mAHIEALFAOP_ ;
       /**
-       * <code>uint32 region_shape = 13;</code>
-       * @return The regionShape.
+       * <code>uint32 MAHIEALFAOP = 2;</code>
+       * @return The mAHIEALFAOP.
        */
       @java.lang.Override
-      public int getRegionShape() {
-        return regionShape_;
+      public int getMAHIEALFAOP() {
+        return mAHIEALFAOP_;
       }
       /**
-       * <code>uint32 region_shape = 13;</code>
-       * @param value The regionShape to set.
+       * <code>uint32 MAHIEALFAOP = 2;</code>
+       * @param value The mAHIEALFAOP to set.
        * @return This builder for chaining.
        */
-      public Builder setRegionShape(int value) {
+      public Builder setMAHIEALFAOP(int value) {
 
-        regionShape_ = value;
+        mAHIEALFAOP_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 MAHIEALFAOP = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMAHIEALFAOP() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        mAHIEALFAOP_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int lOEKLNFIOPG_ ;
+      /**
+       * <code>uint32 LOEKLNFIOPG = 5;</code>
+       * @return The lOEKLNFIOPG.
+       */
+      @java.lang.Override
+      public int getLOEKLNFIOPG() {
+        return lOEKLNFIOPG_;
+      }
+      /**
+       * <code>uint32 LOEKLNFIOPG = 5;</code>
+       * @param value The lOEKLNFIOPG to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLOEKLNFIOPG(int value) {
+
+        lOEKLNFIOPG_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 LOEKLNFIOPG = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLOEKLNFIOPG() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lOEKLNFIOPG_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int eNBNJANLPKO_ ;
+      /**
+       * <code>uint32 ENBNJANLPKO = 6;</code>
+       * @return The eNBNJANLPKO.
+       */
+      @java.lang.Override
+      public int getENBNJANLPKO() {
+        return eNBNJANLPKO_;
+      }
+      /**
+       * <code>uint32 ENBNJANLPKO = 6;</code>
+       * @param value The eNBNJANLPKO to set.
+       * @return This builder for chaining.
+       */
+      public Builder setENBNJANLPKO(int value) {
+
+        eNBNJANLPKO_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 ENBNJANLPKO = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearENBNJANLPKO() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        eNBNJANLPKO_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int kPEGDMAHDHP_ ;
+      /**
+       * <code>uint32 KPEGDMAHDHP = 9;</code>
+       * @return The kPEGDMAHDHP.
+       */
+      @java.lang.Override
+      public int getKPEGDMAHDHP() {
+        return kPEGDMAHDHP_;
+      }
+      /**
+       * <code>uint32 KPEGDMAHDHP = 9;</code>
+       * @param value The kPEGDMAHDHP to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKPEGDMAHDHP(int value) {
+
+        kPEGDMAHDHP_ = value;
         bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 region_shape = 13;</code>
+       * <code>uint32 KPEGDMAHDHP = 9;</code>
        * @return This builder for chaining.
        */
-      public Builder clearRegionShape() {
+      public Builder clearKPEGDMAHDHP() {
         bitField0_ = (bitField0_ & ~0x00000010);
-        regionShape_ = 0;
+        kPEGDMAHDHP_ = 0;
         onChanged();
         return this;
       }
 
-      private int regionConfigId_ ;
+      private boolean mLFJEJLNCOB_ ;
       /**
-       * <code>uint32 region_config_id = 14;</code>
-       * @return The regionConfigId.
+       * <code>bool MLFJEJLNCOB = 11;</code>
+       * @return The mLFJEJLNCOB.
        */
       @java.lang.Override
-      public int getRegionConfigId() {
-        return regionConfigId_;
+      public boolean getMLFJEJLNCOB() {
+        return mLFJEJLNCOB_;
       }
       /**
-       * <code>uint32 region_config_id = 14;</code>
-       * @param value The regionConfigId to set.
+       * <code>bool MLFJEJLNCOB = 11;</code>
+       * @param value The mLFJEJLNCOB to set.
        * @return This builder for chaining.
        */
-      public Builder setRegionConfigId(int value) {
+      public Builder setMLFJEJLNCOB(boolean value) {
 
-        regionConfigId_ = value;
+        mLFJEJLNCOB_ = value;
         bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 region_config_id = 14;</code>
+       * <code>bool MLFJEJLNCOB = 11;</code>
        * @return This builder for chaining.
        */
-      public Builder clearRegionConfigId() {
+      public Builder clearMLFJEJLNCOB() {
         bitField0_ = (bitField0_ & ~0x00000020);
-        regionConfigId_ = 0;
+        mLFJEJLNCOB_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean lKEOCLIKHHP_ ;
+      /**
+       * <code>bool LKEOCLIKHHP = 13;</code>
+       * @return The lKEOCLIKHHP.
+       */
+      @java.lang.Override
+      public boolean getLKEOCLIKHHP() {
+        return lKEOCLIKHHP_;
+      }
+      /**
+       * <code>bool LKEOCLIKHHP = 13;</code>
+       * @param value The lKEOCLIKHHP to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLKEOCLIKHHP(boolean value) {
+
+        lKEOCLIKHHP_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool LKEOCLIKHHP = 13;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLKEOCLIKHHP() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        lKEOCLIKHHP_ = false;
+        onChanged();
+        return this;
+      }
+
+      private int fixLodLevel_ ;
+      /**
+       * <code>int32 fix_lod_level = 14;</code>
+       * @return The fixLodLevel.
+       */
+      @java.lang.Override
+      public int getFixLodLevel() {
+        return fixLodLevel_;
+      }
+      /**
+       * <code>int32 fix_lod_level = 14;</code>
+       * @param value The fixLodLevel to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFixLodLevel(int value) {
+
+        fixLodLevel_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 fix_lod_level = 14;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFixLodLevel() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        fixLodLevel_ = 0;
         onChanged();
         return this;
       }
@@ -1135,180 +1449,460 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.VectorOuterClass.Vector, emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder, emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder> cubicSizeBuilder_;
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        * @return Whether the cubicSize field is set.
        */
       @java.lang.Override
       public boolean hasCubicSize() {
-        return regionSizeCase_ == 328;
+        return detailCase_ == 1327;
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        * @return The cubicSize.
        */
       @java.lang.Override
       public emu.grasscutter.net.proto.VectorOuterClass.Vector getCubicSize() {
         if (cubicSizeBuilder_ == null) {
-          if (regionSizeCase_ == 328) {
-            return (emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_;
+          if (detailCase_ == 1327) {
+            return (emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_;
           }
           return emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance();
         } else {
-          if (regionSizeCase_ == 328) {
+          if (detailCase_ == 1327) {
             return cubicSizeBuilder_.getMessage();
           }
           return emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance();
         }
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        */
       public Builder setCubicSize(emu.grasscutter.net.proto.VectorOuterClass.Vector value) {
         if (cubicSizeBuilder_ == null) {
           java.util.Objects.requireNonNull(value);
-          regionSize_ = value;
+          detail_ = value;
           onChanged();
         } else {
           cubicSizeBuilder_.setMessage(value);
         }
-        regionSizeCase_ = 328;
+        detailCase_ = 1327;
         return this;
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        */
       public Builder setCubicSize(
           emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder builderForValue) {
         if (cubicSizeBuilder_ == null) {
-          regionSize_ = builderForValue.build();
+          detail_ = builderForValue.build();
           onChanged();
         } else {
           cubicSizeBuilder_.setMessage(builderForValue.build());
         }
-        regionSizeCase_ = 328;
+        detailCase_ = 1327;
         return this;
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        */
       public Builder mergeCubicSize(emu.grasscutter.net.proto.VectorOuterClass.Vector value) {
         if (cubicSizeBuilder_ == null) {
-          if (regionSizeCase_ == 328 &&
-              regionSize_ != emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance()) {
-            regionSize_ = emu.grasscutter.net.proto.VectorOuterClass.Vector.newBuilder((emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_)
+          if (detailCase_ == 1327 &&
+              detail_ != emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance()) {
+            detail_ = emu.grasscutter.net.proto.VectorOuterClass.Vector.newBuilder((emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_)
                 .mergeFrom(value).buildPartial();
           } else {
-            regionSize_ = value;
+            detail_ = value;
           }
           onChanged();
         } else {
-          if (regionSizeCase_ == 328) {
+          if (detailCase_ == 1327) {
             cubicSizeBuilder_.mergeFrom(value);
           } else {
             cubicSizeBuilder_.setMessage(value);
           }
         }
-        regionSizeCase_ = 328;
+        detailCase_ = 1327;
         return this;
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        */
       public Builder clearCubicSize() {
         if (cubicSizeBuilder_ == null) {
-          if (regionSizeCase_ == 328) {
-            regionSizeCase_ = 0;
-            regionSize_ = null;
+          if (detailCase_ == 1327) {
+            detailCase_ = 0;
+            detail_ = null;
             onChanged();
           }
         } else {
-          if (regionSizeCase_ == 328) {
-            regionSizeCase_ = 0;
-            regionSize_ = null;
+          if (detailCase_ == 1327) {
+            detailCase_ = 0;
+            detail_ = null;
           }
           cubicSizeBuilder_.clear();
         }
         return this;
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        */
       public emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder getCubicSizeBuilder() {
         return internalGetCubicSizeFieldBuilder().getBuilder();
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        */
       @java.lang.Override
       public emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder getCubicSizeOrBuilder() {
-        if ((regionSizeCase_ == 328) && (cubicSizeBuilder_ != null)) {
+        if ((detailCase_ == 1327) && (cubicSizeBuilder_ != null)) {
           return cubicSizeBuilder_.getMessageOrBuilder();
         } else {
-          if (regionSizeCase_ == 328) {
-            return (emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_;
+          if (detailCase_ == 1327) {
+            return (emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_;
           }
           return emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance();
         }
       }
       /**
-       * <code>.Vector cubic_size = 328;</code>
+       * <code>.Vector cubic_size = 1327;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.VectorOuterClass.Vector, emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder, emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder> 
           internalGetCubicSizeFieldBuilder() {
         if (cubicSizeBuilder_ == null) {
-          if (!(regionSizeCase_ == 328)) {
-            regionSize_ = emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance();
+          if (!(detailCase_ == 1327)) {
+            detail_ = emu.grasscutter.net.proto.VectorOuterClass.Vector.getDefaultInstance();
           }
           cubicSizeBuilder_ = new com.google.protobuf.SingleFieldBuilder<
               emu.grasscutter.net.proto.VectorOuterClass.Vector, emu.grasscutter.net.proto.VectorOuterClass.Vector.Builder, emu.grasscutter.net.proto.VectorOuterClass.VectorOrBuilder>(
-                  (emu.grasscutter.net.proto.VectorOuterClass.Vector) regionSize_,
+                  (emu.grasscutter.net.proto.VectorOuterClass.Vector) detail_,
                   getParentForChildren(),
                   isClean());
-          regionSize_ = null;
+          detail_ = null;
         }
-        regionSizeCase_ = 328;
+        detailCase_ = 1327;
         onChanged();
         return cubicSizeBuilder_;
       }
 
+      private com.google.protobuf.SingleFieldBuilder<
+          emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize, emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.Builder, emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSizeOrBuilder> cylinderSizeBuilder_;
       /**
-       * <code>float sphere_radius = 955;</code>
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       * @return Whether the cylinderSize field is set.
+       */
+      @java.lang.Override
+      public boolean hasCylinderSize() {
+        return detailCase_ == 1563;
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       * @return The cylinderSize.
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize getCylinderSize() {
+        if (cylinderSizeBuilder_ == null) {
+          if (detailCase_ == 1563) {
+            return (emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_;
+          }
+          return emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.getDefaultInstance();
+        } else {
+          if (detailCase_ == 1563) {
+            return cylinderSizeBuilder_.getMessage();
+          }
+          return emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       */
+      public Builder setCylinderSize(emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize value) {
+        if (cylinderSizeBuilder_ == null) {
+          java.util.Objects.requireNonNull(value);
+          detail_ = value;
+          onChanged();
+        } else {
+          cylinderSizeBuilder_.setMessage(value);
+        }
+        detailCase_ = 1563;
+        return this;
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       */
+      public Builder setCylinderSize(
+          emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.Builder builderForValue) {
+        if (cylinderSizeBuilder_ == null) {
+          detail_ = builderForValue.build();
+          onChanged();
+        } else {
+          cylinderSizeBuilder_.setMessage(builderForValue.build());
+        }
+        detailCase_ = 1563;
+        return this;
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       */
+      public Builder mergeCylinderSize(emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize value) {
+        if (cylinderSizeBuilder_ == null) {
+          if (detailCase_ == 1563 &&
+              detail_ != emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.getDefaultInstance()) {
+            detail_ = emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.newBuilder((emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            detail_ = value;
+          }
+          onChanged();
+        } else {
+          if (detailCase_ == 1563) {
+            cylinderSizeBuilder_.mergeFrom(value);
+          } else {
+            cylinderSizeBuilder_.setMessage(value);
+          }
+        }
+        detailCase_ = 1563;
+        return this;
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       */
+      public Builder clearCylinderSize() {
+        if (cylinderSizeBuilder_ == null) {
+          if (detailCase_ == 1563) {
+            detailCase_ = 0;
+            detail_ = null;
+            onChanged();
+          }
+        } else {
+          if (detailCase_ == 1563) {
+            detailCase_ = 0;
+            detail_ = null;
+          }
+          cylinderSizeBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       */
+      public emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.Builder getCylinderSizeBuilder() {
+        return internalGetCylinderSizeFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSizeOrBuilder getCylinderSizeOrBuilder() {
+        if ((detailCase_ == 1563) && (cylinderSizeBuilder_ != null)) {
+          return cylinderSizeBuilder_.getMessageOrBuilder();
+        } else {
+          if (detailCase_ == 1563) {
+            return (emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_;
+          }
+          return emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.CylinderRegionSize cylinder_size = 1563;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize, emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.Builder, emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSizeOrBuilder> 
+          internalGetCylinderSizeFieldBuilder() {
+        if (cylinderSizeBuilder_ == null) {
+          if (!(detailCase_ == 1563)) {
+            detail_ = emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.getDefaultInstance();
+          }
+          cylinderSizeBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize, emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize.Builder, emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSizeOrBuilder>(
+                  (emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.CylinderRegionSize) detail_,
+                  getParentForChildren(),
+                  isClean());
+          detail_ = null;
+        }
+        detailCase_ = 1563;
+        onChanged();
+        return cylinderSizeBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilder<
+          emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize, emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.Builder, emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSizeOrBuilder> polygonSizeBuilder_;
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       * @return Whether the polygonSize field is set.
+       */
+      @java.lang.Override
+      public boolean hasPolygonSize() {
+        return detailCase_ == 1621;
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       * @return The polygonSize.
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize getPolygonSize() {
+        if (polygonSizeBuilder_ == null) {
+          if (detailCase_ == 1621) {
+            return (emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_;
+          }
+          return emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.getDefaultInstance();
+        } else {
+          if (detailCase_ == 1621) {
+            return polygonSizeBuilder_.getMessage();
+          }
+          return emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       */
+      public Builder setPolygonSize(emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize value) {
+        if (polygonSizeBuilder_ == null) {
+          java.util.Objects.requireNonNull(value);
+          detail_ = value;
+          onChanged();
+        } else {
+          polygonSizeBuilder_.setMessage(value);
+        }
+        detailCase_ = 1621;
+        return this;
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       */
+      public Builder setPolygonSize(
+          emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.Builder builderForValue) {
+        if (polygonSizeBuilder_ == null) {
+          detail_ = builderForValue.build();
+          onChanged();
+        } else {
+          polygonSizeBuilder_.setMessage(builderForValue.build());
+        }
+        detailCase_ = 1621;
+        return this;
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       */
+      public Builder mergePolygonSize(emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize value) {
+        if (polygonSizeBuilder_ == null) {
+          if (detailCase_ == 1621 &&
+              detail_ != emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.getDefaultInstance()) {
+            detail_ = emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.newBuilder((emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            detail_ = value;
+          }
+          onChanged();
+        } else {
+          if (detailCase_ == 1621) {
+            polygonSizeBuilder_.mergeFrom(value);
+          } else {
+            polygonSizeBuilder_.setMessage(value);
+          }
+        }
+        detailCase_ = 1621;
+        return this;
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       */
+      public Builder clearPolygonSize() {
+        if (polygonSizeBuilder_ == null) {
+          if (detailCase_ == 1621) {
+            detailCase_ = 0;
+            detail_ = null;
+            onChanged();
+          }
+        } else {
+          if (detailCase_ == 1621) {
+            detailCase_ = 0;
+            detail_ = null;
+          }
+          polygonSizeBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       */
+      public emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.Builder getPolygonSizeBuilder() {
+        return internalGetPolygonSizeFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       */
+      @java.lang.Override
+      public emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSizeOrBuilder getPolygonSizeOrBuilder() {
+        if ((detailCase_ == 1621) && (polygonSizeBuilder_ != null)) {
+          return polygonSizeBuilder_.getMessageOrBuilder();
+        } else {
+          if (detailCase_ == 1621) {
+            return (emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_;
+          }
+          return emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.PolygonRegionSize polygon_size = 1621;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize, emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.Builder, emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSizeOrBuilder> 
+          internalGetPolygonSizeFieldBuilder() {
+        if (polygonSizeBuilder_ == null) {
+          if (!(detailCase_ == 1621)) {
+            detail_ = emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.getDefaultInstance();
+          }
+          polygonSizeBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize, emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize.Builder, emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSizeOrBuilder>(
+                  (emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.PolygonRegionSize) detail_,
+                  getParentForChildren(),
+                  isClean());
+          detail_ = null;
+        }
+        detailCase_ = 1621;
+        onChanged();
+        return polygonSizeBuilder_;
+      }
+
+      /**
+       * <code>float sphere_radius = 1793;</code>
        * @return Whether the sphereRadius field is set.
        */
       public boolean hasSphereRadius() {
-        return regionSizeCase_ == 955;
+        return detailCase_ == 1793;
       }
       /**
-       * <code>float sphere_radius = 955;</code>
+       * <code>float sphere_radius = 1793;</code>
        * @return The sphereRadius.
        */
       public float getSphereRadius() {
-        if (regionSizeCase_ == 955) {
-          return (java.lang.Float) regionSize_;
+        if (detailCase_ == 1793) {
+          return (java.lang.Float) detail_;
         }
         return 0F;
       }
       /**
-       * <code>float sphere_radius = 955;</code>
+       * <code>float sphere_radius = 1793;</code>
        * @param value The sphereRadius to set.
        * @return This builder for chaining.
        */
       public Builder setSphereRadius(float value) {
 
-        regionSizeCase_ = 955;
-        regionSize_ = value;
+        detailCase_ = 1793;
+        detail_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>float sphere_radius = 955;</code>
+       * <code>float sphere_radius = 1793;</code>
        * @return This builder for chaining.
        */
       public Builder clearSphereRadius() {
-        if (regionSizeCase_ == 955) {
-          regionSizeCase_ = 0;
-          regionSize_ = null;
+        if (detailCase_ == 1793) {
+          detailCase_ = 0;
+          detail_ = null;
           onChanged();
         }
         return this;
@@ -1379,19 +1973,25 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\037PlayerEyePointStateNotify.proto\032\014Vecto" +
-      "r.proto\"\203\002\n\031PlayerEyePointStateNotify\022\030\n" +
-      "\020is_use_eye_point\030\001 \001(\010\022\025\n\rfix_lod_level" +
-      "\030\003 \001(\005\022\034\n\024is_filter_stream_pos\030\004 \001(\010\022\036\n\r" +
-      "eye_point_pos\030\t \001(\0132\007.Vector\022\024\n\014region_s" +
-      "hape\030\r \001(\r\022\030\n\020region_config_id\030\016 \001(\r\022\036\n\n" +
-      "cubic_size\030\310\002 \001(\0132\007.VectorH\000\022\030\n\rsphere_r" +
-      "adius\030\273\007 \001(\002H\000B\r\n\013region_sizeB\033\n\031emu.gra" +
+      "\n\037PlayerEyePointStateNotify.proto\032\030Cylin" +
+      "derRegionSize.proto\032\027PolygonRegionSize.p" +
+      "roto\032\014Vector.proto\"\360\002\n\031PlayerEyePointSta" +
+      "teNotify\022\036\n\reye_point_pos\030\001 \001(\0132\007.Vector" +
+      "\022\023\n\013MAHIEALFAOP\030\002 \001(\r\022\023\n\013LOEKLNFIOPG\030\005 \001" +
+      "(\r\022\023\n\013ENBNJANLPKO\030\006 \001(\r\022\023\n\013KPEGDMAHDHP\030\t" +
+      " \001(\r\022\023\n\013MLFJEJLNCOB\030\013 \001(\010\022\023\n\013LKEOCLIKHHP" +
+      "\030\r \001(\010\022\025\n\rfix_lod_level\030\016 \001(\005\022\036\n\ncubic_s" +
+      "ize\030\257\n \001(\0132\007.VectorH\000\022-\n\rcylinder_size\030\233" +
+      "\014 \001(\0132\023.CylinderRegionSizeH\000\022+\n\014polygon_" +
+      "size\030\325\014 \001(\0132\022.PolygonRegionSizeH\000\022\030\n\rsph" +
+      "ere_radius\030\201\016 \001(\002H\000B\010\n\006detailB\033\n\031emu.gra" +
       "sscutter.net.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
+          emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.getDescriptor(),
+          emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.getDescriptor(),
           emu.grasscutter.net.proto.VectorOuterClass.getDescriptor(),
         });
     internal_static_PlayerEyePointStateNotify_descriptor =
@@ -1399,8 +1999,10 @@ public final class PlayerEyePointStateNotifyOuterClass extends com.google.protob
     internal_static_PlayerEyePointStateNotify_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_PlayerEyePointStateNotify_descriptor,
-        new java.lang.String[] { "IsUseEyePoint", "FixLodLevel", "IsFilterStreamPos", "EyePointPos", "RegionShape", "RegionConfigId", "CubicSize", "SphereRadius", "RegionSize", });
+        new java.lang.String[] { "EyePointPos", "MAHIEALFAOP", "LOEKLNFIOPG", "ENBNJANLPKO", "KPEGDMAHDHP", "MLFJEJLNCOB", "LKEOCLIKHHP", "FixLodLevel", "CubicSize", "CylinderSize", "PolygonSize", "SphereRadius", "Detail", });
     descriptor.resolveAllFeaturesImmutable();
+    emu.grasscutter.net.proto.CylinderRegionSizeOuterClass.getDescriptor();
+    emu.grasscutter.net.proto.PolygonRegionSizeOuterClass.getDescriptor();
     emu.grasscutter.net.proto.VectorOuterClass.getDescriptor();
   }
 

@@ -8,6 +8,6 @@ import emu.grasscutter.net.proto.GalleryStopNotifyOuterClass.GalleryStopNotify;
 public final class PacketGalleryStopNotify extends BasePacket {
     public PacketGalleryStopNotify(int galleryId, int reason) {
         super(PacketOpcodes.GalleryStopNotify);
-        setData(GalleryStopNotify.newBuilder().setGalleryId(galleryId).setReason(reason));
+        setData(GalleryStopNotify.newBuilder().setGalleryId(galleryId).setStopReasonValue(reason));
     }
 }

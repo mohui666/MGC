@@ -40,7 +40,7 @@ final class TpsGlassesChatTest {
         QuestManager.eventExecutor.submit(() -> {}).get(3, TimeUnit.SECONDS);
         assertEquals(1, player.getTpsGlassesChat().topic(17).progress());
         assertEquals(1, player.saves);
-        assertEquals(21361, player.sent.getLast().getOpcode());
+        assertEquals(0, player.sent.getLast().getOpcode(), "Legacy notify must stay off the 7.3 wire");
     }
 
     @Test
@@ -144,7 +144,7 @@ final class TpsGlassesChatTest {
         };
         var handler = new HandlerUpdateTpsGlassesChatReq();
         handler.handle(session, new byte[0], request(17, 3, 17002).toByteArray());
-        assertEquals(21937, response.getLast().getOpcode());
+        assertEquals(0, response.getLast().getOpcode(), "Legacy reply must stay off the 7.3 wire");
         assertNotEquals(0, UpdateTpsGlassesChatRsp.parseFrom(response.getLast().getData()).getRetcode());
         TpsGlassesChatSystem.setProgress(player, 17, 1);
         handler.handle(session, new byte[0], request(17, 3, 17002).toByteArray());

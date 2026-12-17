@@ -17,8 +17,7 @@ public final class ExecTransSceneDummyPoint extends TalkExecHandler {
         var position = QuestSceneConditions.dummyPoint(sceneId, execParam.getParam()[1]);
         if (position == null) return;
 
-        player
-                .getWorld()
+        player.getWorld()
                 .transferPlayerToScene(
                         player,
                         sceneId, position);

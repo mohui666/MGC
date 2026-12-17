@@ -4,8 +4,6 @@ import static emu.grasscutter.config.Configuration.*;
 
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.common.ItemParamData;
-import emu.grasscutter.game.gacha.GachaEpitomizedCompanionHelper;
-import emu.grasscutter.game.gacha.GachaEpitomizedPrefabHelper;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.net.proto.GachaInfoOuterClass.GachaInfo;
 import emu.grasscutter.net.proto.GachaUpInfoOuterClass.GachaUpInfo;
@@ -24,8 +22,8 @@ public class GachaBanner {
     static final int[][] DEFAULT_WEIGHTS_5_CHARACTER = {{1, 80}, {73, 80}, {90, 10000}};
     static final int[][] DEFAULT_WEIGHTS_5_WEAPON = {{1, 100}, {62, 100}, {73, 7800}, {80, 10000}};
     static final int[] DEFAULT_FALLBACK_ITEMS_4_POOL_1 = {
-        1014, 1020, 1023, 1024, 1025, 1027, 1031, 1032, 1034, 1036, 1039, 1043, 1044, 1045, 1048, 1053,
-        1055, 1056, 1059, 1064, 1065, 1067, 1068, 1072
+        1014, 1020, 1023, 1024, 1025, 1027, 1031, 1032, 1034, 1036, 1039, 1043, 1044, 1045, 1048,
+        1053, 1055, 1056, 1059, 1064, 1065, 1067, 1068, 1072
     }; // Default avatars
     static final int[] DEFAULT_FALLBACK_ITEMS_4_POOL_2 = {
         11401, 11402, 11403, 11405, 12401, 12402, 12403, 12405, 13401, 13407, 14401, 14402, 14403,
@@ -62,7 +60,9 @@ public class GachaBanner {
     @Getter private int[] rateUpItems5 = {};
     // This now handles default values for the fields below
     @Getter private BannerType bannerType = BannerType.STANDARD;
-    // These don't change between banner types (apart from Standard having three extra 4star avatars)
+
+    // These don't change between banner types (apart from Standard having three extra 4star
+    // avatars)
     @Getter
     private int[] fallbackItems3 = {
         11301, 11302, 11306, 12301, 12302, 12305, 13303, 14301, 14302, 14304, 15301, 15302, 15304
@@ -101,7 +101,8 @@ public class GachaBanner {
 
     // Deprecated fields that were tolerated in early May 2022 but have apparently still being
     // circulating in new custom configs
-    // For now, throw up big scary errors on load telling people that they will be banned outright in
+    // For now, throw up big scary errors on load telling people that they will be banned outright
+    // in
     // a future version
     @Deprecated private int[] rateUpItems1 = {};
     @Deprecated private int[] rateUpItems2 = {};
@@ -159,7 +160,8 @@ public class GachaBanner {
             this.capturingRadianceChances =
                     switch (this.bannerType) {
                         case EVENT, CHARACTER, CHARACTER2 -> DEFAULT_CAPTURING_RADIANCE;
-                        default -> EMPTY_POOL; // Capturing Radiance only exists on character banners
+                        default ->
+                                EMPTY_POOL; // Capturing Radiance only exists on character banners
                     };
         // Set max wish progress based on wish type, otherwise its 0.
         // The Epitomized Path costs one Fate Point since 5.0; it was two from 2.0 to 4.8.
@@ -190,7 +192,14 @@ public class GachaBanner {
 
     public boolean hasEpitomized() {
         if (isChronicleLinkedBanner()) return false;
-        return epitomizedPath || bannerType.equals(BannerType.WEAPON) || bannerType.equals(BannerType.CHRONICLE);
+        return epitomizedPath
+                || bannerType.equals(BannerType.WEAPON)
+                || bannerType.equals(BannerType.CHRONICLE);
+    }
+
+    public boolean isActiveAt(long time) {
+        return this.bannerType == BannerType.STANDARD
+                || this.beginTime <= time && time <= this.endTime;
     }
 
     public boolean isWeaponFocusedPool() {
@@ -233,16 +242,18 @@ public class GachaBanner {
         for (int candidate : resolveEpitomizedPathItems()) {
             if (candidate == itemId) return true;
         }
-        return !hasEpitomized() || rateUpItems5.length == 0 || rateUpItems5[0] == itemId;
+        return !hasEpitomized();
     }
 
     private int[] resolveEpitomizedPathItems() {
         int[] items;
         if (epitomizedItems5 != null && epitomizedItems5.length > 0) items = epitomizedItems5;
-        else if (isCharacterEpitomizedPool() && fallbackItems5Pool1 != null && fallbackItems5Pool1.length > 0)
-            items = fallbackItems5Pool1;
-        else if (isWeaponEpitomizedPool() && fallbackItems5Pool2 != null && fallbackItems5Pool2.length > 0)
-            items = fallbackItems5Pool2;
+        else if (isCharacterEpitomizedPool()
+                && fallbackItems5Pool1 != null
+                && fallbackItems5Pool1.length > 0) items = fallbackItems5Pool1;
+        else if (isWeaponEpitomizedPool()
+                && fallbackItems5Pool2 != null
+                && fallbackItems5Pool2.length > 0) items = fallbackItems5Pool2;
         else items = rateUpItems5;
         return filterEpitomizedPathItems(items);
     }
@@ -283,6 +294,23 @@ public class GachaBanner {
 
     public int sanitizeWishItemId(int itemId) {
         return isValidEpitomizedWish(itemId) ? itemId : 0;
+    }
+
+    int reconcileEpitomizedPath(PlayerGachaBannerInfo info) {
+        if (!this.hasEpitomized()) return 0;
+        int selected = info.getWishItemId();
+        int available = this.sanitizeWishItemId(selected);
+        if (available == 0) {
+            // Linked Chronicle character/weapon pools can read a sibling's saved selection.
+            boolean otherCategory =
+                    this.isCharacterEpitomizedPool() && selected >= 10000
+                            || this.isWeaponEpitomizedPool() && selected > 0 && selected < 10000;
+            if (!otherCategory) {
+                info.setWishItemId(0);
+                info.setFailedChosenItemPulls(0);
+            }
+        }
+        return available;
     }
 
     GachaBanner forHistoricalSelection(HistoricalGachaSelection.Phase phase, int scheduleId) {
@@ -358,14 +386,19 @@ public class GachaBanner {
             if (this.fallbackItems4Pool2 == null || this.fallbackItems4Pool2.length == 0) {
                 this.fallbackItems4Pool2 = GachaEpitomizedCompanionHelper.getAllFourStarWeapons();
             }
-            if (this.fallbackItems4Pool2.length == 0) {
+            // Keep the field empty while the item data is not loaded yet; the post-load refresh
+            // must be able to replace it with the real pool instead of freezing a hardcoded one.
+            if (this.fallbackItems4Pool2.length == 0
+                    && GachaEpitomizedCompanionHelper.isItemDataReady()) {
                 this.fallbackItems4Pool2 = DEFAULT_FALLBACK_ITEMS_4_POOL_2;
             }
         } else if (this.isCharacterFocusedPool()) {
             if (this.fallbackItems4Pool1 == null || this.fallbackItems4Pool1.length == 0) {
-                this.fallbackItems4Pool1 = GachaEpitomizedCompanionHelper.getAllFourStarCharacters();
+                this.fallbackItems4Pool1 =
+                        GachaEpitomizedCompanionHelper.getAllFourStarCharacters();
             }
-            if (this.fallbackItems4Pool1.length == 0) {
+            if (this.fallbackItems4Pool1.length == 0
+                    && GachaEpitomizedCompanionHelper.isItemDataReady()) {
                 this.fallbackItems4Pool1 = DEFAULT_FALLBACK_ITEMS_4_POOL_1;
             }
         } else {
@@ -407,7 +440,8 @@ public class GachaBanner {
     }
 
     public GachaInfo toProto(Player player) {
-        // TODO: use other Nonce/key insteadof session key to ensure the overall security for the player
+        // TODO: use other Nonce/key insteadof session key to ensure the overall security for the
+        // player
         String sessionKey = player.getAccount().getSessionKey();
 
         String record =
@@ -435,7 +469,6 @@ public class GachaBanner {
 
         // Grasscutter.getLogger().info("record = " + record);
         PlayerGachaBannerInfo gachaInfo = player.getGachaInfo().getBannerInfo(this);
-        int rawWishItemId = gachaInfo.getWishItemId();
         int linkedCharacterWish = GachaEpitomizedPrefabHelper.resolveChronicleCharacterWish(player);
         int linkedWeaponWish = GachaEpitomizedPrefabHelper.resolveChronicleWeaponWish(player);
         int wishItemId;
@@ -446,15 +479,7 @@ public class GachaBanner {
             wishItemId = linkedCharacterWish > 0 ? linkedCharacterWish : 0;
             if (wishItemId > 0) gachaInfo.setWishItemId(wishItemId);
         } else {
-            wishItemId = this.sanitizeWishItemId(rawWishItemId);
-            if (wishItemId != rawWishItemId) {
-                boolean typeMismatchOnly =
-                        this.isCharacterEpitomizedPool() && rawWishItemId > 10000
-                                || this.isWeaponEpitomizedPool()
-                                        && rawWishItemId > 0
-                                        && rawWishItemId < 10000;
-                if (!typeMismatchOnly) gachaInfo.setWishItemId(wishItemId);
-            }
+            wishItemId = this.reconcileEpitomizedPath(gachaInfo);
         }
         int leftGachaTimes =
                 switch (gachaTimesLimit) {
@@ -486,13 +511,14 @@ public class GachaBanner {
                         .setGachaTimesLimit(gachaTimesLimit)
                         .setGachaSortId(this.getTabSortId())
                         .setIsNewWish(true)
-                        // 7.1 has two unnamed bools here (410, 1937) and is_new_wish is one of them;
+                        // 7.1 has two unnamed bools here (410, 1937) and is_new_wish is one of
+                        // them;
                         // with only one set the Epitomized Path button did nothing, so both are.
-                        .setHMOJLEMLHDK(true);
+                        .setIsWishItemEnabled(true);
 
         if (hasEpitomized()) {
             info.setWishItemId(wishItemId)
-                    .setWishProgress(gachaInfo.getFailedChosenItemPulls())
+                    .setWishProgress(wishItemId > 0 ? gachaInfo.getFailedChosenItemPulls() : 0)
                     .setWishMaxProgress(this.getWishMaxProgress());
         }
 
@@ -513,7 +539,7 @@ public class GachaBanner {
 
         if (this.hasEpitomized() && !this.isChronicleLinkedBanner()) {
             for (int id : this.resolveEpitomizedPathItems()) {
-                info.addDisplayChronicle5ItemList(id);
+                info.addWishItemIdList(id);
                 info.addDisplayUp5ItemList(id);
             }
         }
@@ -564,7 +590,8 @@ public class GachaBanner {
                     .setWishMaxProgress(this.getWishMaxProgress());
             GachaUpInfo.Builder linkedUp = GachaUpInfo.newBuilder().setItemParentType(2);
             linkedUp.addItemIdList(linkedWeaponWish);
-            int[] displayPair = GachaEpitomizedPrefabHelper.resolveWeaponDisplayPair(linkedWeaponWish);
+            int[] displayPair =
+                    GachaEpitomizedPrefabHelper.resolveWeaponDisplayPair(linkedWeaponWish);
             if (displayPair.length >= 2) {
                 for (int id : displayPair) {
                     if (id <= 0) continue;
@@ -604,7 +631,8 @@ public class GachaBanner {
                     this.isCharacterEpitomizedPool()
                             ? GachaEpitomizedCompanionHelper.pickDisplaySample(displayRateUp4, 4)
                             : displayRateUp4.length > 5
-                                    ? GachaEpitomizedCompanionHelper.pickDisplaySample(displayRateUp4, 5)
+                                    ? GachaEpitomizedCompanionHelper.pickDisplaySample(
+                                            displayRateUp4, 5)
                                     : displayRateUp4;
             for (int id : displaySample) {
                 info.addDisplayUp4ItemList(id);

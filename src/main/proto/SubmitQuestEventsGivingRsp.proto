@@ -1,9 +1,0 @@
-// MGC retained API shape. No 7.2 field mapping is available; its opcode is disabled.
-syntax = "proto3";
-option java_package = "emu.grasscutter.net.proto";
-
-message SubmitQuestEventsGivingRsp {
-  uint32 giving_id = 4;
-  int32 retcode = 6;
-  uint32 item_id = 13;
-}

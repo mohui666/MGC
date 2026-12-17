@@ -31,23 +31,23 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>int32 retcode = 4;</code>
+     * <code>int32 retcode = 1;</code>
      * @return The retcode.
      */
     int getRetcode();
 
     /**
-     * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+     * <code>repeated uint32 save_point_id_list = 7;</code>
      * @return A list containing the savePointIdList.
      */
     java.util.List<java.lang.Integer> getSavePointIdListList();
     /**
-     * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+     * <code>repeated uint32 save_point_id_list = 7;</code>
      * @return The count of savePointIdList.
      */
     int getSavePointIdListCount();
     /**
-     * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+     * <code>repeated uint32 save_point_id_list = 7;</code>
      * @param index The index of the element to return.
      * @return The savePointIdList at the given index.
      */
@@ -60,6 +60,10 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
     int getId();
   }
   /**
+   * <pre>
+   * CmdId: 23078
+   * </pre>
+   *
    * Protobuf type {@code SaveMainCoopRsp}
    */
   public static final class SaveMainCoopRsp extends
@@ -102,10 +106,10 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
               emu.grasscutter.net.proto.SaveMainCoopRspOuterClass.SaveMainCoopRsp.class, emu.grasscutter.net.proto.SaveMainCoopRspOuterClass.SaveMainCoopRsp.Builder.class);
     }
 
-    public static final int RETCODE_FIELD_NUMBER = 4;
+    public static final int RETCODE_FIELD_NUMBER = 1;
     private int retcode_ = 0;
     /**
-     * <code>int32 retcode = 4;</code>
+     * <code>int32 retcode = 1;</code>
      * @return The retcode.
      */
     @java.lang.Override
@@ -113,12 +117,12 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
       return retcode_;
     }
 
-    public static final int SAVE_POINT_ID_LIST_FIELD_NUMBER = 6;
+    public static final int SAVE_POINT_ID_LIST_FIELD_NUMBER = 7;
     @SuppressWarnings("serial")
     private com.google.protobuf.Internal.IntList savePointIdList_ =
         emptyIntList();
     /**
-     * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+     * <code>repeated uint32 save_point_id_list = 7;</code>
      * @return A list containing the savePointIdList.
      */
     @java.lang.Override
@@ -127,14 +131,14 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
       return savePointIdList_;
     }
     /**
-     * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+     * <code>repeated uint32 save_point_id_list = 7;</code>
      * @return The count of savePointIdList.
      */
     public int getSavePointIdListCount() {
       return savePointIdList_.size();
     }
     /**
-     * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+     * <code>repeated uint32 save_point_id_list = 7;</code>
      * @param index The index of the element to return.
      * @return The savePointIdList at the given index.
      */
@@ -170,10 +174,10 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
                         throws java.io.IOException {
       getSerializedSize();
       if (retcode_ != 0) {
-        output.writeInt32(4, retcode_);
+        output.writeInt32(1, retcode_);
       }
       if (getSavePointIdListList().size() > 0) {
-        output.writeUInt32NoTag(50);
+        output.writeUInt32NoTag(58);
         output.writeUInt32NoTag(savePointIdListMemoizedSerializedSize);
       }
       for (int i = 0; i < savePointIdList_.size(); i++) {
@@ -188,7 +192,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
       int size = 0;
       if (retcode_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(4, retcode_);
+          .computeInt32Size(1, retcode_);
       }
       {
         int dataSize = 0;
@@ -355,6 +359,10 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 23078
+     * </pre>
+     *
      * Protobuf type {@code SaveMainCoopRsp}
      */
     public static final class Builder extends
@@ -489,18 +497,18 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
               case 0:
                 done = true;
                 break;
-              case 32: {
+              case 8: {
                 retcode_ = input.readInt32();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 32
-              case 48: {
+              } // case 8
+              case 56: {
                 int v = input.readUInt32();
                 ensureSavePointIdListIsMutable();
                 savePointIdList_.addInt(v);
                 break;
-              } // case 48
-              case 50: {
+              } // case 56
+              case 58: {
                 int length = input.readRawVarint32();
                 int limit = input.pushLimit(length);
                 ensureSavePointIdListIsMutable();
@@ -509,7 +517,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
                 }
                 input.popLimit(limit);
                 break;
-              } // case 50
+              } // case 58
               case 64: {
                 id_ = input.readUInt32();
                 bitField0_ |= 0x00000004;
@@ -534,7 +542,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
 
       private int retcode_ ;
       /**
-       * <code>int32 retcode = 4;</code>
+       * <code>int32 retcode = 1;</code>
        * @return The retcode.
        */
       @java.lang.Override
@@ -542,7 +550,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         return retcode_;
       }
       /**
-       * <code>int32 retcode = 4;</code>
+       * <code>int32 retcode = 1;</code>
        * @param value The retcode to set.
        * @return This builder for chaining.
        */
@@ -554,7 +562,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         return this;
       }
       /**
-       * <code>int32 retcode = 4;</code>
+       * <code>int32 retcode = 1;</code>
        * @return This builder for chaining.
        */
       public Builder clearRetcode() {
@@ -572,7 +580,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         bitField0_ |= 0x00000002;
       }
       /**
-       * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+       * <code>repeated uint32 save_point_id_list = 7;</code>
        * @return A list containing the savePointIdList.
        */
       public java.util.List<java.lang.Integer>
@@ -581,14 +589,14 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         return savePointIdList_;
       }
       /**
-       * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+       * <code>repeated uint32 save_point_id_list = 7;</code>
        * @return The count of savePointIdList.
        */
       public int getSavePointIdListCount() {
         return savePointIdList_.size();
       }
       /**
-       * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+       * <code>repeated uint32 save_point_id_list = 7;</code>
        * @param index The index of the element to return.
        * @return The savePointIdList at the given index.
        */
@@ -596,7 +604,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         return savePointIdList_.getInt(index);
       }
       /**
-       * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+       * <code>repeated uint32 save_point_id_list = 7;</code>
        * @param index The index to set the value at.
        * @param value The savePointIdList to set.
        * @return This builder for chaining.
@@ -611,7 +619,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         return this;
       }
       /**
-       * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+       * <code>repeated uint32 save_point_id_list = 7;</code>
        * @param value The savePointIdList to add.
        * @return This builder for chaining.
        */
@@ -624,7 +632,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         return this;
       }
       /**
-       * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+       * <code>repeated uint32 save_point_id_list = 7;</code>
        * @param values The savePointIdList to add.
        * @return This builder for chaining.
        */
@@ -638,7 +646,7 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
         return this;
       }
       /**
-       * <code>repeated uint32 save_point_id_list = 6 [packed = true];</code>
+       * <code>repeated uint32 save_point_id_list = 7;</code>
        * @return This builder for chaining.
        */
       public Builder clearSavePointIdList() {
@@ -745,10 +753,10 @@ public final class SaveMainCoopRspOuterClass extends com.google.protobuf.Generat
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\025SaveMainCoopRsp.proto\"N\n\017SaveMainCoopR" +
-      "sp\022\017\n\007retcode\030\004 \001(\005\022\036\n\022save_point_id_lis" +
-      "t\030\006 \003(\rB\002\020\001\022\n\n\002id\030\010 \001(\rB\033\n\031emu.grasscutt" +
-      "er.net.protob\006proto3"
+      "\n\025SaveMainCoopRsp.proto\"J\n\017SaveMainCoopR" +
+      "sp\022\017\n\007retcode\030\001 \001(\005\022\032\n\022save_point_id_lis" +
+      "t\030\007 \003(\r\022\n\n\002id\030\010 \001(\rB\033\n\031emu.grasscutter.n" +
+      "et.protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

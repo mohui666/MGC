@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "emu.grasscutter.net.proto";
+
+import "_BeyondPlayerInfo.proto";
+
+// CmdId: 5626
+message _GetBeyondPlayerInfoRsp {
+  repeated _BeyondPlayerInfo _beyond_player_info = 2;
+  int32 retcode = 9;
+  uint32 reason = 11;
+}

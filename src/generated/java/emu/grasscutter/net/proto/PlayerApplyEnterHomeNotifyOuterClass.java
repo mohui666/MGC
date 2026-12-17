@@ -31,17 +31,23 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+     * <code>bool HLKEKDCDILO = 3;</code>
+     * @return The hLKEKDCDILO.
+     */
+    boolean getHLKEKDCDILO();
+
+    /**
+     * <code>.OnlinePlayerInfo src_player_info = 10;</code>
      * @return Whether the srcPlayerInfo field is set.
      */
     boolean hasSrcPlayerInfo();
     /**
-     * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+     * <code>.OnlinePlayerInfo src_player_info = 10;</code>
      * @return The srcPlayerInfo.
      */
     emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo getSrcPlayerInfo();
     /**
-     * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+     * <code>.OnlinePlayerInfo src_player_info = 10;</code>
      */
     emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfoOrBuilder getSrcPlayerInfoOrBuilder();
 
@@ -52,6 +58,10 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
     int getSrcAppId();
   }
   /**
+   * <pre>
+   * CmdId: 5276
+   * </pre>
+   *
    * Protobuf type {@code PlayerApplyEnterHomeNotify}
    */
   public static final class PlayerApplyEnterHomeNotify extends
@@ -94,10 +104,21 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
     }
 
     private int bitField0_;
-    public static final int SRC_PLAYER_INFO_FIELD_NUMBER = 2;
+    public static final int HLKEKDCDILO_FIELD_NUMBER = 3;
+    private boolean hLKEKDCDILO_ = false;
+    /**
+     * <code>bool HLKEKDCDILO = 3;</code>
+     * @return The hLKEKDCDILO.
+     */
+    @java.lang.Override
+    public boolean getHLKEKDCDILO() {
+      return hLKEKDCDILO_;
+    }
+
+    public static final int SRC_PLAYER_INFO_FIELD_NUMBER = 10;
     private emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo srcPlayerInfo_;
     /**
-     * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+     * <code>.OnlinePlayerInfo src_player_info = 10;</code>
      * @return Whether the srcPlayerInfo field is set.
      */
     @java.lang.Override
@@ -105,7 +126,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       return ((bitField0_ & 0x00000001) != 0);
     }
     /**
-     * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+     * <code>.OnlinePlayerInfo src_player_info = 10;</code>
      * @return The srcPlayerInfo.
      */
     @java.lang.Override
@@ -113,7 +134,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       return srcPlayerInfo_ == null ? emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo.getDefaultInstance() : srcPlayerInfo_;
     }
     /**
-     * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+     * <code>.OnlinePlayerInfo src_player_info = 10;</code>
      */
     @java.lang.Override
     public emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfoOrBuilder getSrcPlayerInfoOrBuilder() {
@@ -145,8 +166,11 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (hLKEKDCDILO_ != false) {
+        output.writeBool(3, hLKEKDCDILO_);
+      }
       if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeMessage(2, getSrcPlayerInfo());
+        output.writeMessage(10, getSrcPlayerInfo());
       }
       if (srcAppId_ != 0) {
         output.writeUInt32(12, srcAppId_);
@@ -155,9 +179,13 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
     }
     private int computeSerializedSize_0() {
       int size = 0;
+      if (hLKEKDCDILO_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(3, hLKEKDCDILO_);
+      }
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, getSrcPlayerInfo());
+          .computeMessageSize(10, getSrcPlayerInfo());
       }
       if (srcAppId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
@@ -187,6 +215,8 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       }
       emu.grasscutter.net.proto.PlayerApplyEnterHomeNotifyOuterClass.PlayerApplyEnterHomeNotify other = (emu.grasscutter.net.proto.PlayerApplyEnterHomeNotifyOuterClass.PlayerApplyEnterHomeNotify) obj;
 
+      if (getHLKEKDCDILO()
+          != other.getHLKEKDCDILO()) return false;
       if (hasSrcPlayerInfo() != other.hasSrcPlayerInfo()) return false;
       if (hasSrcPlayerInfo()) {
         if (!getSrcPlayerInfo()
@@ -205,6 +235,9 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + HLKEKDCDILO_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getHLKEKDCDILO());
       if (hasSrcPlayerInfo()) {
         hash = (37 * hash) + SRC_PLAYER_INFO_FIELD_NUMBER;
         hash = (53 * hash) + getSrcPlayerInfo().hashCode();
@@ -309,6 +342,10 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       return builder;
     }
     /**
+     * <pre>
+     * CmdId: 5276
+     * </pre>
+     *
      * Protobuf type {@code PlayerApplyEnterHomeNotify}
      */
     public static final class Builder extends
@@ -348,6 +385,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       public Builder clear() {
         super.clear();
         bitField0_ = 0;
+        hLKEKDCDILO_ = false;
         srcPlayerInfo_ = null;
         if (srcPlayerInfoBuilder_ != null) {
           srcPlayerInfoBuilder_.dispose();
@@ -387,14 +425,17 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
 
       private void buildPartial0(emu.grasscutter.net.proto.PlayerApplyEnterHomeNotifyOuterClass.PlayerApplyEnterHomeNotify result) {
         int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.hLKEKDCDILO_ = hLKEKDCDILO_;
+        }
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
           result.srcPlayerInfo_ = srcPlayerInfoBuilder_ == null
               ? srcPlayerInfo_
               : srcPlayerInfoBuilder_.build();
           to_bitField0_ |= 0x00000001;
         }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
+        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.srcAppId_ = srcAppId_;
         }
         result.bitField0_ |= to_bitField0_;
@@ -412,6 +453,9 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
 
       public Builder mergeFrom(emu.grasscutter.net.proto.PlayerApplyEnterHomeNotifyOuterClass.PlayerApplyEnterHomeNotify other) {
         if (other == emu.grasscutter.net.proto.PlayerApplyEnterHomeNotifyOuterClass.PlayerApplyEnterHomeNotify.getDefaultInstance()) return this;
+        if (other.getHLKEKDCDILO() != false) {
+          setHLKEKDCDILO(other.getHLKEKDCDILO());
+        }
         if (other.hasSrcPlayerInfo()) {
           mergeSrcPlayerInfo(other.getSrcPlayerInfo());
         }
@@ -442,16 +486,21 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
               case 0:
                 done = true;
                 break;
-              case 18: {
+              case 24: {
+                hLKEKDCDILO_ = input.readBool();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 24
+              case 82: {
                 input.readMessage(
                     internalGetSrcPlayerInfoFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
                 break;
-              } // case 18
+              } // case 82
               case 96: {
                 srcAppId_ = input.readUInt32();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 96
               default: {
@@ -471,18 +520,50 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       }
       private int bitField0_;
 
+      private boolean hLKEKDCDILO_ ;
+      /**
+       * <code>bool HLKEKDCDILO = 3;</code>
+       * @return The hLKEKDCDILO.
+       */
+      @java.lang.Override
+      public boolean getHLKEKDCDILO() {
+        return hLKEKDCDILO_;
+      }
+      /**
+       * <code>bool HLKEKDCDILO = 3;</code>
+       * @param value The hLKEKDCDILO to set.
+       * @return This builder for chaining.
+       */
+      public Builder setHLKEKDCDILO(boolean value) {
+
+        hLKEKDCDILO_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool HLKEKDCDILO = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearHLKEKDCDILO() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        hLKEKDCDILO_ = false;
+        onChanged();
+        return this;
+      }
+
       private emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo srcPlayerInfo_;
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo, emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo.Builder, emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfoOrBuilder> srcPlayerInfoBuilder_;
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        * @return Whether the srcPlayerInfo field is set.
        */
       public boolean hasSrcPlayerInfo() {
-        return ((bitField0_ & 0x00000001) != 0);
+        return ((bitField0_ & 0x00000002) != 0);
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        * @return The srcPlayerInfo.
        */
       public emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo getSrcPlayerInfo() {
@@ -493,7 +574,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
         }
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        */
       public Builder setSrcPlayerInfo(emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo value) {
         if (srcPlayerInfoBuilder_ == null) {
@@ -502,12 +583,12 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
         } else {
           srcPlayerInfoBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        */
       public Builder setSrcPlayerInfo(
           emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo.Builder builderForValue) {
@@ -516,16 +597,16 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
         } else {
           srcPlayerInfoBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        */
       public Builder mergeSrcPlayerInfo(emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo value) {
         if (srcPlayerInfoBuilder_ == null) {
-          if (((bitField0_ & 0x00000001) != 0) &&
+          if (((bitField0_ & 0x00000002) != 0) &&
             srcPlayerInfo_ != null &&
             srcPlayerInfo_ != emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo.getDefaultInstance()) {
             getSrcPlayerInfoBuilder().mergeFrom(value);
@@ -536,16 +617,16 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
           srcPlayerInfoBuilder_.mergeFrom(value);
         }
         if (srcPlayerInfo_ != null) {
-          bitField0_ |= 0x00000001;
+          bitField0_ |= 0x00000002;
           onChanged();
         }
         return this;
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        */
       public Builder clearSrcPlayerInfo() {
-        bitField0_ = (bitField0_ & ~0x00000001);
+        bitField0_ = (bitField0_ & ~0x00000002);
         srcPlayerInfo_ = null;
         if (srcPlayerInfoBuilder_ != null) {
           srcPlayerInfoBuilder_.dispose();
@@ -555,15 +636,15 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
         return this;
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        */
       public emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo.Builder getSrcPlayerInfoBuilder() {
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
         return internalGetSrcPlayerInfoFieldBuilder().getBuilder();
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        */
       public emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfoOrBuilder getSrcPlayerInfoOrBuilder() {
         if (srcPlayerInfoBuilder_ != null) {
@@ -574,7 +655,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
         }
       }
       /**
-       * <code>.OnlinePlayerInfo src_player_info = 2;</code>
+       * <code>.OnlinePlayerInfo src_player_info = 10;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
           emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo, emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfo.Builder, emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.OnlinePlayerInfoOrBuilder> 
@@ -607,7 +688,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
       public Builder setSrcAppId(int value) {
 
         srcAppId_ = value;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -616,7 +697,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
        * @return This builder for chaining.
        */
       public Builder clearSrcAppId() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000004);
         srcAppId_ = 0;
         onChanged();
         return this;
@@ -688,10 +769,11 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
   static {
     java.lang.String[] descriptorData = {
       "\n PlayerApplyEnterHomeNotify.proto\032\026Onli" +
-      "nePlayerInfo.proto\"\\\n\032PlayerApplyEnterHo" +
-      "meNotify\022*\n\017src_player_info\030\002 \001(\0132\021.Onli" +
-      "nePlayerInfo\022\022\n\nsrc_app_id\030\014 \001(\rB\033\n\031emu." +
-      "grasscutter.net.protob\006proto3"
+      "nePlayerInfo.proto\"q\n\032PlayerApplyEnterHo" +
+      "meNotify\022\023\n\013HLKEKDCDILO\030\003 \001(\010\022*\n\017src_pla" +
+      "yer_info\030\n \001(\0132\021.OnlinePlayerInfo\022\022\n\nsrc" +
+      "_app_id\030\014 \001(\rB\033\n\031emu.grasscutter.net.pro" +
+      "tob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -703,7 +785,7 @@ public final class PlayerApplyEnterHomeNotifyOuterClass extends com.google.proto
     internal_static_PlayerApplyEnterHomeNotify_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_PlayerApplyEnterHomeNotify_descriptor,
-        new java.lang.String[] { "SrcPlayerInfo", "SrcAppId", });
+        new java.lang.String[] { "HLKEKDCDILO", "SrcPlayerInfo", "SrcAppId", });
     descriptor.resolveAllFeaturesImmutable();
     emu.grasscutter.net.proto.OnlinePlayerInfoOuterClass.getDescriptor();
   }
